@@ -538,13 +538,13 @@
 </div>
 </div>
 <p>We write the model ourselves with GAMSPy. The node has three buses <span class="math notranslate nohighlight">\(b\)</span> (electricity, heat and gas). The technologies are represented as links <span class="math notranslate nohighlight">\(k\)</span>, which withdraw <span class="math notranslate nohighlight">\(p_k\)</span> from the gas bus (<code class="docutils literal notranslate"><span class="pre">bus0</span></code>) and inject <span class="math notranslate nohighlight">\(\eta_k p_k\)</span> into <code class="docutils literal notranslate"><span class="pre">bus1</span></code> and, for a multilink, <span class="math notranslate nohighlight">\(\eta^{(2)}_k p_k\)</span> into <code class="docutils literal notranslate"><span class="pre">bus2</span></code>. The gas store has an energy level <span class="math notranslate nohighlight">\(e\)</span>, which starts at <span class="math notranslate nohighlight">\(e^{initial}\)</span>, and supplies the gas <span class="math notranslate nohighlight">\(h\)</span> to the gas bus:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-84052877-bff1-44c4-b270-a6b20b1df726">
-<span class="eqno">(23)<a class="headerlink" href="#equation-84052877-bff1-44c4-b270-a6b20b1df726" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-7c4b64cb-0b89-4417-8244-c9ff466da1f6">
+<span class="eqno">(23)<a class="headerlink" href="#equation-7c4b64cb-0b89-4417-8244-c9ff466da1f6" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{p_k, h, e} \quad \sum_k o_k p_k
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2dbed96b-732d-4e1d-8363-f4b807032b45">
-<span class="eqno">(24)<a class="headerlink" href="#equation-2dbed96b-732d-4e1d-8363-f4b807032b45" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6bb68d3a-559b-4a76-8238-bbe99f37e82f">
+<span class="eqno">(24)<a class="headerlink" href="#equation-6bb68d3a-559b-4a76-8238-bbe99f37e82f" title="Permalink to this equation">#</a></span>\[\begin{align}
 h \cdot \mathbb{1}_{b=\text{gas}} + \sum_{k: \text{bus1}(k)=b} \eta_k p_k + \sum_{k: \text{bus2}(k)=b} \eta^{(2)}_k p_k - \sum_{k: \text{bus0}(k)=b} p_k &amp;= d_b &amp; \leftrightarrow \lambda_b \\
 e &amp;= e^{initial} - h \\
 0 \leq e &amp;\leq E \\
@@ -981,8 +981,8 @@ dtype: float64
 </div>
 </div>
 <p>We add the CHP constraints to limite the feasible operation space</p>
-<div class="amsmath math notranslate nohighlight" id="equation-667a569c-c131-4510-9c50-81e6d6f4040d">
-<span class="eqno">(25)<a class="headerlink" href="#equation-667a569c-c131-4510-9c50-81e6d6f4040d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a23fcf56-b8de-494e-857c-edac18212369">
+<span class="eqno">(25)<a class="headerlink" href="#equation-a23fcf56-b8de-494e-857c-edac18212369" title="Permalink to this equation">#</a></span>\[\begin{align}
 c_m \, \eta_{boiler} \, p_{boiler} - \eta_{generator} \, p_{generator} &amp;\leq 0 &amp; \text{(back-pressure line)} \\
 p_{boiler} + p_{generator} &amp;\leq P_{generator} &amp; \text{(top iso-fuel line)}
 \end{align}\]</div>

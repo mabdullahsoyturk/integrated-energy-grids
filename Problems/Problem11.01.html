@@ -899,13 +899,13 @@ COP(\Delta T) = 6.81 - 0.121 \Delta T + 0.00063 \Delta T^2
 <p>We include the charging and discharging efficiencies we enforce a cyclic state-of-charge condition, i.e. the state of charge at the beginning of the optimisation period must equal the final state of charge.</p>
 <p>We add the CHP unit assuming a constant efficiency for power and heat generator using a multilink and a store of gas with unlimited capacity. The CHP link withdraws <span class="math notranslate nohighlight">\(f_{CHP,t}\)</span> from the gas bus and injects <span class="math notranslate nohighlight">\(\eta^{el} f_{CHP,t}\)</span> into the electricity bus and <span class="math notranslate nohighlight">\(\eta^{heat} f_{CHP,t}\)</span> into the heat bus, with <span class="math notranslate nohighlight">\(\eta^{el}=\eta^{heat}=0.4\)</span>. Its capacity is fixed to <span class="math notranslate nohighlight">\(F_{CHP}=1000\)</span> MW (gas input) and its marginal cost <span class="math notranslate nohighlight">\(o_{CHP}=80\)</span> EUR/MWh applies to the gas input. The gas store supplies <span class="math notranslate nohighlight">\(p^{gas}_t\)</span> to the gas bus. We give it an energy capacity <span class="math notranslate nohighlight">\(E^{gas}=10^6\)</span> MWh and an initial filling level <span class="math notranslate nohighlight">\(e^{gas}_{initial}=10^6\)</span> MWh much higher than the required gas consumption, this way gas supply is unlimited.</p>
 <p>The heat pump is a link that withdraws <span class="math notranslate nohighlight">\(f_{hp,t}\)</span> from the electricity bus and injects <span class="math notranslate nohighlight">\(COP_t f_{hp,t}\)</span> into the heat bus. Its capacity <span class="math notranslate nohighlight">\(F_{hp}\)</span> (MW of electricity input) is optimized.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-750fa0fd-1019-458b-afbb-582507f1b05c">
-<span class="eqno">(38)<a class="headerlink" href="#equation-750fa0fd-1019-458b-afbb-582507f1b05c" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-72c22eca-db68-43ef-a887-3b99fbac8866">
+<span class="eqno">(38)<a class="headerlink" href="#equation-72c22eca-db68-43ef-a887-3b99fbac8866" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min \quad \sum_s c_s G_s + c_{bat} H + c_{hp} F_{hp} + \sum_{s,t} o_s g_{s,t} + \sum_t o_{CHP} f_{CHP,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0f162fb3-327e-4707-8454-bbe5408406fc">
-<span class="eqno">(39)<a class="headerlink" href="#equation-0f162fb3-327e-4707-8454-bbe5408406fc" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f38fbd92-6ac1-49b2-8122-a7070dff0ea0">
+<span class="eqno">(39)<a class="headerlink" href="#equation-f38fbd92-6ac1-49b2-8122-a7070dff0ea0" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_{s,t} + h^{dispatch}_t - h^{store}_t + \eta^{el} f_{CHP,t} - f_{hp,t} &amp;= d^{el}_t &amp; \leftrightarrow \lambda^{el}_t \\
 \eta^{heat} f_{CHP,t} + COP_t f_{hp,t} &amp;= d^{heat}_t &amp; \leftrightarrow \lambda^{heat}_t \\
 p^{gas}_t - f_{CHP,t} &amp;= 0 &amp; \leftrightarrow \lambda^{gas}_t \\
@@ -1131,7 +1131,7 @@ e^{gas}_t &amp;= e^{gas}_{t-1} - p^{gas}_t, \quad e^{gas}_0 = e^{gas}_{initial}
       <td>78846.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>1.989</td>
+      <td>1.626</td>
     </tr>
   </tbody>
 </table>

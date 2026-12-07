@@ -1030,13 +1030,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <section id="join-capacity-and-dispatch-optimization">
 <h3>Join capacity and dispatch optimization<a class="headerlink" href="#join-capacity-and-dispatch-optimization" title="Link to this heading">#</a></h3>
 <p>We optimize the capacities <span class="math notranslate nohighlight">\(G_s\)</span> (MW) of the generators <span class="math notranslate nohighlight">\(s \in \{\text{OCGT}, \text{onwind}, \text{solar}\}\)</span> together with their hourly dispatch <span class="math notranslate nohighlight">\(g_{s,t}\)</span> (MW), so that the inelastic demand <span class="math notranslate nohighlight">\(d_t\)</span> is met in every hour <span class="math notranslate nohighlight">\(t\)</span> at minimum total annualized cost:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-072cf237-bd68-414f-bc6c-40a906943306">
-<span class="eqno">(26)<a class="headerlink" href="#equation-072cf237-bd68-414f-bc6c-40a906943306" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-d315ae62-8555-456d-bcd1-7e7637bb0377">
+<span class="eqno">(26)<a class="headerlink" href="#equation-d315ae62-8555-456d-bcd1-7e7637bb0377" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G_s, g_{s,t}} \quad \sum_s c_s G_s + \sum_{s,t} o_s g_{s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-aaa6f29b-003b-44f9-aa7b-5596e0effe41">
-<span class="eqno">(27)<a class="headerlink" href="#equation-aaa6f29b-003b-44f9-aa7b-5596e0effe41" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d7de4471-2649-4416-ab30-1b1901269a85">
+<span class="eqno">(27)<a class="headerlink" href="#equation-d7de4471-2649-4416-ab30-1b1901269a85" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_{s,t} &amp;= d_t &amp; \leftrightarrow \lambda_t \\
 0 \leq g_{s,t} &amp;\leq \bar{g}_{s,t} G_s \\
 G_s &amp;\geq 0
@@ -1183,7 +1183,7 @@ G_s &amp;\geq 0
       <td>26284.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.412</td>
+      <td>0.307</td>
     </tr>
   </tbody>
 </table>

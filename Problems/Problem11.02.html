@@ -845,13 +845,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <p>We include the charging and discharging efficiencies we enforce a cyclic state-of-charge condition, i.e. the state of charge at the beginning of the optimisation period must equal the final state of charge.</p>
 <p>The links <span class="math notranslate nohighlight">\(k\)</span> connect the two buses: the EV charger withdraws <span class="math notranslate nohighlight">\(f_{EV\,charger,t}\)</span> from the electricity bus and injects <span class="math notranslate nohighlight">\(\eta_{EV} f_{EV\,charger,t}\)</span> into the EV bus, and the vehicle-to-grid link (part c) withdraws <span class="math notranslate nohighlight">\(f_{V2G,t}\)</span> from the EV bus and injects <span class="math notranslate nohighlight">\(\eta_{EV} f_{V2G,t}\)</span> into the electricity bus, with <span class="math notranslate nohighlight">\(\eta_{EV}=0.9\)</span>. Both can only be used when the cars are plugged-in, so their power is limited by the availability profile <span class="math notranslate nohighlight">\(a_t\)</span> times their capacity <span class="math notranslate nohighlight">\(F_k\)</span>.</p>
 <p>The EV battery (part b) is a store on the EV bus with energy capacity <span class="math notranslate nohighlight">\(E^{EV}\)</span>, filling level <span class="math notranslate nohighlight">\(e^{EV}_t\)</span> and power <span class="math notranslate nohighlight">\(p^{EV}_t\)</span> (positive when discharging into the EV bus). Its filling level must be above the minimum filling level <span class="math notranslate nohighlight">\(\underline{e}_t E^{EV}\)</span> and is cyclic.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-56ff8ceb-64f8-456e-ade4-94a7df6ffbfc">
-<span class="eqno">(40)<a class="headerlink" href="#equation-56ff8ceb-64f8-456e-ade4-94a7df6ffbfc" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-59507180-f056-4fad-83ff-0aa718281789">
+<span class="eqno">(40)<a class="headerlink" href="#equation-59507180-f056-4fad-83ff-0aa718281789" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min \quad \sum_s c_s G_s + c_{bat} H + \sum_{s,t} o_s g_{s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c3c12ae2-3993-4392-8bb5-067dca704203">
-<span class="eqno">(41)<a class="headerlink" href="#equation-c3c12ae2-3993-4392-8bb5-067dca704203" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2e96490f-5e00-4ee5-bef7-8aa2e2829a8c">
+<span class="eqno">(41)<a class="headerlink" href="#equation-2e96490f-5e00-4ee5-bef7-8aa2e2829a8c" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_{s,t} + h^{dispatch}_t - h^{store}_t - f_{EV\,charger,t} + \eta_{EV} f_{V2G,t} &amp;= d^{el}_t &amp; \leftrightarrow \lambda^{el}_t \\
 \eta_{EV} f_{EV\,charger,t} - f_{V2G,t} + p^{EV}_t &amp;= d^{EV}_t &amp; \leftrightarrow \lambda^{EV}_t \\
 0 \leq g_{s,t} &amp;\leq \bar{g}_{s,t} G_s \\
@@ -1086,7 +1086,7 @@ e^{EV}_t &amp;= e^{EV}_{t-1} - p^{EV}_t, \quad e^{EV}_0 = e^{EV}_{|T|}
       <td>78844.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>1.536</td>
+      <td>1.28</td>
     </tr>
   </tbody>
 </table>
@@ -1297,7 +1297,7 @@ The energy capacity of that battery is based on the number of vehicles and the a
       <td>78844.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>2.177</td>
+      <td>1.887</td>
     </tr>
   </tbody>
 </table>
@@ -1469,7 +1469,7 @@ dtype: float64
       <td>78844.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>2.213</td>
+      <td>1.947</td>
     </tr>
   </tbody>
 </table>

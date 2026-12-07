@@ -823,13 +823,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <li><p>Every conversion technology <span class="math notranslate nohighlight">\(k\)</span> (electrolysis, methanolisation, DAC, heat pump) is a <em>link</em> with capacity <span class="math notranslate nohighlight">\(G_k\)</span> and flow <span class="math notranslate nohighlight">\(p_{k,t}\)</span>, measured at its input bus (bus 0). The link withdraws <span class="math notranslate nohighlight">\(p_{k,t}\)</span> from bus 0 and injects <span class="math notranslate nohighlight">\(\eta_{k,n}\, p_{k,t}\)</span> at every other bus <span class="math notranslate nohighlight">\(n\)</span> it is connected to. A negative <span class="math notranslate nohighlight">\(\eta_{k,n}\)</span> means that the link also consumes from bus <span class="math notranslate nohighlight">\(n\)</span> (e.g. methanolisation consumes electricity and CO<span class="math notranslate nohighlight">\(_2\)</span> in addition to hydrogen). We collect all of this in one matrix <span class="math notranslate nohighlight">\(\eta_{k,n}\)</span> with <span class="math notranslate nohighlight">\(\eta_{k,n}=-1\)</span> at bus 0.</p></li>
 <li><p>Every store <span class="math notranslate nohighlight">\(r\)</span> (hydrogen, methanol, CO<span class="math notranslate nohighlight">\(_2\)</span>) sits at one bus, has an energy capacity <span class="math notranslate nohighlight">\(E_r\)</span>, a filling level <span class="math notranslate nohighlight">\(e_{r,t}\)</span> and a dispatch <span class="math notranslate nohighlight">\(h_{r,t}\)</span> (positive when discharging). The stores have no cost and their filling level is cyclic.</p></li>
 </ul>
-<div class="amsmath math notranslate nohighlight" id="equation-646e58c6-2ab6-4ef9-86e6-cf7db1b48db3">
-<span class="eqno">(44)<a class="headerlink" href="#equation-646e58c6-2ab6-4ef9-86e6-cf7db1b48db3" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-b7b5e1c8-9b9a-4a06-8ea8-9c2cd831a335">
+<span class="eqno">(44)<a class="headerlink" href="#equation-b7b5e1c8-9b9a-4a06-8ea8-9c2cd831a335" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G, E, g, p, h, e} \quad c_W G_W + \sum_k c_k G_k + \sum_t o_W g_t
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5090d2bf-c47e-475c-be77-7ea6a4a6439a">
-<span class="eqno">(45)<a class="headerlink" href="#equation-5090d2bf-c47e-475c-be77-7ea6a4a6439a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ae974462-9c17-4bf6-8070-cae9c08fda1b">
+<span class="eqno">(45)<a class="headerlink" href="#equation-ae974462-9c17-4bf6-8070-cae9c08fda1b" title="Permalink to this equation">#</a></span>\[\begin{align}
 g_t \big|_{n=\text{electricity}} + \sum_k \eta_{k,n}\, p_{k,t} + \sum_{r \text{ at } n} h_{r,t} &amp;= d_{n,t} &amp; \leftrightarrow \lambda_{n,t} \\
 0 \leq g_t &amp;\leq \bar{g}_t G_W \\
 0 \leq p_{k,t} &amp;\leq G_k \\
@@ -1193,7 +1193,7 @@ We add a “free” store in the hydrogen, methanol and CO2 buses.</p>
       <td>96369.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>12.747</td>
+      <td>11.464</td>
     </tr>
   </tbody>
 </table>
@@ -1329,7 +1329,7 @@ Name: level, dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x7e98fe68a2a0&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x746b68169070&gt;
 </pre></div>
 </div>
 <img alt="../_images/1fea2b4d0ec58ff4aad5fea8289315467aadc238764a1d4cf5919ae6d846f9ed.png" src="../_images/1fea2b4d0ec58ff4aad5fea8289315467aadc238764a1d4cf5919ae6d846f9ed.png" />

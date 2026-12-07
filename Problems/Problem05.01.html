@@ -894,14 +894,14 @@ y_\ell = g_\ell + j b_\ell = \frac{1}{r^{pu}_\ell + j x^{pu}_\ell}, \qquad g_\el
 </div></div></div>
 </div>
 <p>Every bus <span class="math notranslate nohighlight">\(n\)</span> has a voltage magnitude <span class="math notranslate nohighlight">\(|V_n|\)</span> and a voltage angle <span class="math notranslate nohighlight">\(\theta_n\)</span>. For a line <span class="math notranslate nohighlight">\(\ell\)</span> from bus <span class="math notranslate nohighlight">\(i\)</span> (<code class="docutils literal notranslate"><span class="pre">bus0</span></code>) to bus <span class="math notranslate nohighlight">\(k\)</span> (<code class="docutils literal notranslate"><span class="pre">bus1</span></code>), the active and reactive power flowing into the line at bus <span class="math notranslate nohighlight">\(i\)</span> are</p>
-<div class="amsmath math notranslate nohighlight" id="equation-112912e2-264c-4d37-b48a-5f0a9759f3e8">
-<span class="eqno">(7)<a class="headerlink" href="#equation-112912e2-264c-4d37-b48a-5f0a9759f3e8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c88de6fc-4365-4609-9e08-9ecd6200044b">
+<span class="eqno">(7)<a class="headerlink" href="#equation-c88de6fc-4365-4609-9e08-9ecd6200044b" title="Permalink to this equation">#</a></span>\[\begin{align}
 p^0_\ell &amp;= g_\ell |V_i|^2 - |V_i||V_k| \left(g_\ell \cos(\theta_i - \theta_k) + b_\ell \sin(\theta_i - \theta_k)\right) \\
 q^0_\ell &amp;= -b_\ell |V_i|^2 - |V_i||V_k| \left(g_\ell \sin(\theta_i - \theta_k) - b_\ell \cos(\theta_i - \theta_k)\right)
 \end{align}\]</div>
 <p>and <span class="math notranslate nohighlight">\(p^1_\ell\)</span>, <span class="math notranslate nohighlight">\(q^1_\ell\)</span> at bus <span class="math notranslate nohighlight">\(k\)</span> follow by swapping <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(k\)</span>. The sum <span class="math notranslate nohighlight">\(p^0_\ell + p^1_\ell\)</span> is the loss in the line. The power injected at every bus (generation minus load) must flow out through the lines connected to it:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-eb9e4e85-1536-451b-9bb1-40f9189adb52">
-<span class="eqno">(8)<a class="headerlink" href="#equation-eb9e4e85-1536-451b-9bb1-40f9189adb52" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-14ec0492-0348-48a1-a6cd-359ea3accd9c">
+<span class="eqno">(8)<a class="headerlink" href="#equation-14ec0492-0348-48a1-a6cd-359ea3accd9c" title="Permalink to this equation">#</a></span>\[\begin{align}
 p_n &amp;= \sum_{\ell: n = \text{bus0}(\ell)} p^0_\ell + \sum_{\ell: n = \text{bus1}(\ell)} p^1_\ell \\
 q_n &amp;= \sum_{\ell: n = \text{bus0}(\ell)} q^0_\ell + \sum_{\ell: n = \text{bus1}(\ell)} q^1_\ell
 \end{align}\]</div>
@@ -1110,7 +1110,7 @@ q_n &amp;= \sum_{\ell: n = \text{bus0}(\ell)} q^0_\ell + \sum_{\ell: n = \text{b
       <td>24.0</td>
       <td>CNS</td>
       <td>PATH</td>
-      <td>0.01</td>
+      <td>0.009</td>
     </tr>
   </tbody>
 </table>
@@ -1169,8 +1169,8 @@ Name: level, dtype: float64
 </div>
 <p><strong>b) Calculate the power flows along the transmission lines using a linearized approximation (DC optimal power flow).</strong></p>
 <p>We can use linear power flows and get a similar solution. The linear power flow neglects the resistance and the reactive power, fixes all voltage magnitudes to 1 p.u. and linearizes <span class="math notranslate nohighlight">\(\sin(\theta_i - \theta_k) \approx \theta_i - \theta_k\)</span>. The flow in line <span class="math notranslate nohighlight">\(\ell\)</span> from bus <span class="math notranslate nohighlight">\(i\)</span> to bus <span class="math notranslate nohighlight">\(k\)</span> and the nodal balances are then</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2cc7f13b-140b-4a70-bc19-d0a6938f3005">
-<span class="eqno">(9)<a class="headerlink" href="#equation-2cc7f13b-140b-4a70-bc19-d0a6938f3005" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-1f29c219-5700-4884-9048-cffcd6be51b9">
+<span class="eqno">(9)<a class="headerlink" href="#equation-1f29c219-5700-4884-9048-cffcd6be51b9" title="Permalink to this equation">#</a></span>\[\begin{align}
 f_\ell &amp;= \frac{\theta_i - \theta_k}{x^{pu}_\ell} \\
 p_n &amp;= \sum_{\ell: n = \text{bus0}(\ell)} f_\ell - \sum_{\ell: n = \text{bus1}(\ell)} f_\ell
 \end{align}\]</div>
@@ -1231,7 +1231,7 @@ p_n &amp;= \sum_{\ell: n = \text{bus0}(\ell)} f_\ell - \sum_{\ell: n = \text{bus
       <td>9.0</td>
       <td>CNS</td>
       <td>PATH</td>
-      <td>0.009</td>
+      <td>0.008</td>
     </tr>
   </tbody>
 </table>

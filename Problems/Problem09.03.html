@@ -1016,13 +1016,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <section id="join-capacity-and-dispatch-optimization">
 <h3>Join capacity and dispatch optimization<a class="headerlink" href="#join-capacity-and-dispatch-optimization" title="Link to this heading">#</a></h3>
 <p>We use the model of Problem 9.2 without the CCGT: the capacities <span class="math notranslate nohighlight">\(G_s\)</span> and the dispatch <span class="math notranslate nohighlight">\(g_{s,t}\)</span> of the generators <span class="math notranslate nohighlight">\(s\)</span> (OCGT, onwind and solar) and the battery are optimized. The battery has a power capacity <span class="math notranslate nohighlight">\(H\)</span> (inverter, MW) and a fixed energy-to-power ratio of <span class="math notranslate nohighlight">\(h^{max}=2\)</span> hours, so its energy capacity is <span class="math notranslate nohighlight">\(2H\)</span> (MWh). It charges with power <span class="math notranslate nohighlight">\(h^{store}_t\)</span>, discharges with power <span class="math notranslate nohighlight">\(h^{dispatch}_t\)</span> and has a state of charge <span class="math notranslate nohighlight">\(e_t\)</span>. A generator with efficiency <span class="math notranslate nohighlight">\(\eta_s\)</span> burning a fuel with emission factor <span class="math notranslate nohighlight">\(e_s\)</span> (0.198 tCO<span class="math notranslate nohighlight">\(_2\)</span>/MWh<span class="math notranslate nohighlight">\(_{th}\)</span> for gas) emits <span class="math notranslate nohighlight">\(e_s\, g_{s,t}/\eta_s\)</span> tCO<span class="math notranslate nohighlight">\(_2\)</span>, and the total emissions are limited to <span class="math notranslate nohighlight">\(\bar{E}\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-011ff7ed-ce85-47b9-9137-21dbfbeddb8a">
-<span class="eqno">(32)<a class="headerlink" href="#equation-011ff7ed-ce85-47b9-9137-21dbfbeddb8a" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-d4283c76-4d00-4e76-891f-c7b7158d3a36">
+<span class="eqno">(32)<a class="headerlink" href="#equation-d4283c76-4d00-4e76-891f-c7b7158d3a36" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G_s, g_{s,t}, H, h_t, e_t} \quad \sum_s c_s G_s + c_{bat} H + \sum_{s,t} o_s g_{s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1f2c7f66-5922-4935-a1b3-39dd7c5af3ec">
-<span class="eqno">(33)<a class="headerlink" href="#equation-1f2c7f66-5922-4935-a1b3-39dd7c5af3ec" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6941af07-a371-4eb9-8177-09695ad03d21">
+<span class="eqno">(33)<a class="headerlink" href="#equation-6941af07-a371-4eb9-8177-09695ad03d21" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_{s,t} + h^{dispatch}_t - h^{store}_t &amp;= d_t &amp; \leftrightarrow \lambda_t \\
 0 \leq g_{s,t} &amp;\leq \bar{g}_{s,t} G_s \\
 0 \leq h^{store}_t, h^{dispatch}_t &amp;\leq H \\
@@ -1213,7 +1213,7 @@ e_{0} &amp;= e_{|T|} &amp; \text{(cyclic state of charge)} \\
       <td>52565.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>2.149</td>
+      <td>1.771</td>
     </tr>
   </tbody>
 </table>
