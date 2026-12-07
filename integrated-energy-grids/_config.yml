@@ -30,9 +30,9 @@ latex:
 
 # Information about where the book exists on the web
 repository:
-  url: https://github.com/OWNER/integrated-energy-grids-gamspy  # TODO: set to the repository hosting this port
+  url: https://github.com/mabdullahsoyturk/integrated-energy-grids  # TODO: set to the repository hosting this port
   path_to_book: integrated-energy-grids  # Optional path to your book, relative to the repository root
-  branch: main  # Which branch of the repository should be used when creating links (optional)
+  branch: master  # Which branch of the repository should be used when creating links (optional)
 
 # Add GitHub buttons to your book
 # See https://jupyterbook.org/customize/config.html #add-a-link-to-your-repository
