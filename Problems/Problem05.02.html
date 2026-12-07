@@ -639,13 +639,13 @@
 </div></div></div>
 </div>
 <p>The economic dispatch problem minimizes the operational cost of the generators <span class="math notranslate nohighlight">\(s\)</span> such that the generation <span class="math notranslate nohighlight">\(g_s\)</span> meets the demand <span class="math notranslate nohighlight">\(d\)</span> and stays within the installed capacity <span class="math notranslate nohighlight">\(G_s\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-398f2fd6-05ab-4c6f-9139-13292f9c049c">
-<span class="eqno">(12)<a class="headerlink" href="#equation-398f2fd6-05ab-4c6f-9139-13292f9c049c" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-846ac606-4f27-43c9-b615-5aa077472677">
+<span class="eqno">(12)<a class="headerlink" href="#equation-846ac606-4f27-43c9-b615-5aa077472677" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_s} \quad \sum_s o_s g_s
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3e9be9a4-7303-4d38-8ab5-f2cb89baa282">
-<span class="eqno">(13)<a class="headerlink" href="#equation-3e9be9a4-7303-4d38-8ab5-f2cb89baa282" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5d2a4912-9c31-44a9-9756-2eb1ad279726">
+<span class="eqno">(13)<a class="headerlink" href="#equation-5d2a4912-9c31-44a9-9756-2eb1ad279726" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_s &amp;= d &amp; \leftrightarrow \lambda \\
 0 \leq g_s &amp;\leq G_s &amp; \leftrightarrow \mu_s
 \end{align}\]</div>
@@ -727,7 +727,7 @@
       <td>3.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.01</td>
+      <td>0.009</td>
     </tr>
   </tbody>
 </table>
@@ -836,7 +836,7 @@ dtype: float64
       <td>3.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.01</td>
+      <td>0.009</td>
     </tr>
   </tbody>
 </table>

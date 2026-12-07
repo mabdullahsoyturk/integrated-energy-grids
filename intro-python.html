@@ -2007,7 +2007,23 @@ Uranus
 <p class="expanded admonition-title">Hide code cell content</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">convert_unit</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">from_unit</span><span class="p">,</span> <span class="n">to_unit</span><span class="o">=</span><span class="s2">"Wh"</span><span class="p">):</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1 J = 0.2390 cal = 0.0009478 Btu = 0.0002778 Wh = 2.388e-11 toe = 3.412e-11 tce</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_joule</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">from_unit</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">from_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"cal"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="o">/</span> <span class="mf">0.2390</span>
+    <span class="k">elif</span> <span class="n">from_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Btu"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="o">/</span> <span class="mf">0.0009478</span>
+    <span class="k">elif</span> <span class="n">from_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Wh"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="o">/</span> <span class="mf">0.0002778</span>
+    <span class="k">elif</span> <span class="n">from_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"toe"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="o">/</span> <span class="mf">2.388e-11</span>
+    <span class="k">elif</span> <span class="n">from_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"tce"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span> <span class="o">/</span> <span class="mf">3.412e-11</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_unit</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">from_unit</span><span class="p">,</span> <span class="n">to_unit</span><span class="o">=</span><span class="s2">"Wh"</span><span class="p">):</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">to_joule</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">from_unit</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">to_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"cal"</span><span class="p">):</span>
         <span class="n">x</span> <span class="o">*=</span> <span class="mf">0.2390</span>
@@ -2016,9 +2032,9 @@ Uranus
     <span class="k">elif</span> <span class="n">to_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Wh"</span><span class="p">):</span>
         <span class="n">x</span> <span class="o">*=</span> <span class="mf">0.0002778</span>
     <span class="k">elif</span> <span class="n">to_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"toe"</span><span class="p">):</span>
-        <span class="n">x</span> <span class="o">/=</span> <span class="mf">2.388e11</span>
+        <span class="n">x</span> <span class="o">*=</span> <span class="mf">2.388e-11</span>
     <span class="k">elif</span> <span class="n">to_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"tce"</span><span class="p">):</span>
-        <span class="n">x</span> <span class="o">/=</span> <span class="mf">3.412e11</span>
+        <span class="n">x</span> <span class="o">*=</span> <span class="mf">3.412e-11</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span>
 
@@ -2028,7 +2044,7 @@ Uranus
 </div>
 </details>
 </div>
-<div class="cell tag_hide-cell tag_raises-exception docutils container">
+<div class="cell tag_hide-cell docutils container">
 <details class="admonition hide above-input">
 <summary aria-label="Toggle hidden content">
 <p class="collapsed admonition-title">Show code cell content</p>
@@ -2040,19 +2056,7 @@ Uranus
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">93</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">convert_unit</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="s2">"toe"</span><span class="p">)</span>
-
-<span class="nn">Cell In[92], line 2,</span> in <span class="ni">convert_unit</span><span class="nt">(value, from_unit, to_unit)</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span><span class="w"> </span><span class="nf">convert_unit</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">from_unit</span><span class="p">,</span> <span class="n">to_unit</span><span class="o">=</span><span class="s2">"Wh"</span><span class="p">):</span>
-<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="n">x</span> <span class="o">=</span> <span class="n">to_joule</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">from_unit</span><span class="p">)</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span>     <span class="k">if</span> <span class="n">to_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"cal"</span><span class="p">):</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span>         <span class="n">x</span> <span class="o">*=</span> <span class="mf">0.2390</span>
-<span class="g g-Whitespace">      </span><span class="mi">5</span>     <span class="k">elif</span> <span class="n">to_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Btu"</span><span class="p">):</span>
-
-<span class="ne">NameError</span>: name 'to_joule' is not defined
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2326633165.8291454
 </pre></div>
 </div>
 </div>
@@ -2085,7 +2089,7 @@ Uranus
 </div>
 </details>
 </div>
-<div class="cell tag_hide-cell tag_raises-exception docutils container">
+<div class="cell tag_hide-cell docutils container">
 <details class="admonition hide above-input">
 <summary aria-label="Toggle hidden content">
 <p class="collapsed admonition-title">Show code cell content</p>
@@ -2099,21 +2103,31 @@ Uranus
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">96</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="n">units</span><span class="p">):</span>
-<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="n">x</span> <span class="o">=</span> <span class="n">convert_unit</span><span class="p">(</span><span class="n">convert_unit</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span>     <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-
-<span class="nn">Cell In[92], line 2,</span> in <span class="ni">convert_unit</span><span class="nt">(value, from_unit, to_unit)</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span><span class="w"> </span><span class="nf">convert_unit</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">from_unit</span><span class="p">,</span> <span class="n">to_unit</span><span class="o">=</span><span class="s2">"Wh"</span><span class="p">):</span>
-<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="n">x</span> <span class="o">=</span> <span class="n">to_joule</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">from_unit</span><span class="p">)</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span>     <span class="k">if</span> <span class="n">to_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"cal"</span><span class="p">):</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span>         <span class="n">x</span> <span class="o">*=</span> <span class="mf">0.2390</span>
-<span class="g g-Whitespace">      </span><span class="mi">5</span>     <span class="k">elif</span> <span class="n">to_unit</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Btu"</span><span class="p">):</span>
-
-<span class="ne">NameError</span>: name 'to_joule' is not defined
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.00000000000001
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
+100.0
 </pre></div>
 </div>
 </div>

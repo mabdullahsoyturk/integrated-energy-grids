@@ -620,13 +620,13 @@
 <h2>From structured data to optimisation<a class="headerlink" href="#from-structured-data-to-optimisation" title="Link to this heading">#</a></h2>
 <p>Each component is associated with a set of variables and constraints that are added to the optimisation model based on the input data of the components.</p>
 <p>For an <em>hourly</em> electricity market simulation, the optimisation problem looks like this</p>
-<div class="amsmath math notranslate nohighlight" id="equation-eab31d6d-e6d5-486c-be69-c96f3ddb659d">
-<span class="eqno">(1)<a class="headerlink" href="#equation-eab31d6d-e6d5-486c-be69-c96f3ddb659d" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-b2bd3eff-ad22-438d-8839-cf5acc6b0096">
+<span class="eqno">(1)<a class="headerlink" href="#equation-b2bd3eff-ad22-438d-8839-cf5acc6b0096" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_{i,s,t}; f_{\ell,t}; g_{i,r,t,\text{charge}}; g_{i,r,t,\text{discharge}}; e_{i,r,t}} \sum_s o_{s} g_{i,s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-225205da-3997-469d-92f3-66cc980dff79">
-<span class="eqno">(2)<a class="headerlink" href="#equation-225205da-3997-469d-92f3-66cc980dff79" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-61a0edd1-8753-4c18-842e-fe94de3bbc8e">
+<span class="eqno">(2)<a class="headerlink" href="#equation-61a0edd1-8753-4c18-842e-fe94de3bbc8e" title="Permalink to this equation">#</a></span>\[\begin{align}
 0 &amp; \leq g_{i,s,t} \leq \hat{g}_{i,s,t} G_{i,s}  &amp; \text{generation limits : generator} \\
 -P_\ell &amp;\leq p_{\ell,t} \leq P_\ell &amp; \text{transmission limits : line}  \\
 d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{i,r,t,\text{charge}} - \sum_\ell K_{i\ell} p_{\ell,t} &amp; \text{KCL : bus} \\
@@ -663,13 +663,13 @@ d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{
 <section id="simple-electricity-market-economic-dispatch-example">
 <h2>Simple electricity market (economic dispatch) example<a class="headerlink" href="#simple-electricity-market-economic-dispatch-example" title="Link to this heading">#</a></h2>
 <p>Let’s assume we want to minimize the operational cost of an electricity system representing South Africa and Mozambique subject to generator limits and meeting the loads:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-88bc3abc-820f-4f41-bbe8-8bc0ed02db87">
-<span class="eqno">(3)<a class="headerlink" href="#equation-88bc3abc-820f-4f41-bbe8-8bc0ed02db87" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-3a06a70e-2b0a-4572-b270-e36726fa1e95">
+<span class="eqno">(3)<a class="headerlink" href="#equation-3a06a70e-2b0a-4572-b270-e36726fa1e95" title="Permalink to this equation">#</a></span>\[\begin{equation}
   \min_{g_s} \sum_s o_s g_s
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-24955025-d6b2-4981-832e-98a88f71f269">
-<span class="eqno">(4)<a class="headerlink" href="#equation-24955025-d6b2-4981-832e-98a88f71f269" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-34e997c1-d209-43b8-89db-3496311f480e">
+<span class="eqno">(4)<a class="headerlink" href="#equation-34e997c1-d209-43b8-89db-3496311f480e" title="Permalink to this equation">#</a></span>\[\begin{align}
   \sum_s g_s &amp;= d \\
   g_s &amp;\leq G_s \\
   g_s &amp;\geq 0
@@ -720,7 +720,9 @@ d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{
 </section>
 <section id="organising-the-input-data">
 <h2>Organising the input data<a class="headerlink" href="#organising-the-input-data" title="Link to this heading">#</a></h2>
-<p>It is convenient to organise the data of each type of component in a <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code>, with one row per component and one column per attribute. We start with the <strong>buses</strong>, the fundamental nodes of the network, to which all other components like loads, generators and transmission lines attach. For each bus, we store its coordinates (longitude <code class="docutils literal notranslate"><span class="pre">x</span></code> and latitude <code class="docutils literal notranslate"><span class="pre">y</span></code>) and its load.</p>
+<p>It is convenient to organise the data of each type of component in a <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code>, with one row per component and one column per attribute. We start with the <strong>buses</strong>, the fundamental nodes of the network, to which all other components like loads, generators and transmission lines attach. They enforce energy conservation for all elements feeding in and out of it (i.e. Kirchhoff’s Current Law).</p>
+<img src="https://raw.githubusercontent.com/PyPSA/PyPSA/v1.4.0/docs/assets/images/buses.png" width="500px" />
+<p>For each bus, we store its coordinates (longitude <code class="docutils literal notranslate"><span class="pre">x</span></code> and latitude <code class="docutils literal notranslate"><span class="pre">y</span></code>) and its load.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -976,13 +978,13 @@ d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{
 <section id="building-the-optimisation-problem">
 <h2>Building the optimisation problem<a class="headerlink" href="#building-the-optimisation-problem" title="Link to this heading">#</a></h2>
 <p>Now we write the economic dispatch problem with a network:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0778a841-05dd-4b27-a03d-ae5462ddc7b9">
-<span class="eqno">(5)<a class="headerlink" href="#equation-0778a841-05dd-4b27-a03d-ae5462ddc7b9" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-c6b82ab3-b115-43f8-9bae-df31634ab8fd">
+<span class="eqno">(5)<a class="headerlink" href="#equation-c6b82ab3-b115-43f8-9bae-df31634ab8fd" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_s, p_\ell} \sum_s o_s g_s
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e11d35c1-0a90-4902-bfd4-ad2b9b52041c">
-<span class="eqno">(6)<a class="headerlink" href="#equation-e11d35c1-0a90-4902-bfd4-ad2b9b52041c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5ee4885f-3a6b-44d3-94a8-94d2c077e5d0">
+<span class="eqno">(6)<a class="headerlink" href="#equation-5ee4885f-3a6b-44d3-94a8-94d2c077e5d0" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_{s \in i} g_s - \sum_\ell K_{i\ell} p_\ell &amp;= d_i &amp; \leftrightarrow \lambda_i &amp; \quad \text{KCL : bus} \\
 g_s &amp;\leq G_s &amp; \leftrightarrow \bar{\mu}_s &amp; \quad \text{generation limits} \\
 -P_\ell \leq p_\ell &amp;\leq P_\ell &amp; \leftrightarrow \underline{\mu}_\ell, \bar{\mu}_\ell &amp; \quad \text{transmission limits}\\
@@ -2510,13 +2512,13 @@ Name: count, dtype: int64
 <section id="the-optimisation-problem">
 <h3>The optimisation problem<a class="headerlink" href="#the-optimisation-problem" title="Link to this heading">#</a></h3>
 <p>The dispatch problem extends the first example with time steps <span class="math notranslate nohighlight">\(t\)</span>, the linear power flow and storage units <span class="math notranslate nohighlight">\(r\)</span>. Every branch <span class="math notranslate nohighlight">\(\ell\)</span> (line or transformer) has a flow <span class="math notranslate nohighlight">\(p_{\ell,t}\)</span> and every bus <span class="math notranslate nohighlight">\(i\)</span> a voltage angle <span class="math notranslate nohighlight">\(\theta_{i,t}\)</span>. The storage units dispatch <span class="math notranslate nohighlight">\(h^{dis}_{r,t}\)</span> and store <span class="math notranslate nohighlight">\(h^{sto}_{r,t}\)</span>, with a state of charge <span class="math notranslate nohighlight">\(e_{r,t}\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-158e8b05-58b0-41e3-833d-7ccfcfd5edee">
-<span class="eqno">(7)<a class="headerlink" href="#equation-158e8b05-58b0-41e3-833d-7ccfcfd5edee" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-a658e604-8924-42ab-9361-b6da6a05e3ba">
+<span class="eqno">(7)<a class="headerlink" href="#equation-a658e604-8924-42ab-9361-b6da6a05e3ba" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g, p, \theta, h, e} \quad \sum_{s,t} o_s g_{s,t} + \sum_{r,t} o_r h^{dis}_{r,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f053d023-5425-4d44-b3c9-f73cdaa3ad11">
-<span class="eqno">(8)<a class="headerlink" href="#equation-f053d023-5425-4d44-b3c9-f73cdaa3ad11" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-20498eee-fbb6-425b-92b0-aecfdab7a333">
+<span class="eqno">(8)<a class="headerlink" href="#equation-20498eee-fbb6-425b-92b0-aecfdab7a333" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_{s \text{ at } i} g_{s,t} + \sum_{r \text{ at } i} \left(h^{dis}_{r,t} - h^{sto}_{r,t}\right) - \sum_\ell K_{i\ell}\, p_{\ell,t} &amp;= d_{i,t} &amp; \leftrightarrow \lambda_{i,t} \\
 x_\ell\, p_{\ell,t} &amp;= \sum_i K_{i\ell}\, \theta_{i,t} \\
 0 \leq g_{s,t} &amp;\leq \bar{g}_{s,t} G_s \\
@@ -2666,7 +2668,7 @@ e_{r,t} &amp;= e_{r,t-1} + \eta^{sto}_r h^{sto}_{r,t} - h^{dis}_{r,t} / \eta^{di
       <td>73681.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>3.208</td>
+      <td>3.318</td>
     </tr>
   </tbody>
 </table>
@@ -2746,7 +2748,7 @@ e_{r,t} &amp;= e_{r,t-1} + \eta^{sto}_r h^{sto}_{r,t} - h^{dis}_{r,t} / \eta^{di
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x716c93da7a70&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x747496f32480&gt;
 </pre></div>
 </div>
 <img alt="_images/6fb8cb12e042fbcd6d0e755dfc03cad7e2d940d7e7737c5b6008bca11c8ebd57.png" src="_images/6fb8cb12e042fbcd6d0e755dfc03cad7e2d940d7e7737c5b6008bca11c8ebd57.png" />
@@ -2834,7 +2836,7 @@ e_{r,t} &amp;= e_{r,t-1} + \eta^{sto}_r h^{sto}_{r,t} - h^{dis}_{r,t} / \eta^{di
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x716c9638ff80&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x747497742960&gt;
 </pre></div>
 </div>
 <img alt="_images/f3f6e5d277111500ace03845a6316904e3a0f4d2262873656b136557aa458680.png" src="_images/f3f6e5d277111500ace03845a6316904e3a0f4d2262873656b136557aa458680.png" />
