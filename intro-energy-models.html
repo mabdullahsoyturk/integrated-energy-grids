@@ -519,6 +519,10 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-the-model">Modifying the model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-import-and-export">Data import and export</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-series">Time series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-following-example-is-optional-and-not-covered-in-the-course-integrated-energy-grids">The following example is optional and not covered in the course “Integrated Energy Grids”</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-optimisation-problem">The optimisation problem</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -616,13 +620,13 @@
 <h2>From structured data to optimisation<a class="headerlink" href="#from-structured-data-to-optimisation" title="Link to this heading">#</a></h2>
 <p>Each component is associated with a set of variables and constraints that are added to the optimisation model based on the input data of the components.</p>
 <p>For an <em>hourly</em> electricity market simulation, the optimisation problem looks like this</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5381cd61-999c-4ef8-9e00-b3869d1b605b">
-<span class="eqno">(1)<a class="headerlink" href="#equation-5381cd61-999c-4ef8-9e00-b3869d1b605b" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-eab31d6d-e6d5-486c-be69-c96f3ddb659d">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eab31d6d-e6d5-486c-be69-c96f3ddb659d" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_{i,s,t}; f_{\ell,t}; g_{i,r,t,\text{charge}}; g_{i,r,t,\text{discharge}}; e_{i,r,t}} \sum_s o_{s} g_{i,s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9c92c5d0-4ae3-4b01-b843-048baa5e4a9b">
-<span class="eqno">(2)<a class="headerlink" href="#equation-9c92c5d0-4ae3-4b01-b843-048baa5e4a9b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-225205da-3997-469d-92f3-66cc980dff79">
+<span class="eqno">(2)<a class="headerlink" href="#equation-225205da-3997-469d-92f3-66cc980dff79" title="Permalink to this equation">#</a></span>\[\begin{align}
 0 &amp; \leq g_{i,s,t} \leq \hat{g}_{i,s,t} G_{i,s}  &amp; \text{generation limits : generator} \\
 -P_\ell &amp;\leq p_{\ell,t} \leq P_\ell &amp; \text{transmission limits : line}  \\
 d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{i,r,t,\text{charge}} - \sum_\ell K_{i\ell} p_{\ell,t} &amp; \text{KCL : bus} \\
@@ -659,13 +663,13 @@ d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{
 <section id="simple-electricity-market-economic-dispatch-example">
 <h2>Simple electricity market (economic dispatch) example<a class="headerlink" href="#simple-electricity-market-economic-dispatch-example" title="Link to this heading">#</a></h2>
 <p>Let’s assume we want to minimize the operational cost of an electricity system representing South Africa and Mozambique subject to generator limits and meeting the loads:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-33550adc-431e-4cd7-a5a7-9602e1cc4a39">
-<span class="eqno">(3)<a class="headerlink" href="#equation-33550adc-431e-4cd7-a5a7-9602e1cc4a39" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-88bc3abc-820f-4f41-bbe8-8bc0ed02db87">
+<span class="eqno">(3)<a class="headerlink" href="#equation-88bc3abc-820f-4f41-bbe8-8bc0ed02db87" title="Permalink to this equation">#</a></span>\[\begin{equation}
   \min_{g_s} \sum_s o_s g_s
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-194a666a-ae67-40ff-b5bf-83a44bbfd81a">
-<span class="eqno">(4)<a class="headerlink" href="#equation-194a666a-ae67-40ff-b5bf-83a44bbfd81a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-24955025-d6b2-4981-832e-98a88f71f269">
+<span class="eqno">(4)<a class="headerlink" href="#equation-24955025-d6b2-4981-832e-98a88f71f269" title="Permalink to this equation">#</a></span>\[\begin{align}
   \sum_s g_s &amp;= d \\
   g_s &amp;\leq G_s \\
   g_s &amp;\geq 0
@@ -972,13 +976,13 @@ d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{
 <section id="building-the-optimisation-problem">
 <h2>Building the optimisation problem<a class="headerlink" href="#building-the-optimisation-problem" title="Link to this heading">#</a></h2>
 <p>Now we write the economic dispatch problem with a network:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ce717393-714b-40dd-bc87-11aeb0b6f5ae">
-<span class="eqno">(5)<a class="headerlink" href="#equation-ce717393-714b-40dd-bc87-11aeb0b6f5ae" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-0778a841-05dd-4b27-a03d-ae5462ddc7b9">
+<span class="eqno">(5)<a class="headerlink" href="#equation-0778a841-05dd-4b27-a03d-ae5462ddc7b9" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_s, p_\ell} \sum_s o_s g_s
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4768c5c8-1929-4e55-bea9-e61bdc816037">
-<span class="eqno">(6)<a class="headerlink" href="#equation-4768c5c8-1929-4e55-bea9-e61bdc816037" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e11d35c1-0a90-4902-bfd4-ad2b9b52041c">
+<span class="eqno">(6)<a class="headerlink" href="#equation-e11d35c1-0a90-4902-bfd4-ad2b9b52041c" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_{s \in i} g_s - \sum_\ell K_{i\ell} p_\ell &amp;= d_i &amp; \leftrightarrow \lambda_i &amp; \quad \text{KCL : bus} \\
 g_s &amp;\leq G_s &amp; \leftrightarrow \bar{\mu}_s &amp; \quad \text{generation limits} \\
 -P_\ell \leq p_\ell &amp;\leq P_\ell &amp; \leftrightarrow \underline{\mu}_\ell, \bar{\mu}_\ell &amp; \quad \text{transmission limits}\\
@@ -1360,76 +1364,235 @@ Name: level, dtype: float64
 <p>For plotting the network, we use <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> and <code class="docutils literal notranslate"><span class="pre">cartopy</span></code> to plot the maps.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cartopy.crs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ccrs</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cartopy.crs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ccrs</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">cartopy.feature</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cfeature</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cartopy.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">DownloadWarning</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineCollection</span><span class="p">,</span> <span class="n">PatchCollection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Patch</span><span class="p">,</span> <span class="n">Wedge</span>
+
+<span class="c1"># cartopy downloads the coastlines and borders the first time they are used</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">DownloadWarning</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>We write a small function that draws the buses as circles at their coordinates and the lines as straight lines between them.</p>
+<p>PyPSA has a built-in plotting function, <code class="docutils literal notranslate"><span class="pre">n.plot()</span></code>. Here, we write a small function <code class="docutils literal notranslate"><span class="pre">plot_network</span></code> that does the same with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>: it draws the lines as straight lines between their buses and the buses as circles at their coordinates. As in PyPSA, the area of a bus circle is proportional to <code class="docutils literal notranslate"><span class="pre">bus_sizes</span></code> (its radius is the square root of <code class="docutils literal notranslate"><span class="pre">bus_sizes</span></code>, in degrees), and the size, the color of the buses and the color and width of the lines can be a single value or a <code class="docutils literal notranslate"><span class="pre">pandas.Series</span></code> with one value per bus or line. Numbers are mapped to colors with a colormap <code class="docutils literal notranslate"><span class="pre">cmap</span></code> and a normalization <code class="docutils literal notranslate"><span class="pre">norm</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">bus_colors</span><span class="o">=</span><span class="s2">"cadetblue"</span><span class="p">,</span> <span class="n">line_widths</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">line_colors</span><span class="o">=</span><span class="s2">"rosybrown"</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cfeature</span><span class="o">.</span><span class="n">LAND</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"whitesmoke"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cfeature</span><span class="o">.</span><span class="n">COASTLINE</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cfeature</span><span class="o">.</span><span class="n">BORDERS</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">buses</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">bus0</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">],</span> <span class="n">buses</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">bus1</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">]]</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">buses</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">bus0</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">],</span> <span class="n">buses</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">bus1</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">]]</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">line_colors</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="n">line_widths</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">buses</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">buses</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">bus_sizes</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">bus_colors</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
-    <span class="k">for</span> <span class="n">bus</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">buses</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">bus</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_extent</span><span class="p">(</span>
-        <span class="p">[</span><span class="n">buses</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="n">margin</span><span class="p">,</span> <span class="n">buses</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">margin</span><span class="p">,</span> <span class="n">buses</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="n">margin</span><span class="p">,</span> <span class="n">buses</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">margin</span><span class="p">],</span>
-        <span class="n">crs</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">(),</span>
-    <span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_network</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">,</span>
+    <span class="n">buses</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">,</span>
+    <span class="n">bus_sizes</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">bus_colors</span><span class="o">=</span><span class="s2">"cadetblue"</span><span class="p">,</span>
+    <span class="n">bus_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">bus_cmap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">bus_norm</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">carrier_colors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">line_colors</span><span class="o">=</span><span class="s2">"rosybrown"</span><span class="p">,</span>
+    <span class="n">line_widths</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+    <span class="n">line_cmap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">line_norm</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">margin</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">geomap</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">color_geomap</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plot buses (circles or pie charts) and lines on a map (geomap=True) or on plain axes."""</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">project</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="c1"># longitude/latitude to the coordinates of the axes</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">geomap</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">xy</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">transform_points</span><span class="p">(</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">xy</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xy</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
 
-<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">EqualEarth</span><span class="p">())</span>
-<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">per_component</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">values</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span>
+
+    <span class="k">if</span> <span class="n">geomap</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">color_geomap</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cfeature</span><span class="o">.</span><span class="n">OCEAN</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cfeature</span><span class="o">.</span><span class="n">LAND</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"whitesmoke"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cfeature</span><span class="o">.</span><span class="n">COASTLINE</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cfeature</span><span class="o">.</span><span class="n">BORDERS</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
+
+    <span class="n">bx</span><span class="p">,</span> <span class="n">by</span> <span class="o">=</span> <span class="n">project</span><span class="p">(</span><span class="n">buses</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">buses</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">bx</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">by</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">buses</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="c1"># length of one degree of longitude in the coordinates of the axes, to convert the radius of the buses</span>
+    <span class="n">px</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">project</span><span class="p">([</span><span class="n">buses</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">buses</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="n">buses</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">degree</span> <span class="o">=</span> <span class="n">px</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">px</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="c1"># lines</span>
+    <span class="n">segments</span> <span class="o">=</span> <span class="p">[[</span><span class="n">position</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">b0</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">position</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">b1</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">]</span> <span class="k">for</span> <span class="n">b0</span><span class="p">,</span> <span class="n">b1</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">lines</span><span class="o">.</span><span class="n">bus0</span><span class="p">,</span> <span class="n">lines</span><span class="o">.</span><span class="n">bus1</span><span class="p">)]</span>
+    <span class="n">line_collection</span> <span class="o">=</span> <span class="n">LineCollection</span><span class="p">(</span><span class="n">segments</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="n">per_component</span><span class="p">(</span><span class="n">line_widths</span><span class="p">,</span> <span class="n">lines</span><span class="o">.</span><span class="n">index</span><span class="p">),</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">line_colors</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">):</span>
+        <span class="n">line_collection</span><span class="o">.</span><span class="n">set_array</span><span class="p">(</span><span class="n">line_colors</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">lines</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">line_collection</span><span class="o">.</span><span class="n">set_cmap</span><span class="p">(</span><span class="n">line_cmap</span><span class="p">)</span>
+        <span class="n">line_collection</span><span class="o">.</span><span class="n">set_norm</span><span class="p">(</span><span class="n">line_norm</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">line_collection</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">line_colors</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_collection</span><span class="p">(</span><span class="n">line_collection</span><span class="p">)</span>
+
+    <span class="c1"># buses: pie charts if bus_sizes is indexed by bus and carrier, circles otherwise</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bus_sizes</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="ow">and</span> <span class="n">bus_sizes</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">nlevels</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">patches</span><span class="p">,</span> <span class="n">colors</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">bus</span><span class="p">,</span> <span class="n">mix</span> <span class="ow">in</span> <span class="n">bus_sizes</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+            <span class="n">mix</span> <span class="o">=</span> <span class="n">mix</span><span class="o">.</span><span class="n">droplevel</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">mix</span> <span class="o">=</span> <span class="n">mix</span><span class="p">[</span><span class="n">mix</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+            <span class="n">radius</span><span class="p">,</span> <span class="n">start</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mix</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">*</span> <span class="n">degree</span><span class="p">,</span> <span class="mf">0.0</span>
+            <span class="k">for</span> <span class="n">carrier</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">mix</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">angle</span> <span class="o">=</span> <span class="mi">360</span> <span class="o">*</span> <span class="n">value</span> <span class="o">/</span> <span class="n">mix</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+                <span class="n">patches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Wedge</span><span class="p">(</span><span class="n">position</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">bus</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">start</span> <span class="o">+</span> <span class="n">angle</span><span class="p">))</span>
+                <span class="n">colors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">carrier_colors</span><span class="p">[</span><span class="n">carrier</span><span class="p">])</span>
+                <span class="n">start</span> <span class="o">+=</span> <span class="n">angle</span>
+        <span class="n">bus_collection</span> <span class="o">=</span> <span class="n">PatchCollection</span><span class="p">(</span><span class="n">patches</span><span class="p">,</span> <span class="n">facecolors</span><span class="o">=</span><span class="n">colors</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">bus_alpha</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sizes</span> <span class="o">=</span> <span class="n">per_component</span><span class="p">(</span><span class="n">bus_sizes</span><span class="p">,</span> <span class="n">buses</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">buses</span><span class="p">))</span>
+        <span class="n">patches</span> <span class="o">=</span> <span class="p">[</span><span class="n">Circle</span><span class="p">(</span><span class="n">xy</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="o">*</span> <span class="n">degree</span><span class="p">)</span> <span class="k">for</span> <span class="n">xy</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">position</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">sizes</span><span class="p">))]</span>
+        <span class="n">bus_collection</span> <span class="o">=</span> <span class="n">PatchCollection</span><span class="p">(</span><span class="n">patches</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">bus_alpha</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bus_colors</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">):</span>
+            <span class="n">bus_collection</span><span class="o">.</span><span class="n">set_array</span><span class="p">(</span><span class="n">bus_colors</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">buses</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+            <span class="n">bus_collection</span><span class="o">.</span><span class="n">set_cmap</span><span class="p">(</span><span class="n">bus_cmap</span><span class="p">)</span>
+            <span class="n">bus_collection</span><span class="o">.</span><span class="n">set_norm</span><span class="p">(</span><span class="n">bus_norm</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">bus_collection</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="n">bus_colors</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_collection</span><span class="p">(</span><span class="n">bus_collection</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">labels</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">bus</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="ow">in</span> <span class="n">position</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">bus</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">)</span>
+
+    <span class="c1"># the margin is a fraction of the extent of the buses, as in PyPSA</span>
+    <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">buses</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">buses</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">buses</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">buses</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span> <span class="o">*</span> <span class="n">margin</span><span class="p">,</span> <span class="p">(</span><span class="n">y1</span> <span class="o">-</span> <span class="n">y0</span><span class="p">)</span> <span class="o">*</span> <span class="n">margin</span>
+    <span class="k">if</span> <span class="n">geomap</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_extent</span><span class="p">([</span><span class="n">x0</span> <span class="o">-</span> <span class="n">dx</span><span class="p">,</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="n">y0</span> <span class="o">-</span> <span class="n">dy</span><span class="p">,</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">dy</span><span class="p">],</span> <span class="n">crs</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">x0</span> <span class="o">-</span> <span class="n">dx</span><span class="p">,</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">dx</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">y0</span> <span class="o">-</span> <span class="n">dy</span><span class="p">,</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">dy</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">title</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">bus_collection</span><span class="p">,</span> <span class="n">line_collection</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
+<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">buses</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">True</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/6bc45da6afd4e5e388edda58240f827303ac39b36e72041ec9959c7510523cd6.png" src="_images/6bc45da6afd4e5e388edda58240f827303ac39b36e72041ec9959c7510523cd6.png" />
+<img alt="_images/600aa047df5ed0b782f9c9bd46abce23a8fd10a2454a4ee3f6525dc658305865.png" src="_images/600aa047df5ed0b782f9c9bd46abce23a8fd10a2454a4ee3f6525dc658305865.png" />
 </div>
 </div>
-<p>We can use the size of the buses to display the regional distribution of load:</p>
+<p>Since we have provided <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinates for our buses, <code class="docutils literal notranslate"><span class="pre">plot_network</span></code> plots the network on a map by default. Of course, there’s an option to deactivate this behaviour and use plain <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> axes:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">buses</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">geomap</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">True</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/4b8e0efccc78c8b7a284cd395cdb9d09ebef6f44de1c155118bbb7503dc69432.png" src="_images/4b8e0efccc78c8b7a284cd395cdb9d09ebef6f44de1c155118bbb7503dc69432.png" />
+</div>
+</div>
+<p>The function has a variety of styling arguments to tweak the appearance of the buses, the lines and the map in the background:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
+<span class="n">plot_network</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">,</span>
+    <span class="n">buses</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">,</span>
+    <span class="n">margin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">bus_sizes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">bus_colors</span><span class="o">=</span><span class="s2">"orange"</span><span class="p">,</span>
+    <span class="n">bus_alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+    <span class="n">color_geomap</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">line_colors</span><span class="o">=</span><span class="s2">"orchid"</span><span class="p">,</span>
+    <span class="n">line_widths</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Test"</span><span class="p">,</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/1ebee722077adfa647b066ed79e1b0cca3ecbc8725ff950ee8a44e67b53c638b.png" src="_images/1ebee722077adfa647b066ed79e1b0cca3ecbc8725ff950ee8a44e67b53c638b.png" />
+</div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">cartopy</span></code> we can also control the projection of the map:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">EqualEarth</span><span class="p">())</span>
-<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="n">buses</span><span class="p">[</span><span class="s2">"load"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">20</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">buses</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">True</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/6926a224aa65261e68a0747d17ca80c21515ded56bbfd48d08eae492713321d8.png" src="_images/6926a224aa65261e68a0747d17ca80c21515ded56bbfd48d08eae492713321d8.png" />
+<img alt="_images/314e7f32914db0f3a6d2e0bb375b96faea64377c5b40ff41b878c93a25be0b13.png" src="_images/314e7f32914db0f3a6d2e0bb375b96faea64377c5b40ff41b878c93a25be0b13.png" />
 </div>
 </div>
-<p>Or the electricity prices, with a color scale:</p>
+<p>We can use the <code class="docutils literal notranslate"><span class="pre">bus_sizes</span></code> argument to display the regional distribution of load:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">load_by_bus</span> <span class="o">=</span> <span class="n">buses</span><span class="p">[</span><span class="s2">"load"</span><span class="p">]</span> <span class="o">/</span> <span class="mf">1e4</span>
+<span class="n">load_by_bus</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bus
+SA    4.200
+MZ    0.065
+Name: load, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">EqualEarth</span><span class="p">())</span>
+<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">buses</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="n">load_by_bus</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">True</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/b6aab08f9ba7ff3d7410eda5f26766f0f8819bd9bbb4588227e44ff754f48b76.png" src="_images/b6aab08f9ba7ff3d7410eda5f26766f0f8819bd9bbb4588227e44ff754f48b76.png" />
+</div>
+</div>
+<p>The important point here is, that <code class="docutils literal notranslate"><span class="pre">load_by_bus</span></code> needs to have entries for all buses, i.e. its index needs to match <code class="docutils literal notranslate"><span class="pre">buses.index</span></code>.</p>
+<p>The colors of the buses can show results, for example the electricity prices with a color scale:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">norm</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>  <span class="c1"># €/MWh</span>
 
 <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">EqualEarth</span><span class="p">())</span>
-<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">bus_colors</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">plasma</span><span class="p">(</span><span class="n">norm</span><span class="p">(</span><span class="n">buses</span><span class="p">[</span><span class="s2">"marginal_price"</span><span class="p">])),</span> <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">ScalarMappable</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">),</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"LMP [€/MWh]"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">buses</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">bus_colors</span><span class="o">=</span><span class="n">buses</span><span class="p">[</span><span class="s2">"marginal_price"</span><span class="p">],</span> <span class="n">bus_cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span> <span class="n">bus_norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">ScalarMappable</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">),</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"LMP [€/MWh]"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x73d3fcb2c140&gt;
-</pre></div>
-</div>
-<img alt="_images/3fc250a6ef9b5bf84faa49488efde78aff7a881296b165ab21fb010b8940a9d3.png" src="_images/3fc250a6ef9b5bf84faa49488efde78aff7a881296b165ab21fb010b8940a9d3.png" />
+<img alt="_images/a1e05d2a2f615691a27190d519afd41e8a27e10ad612d15cc585910d47967127.png" src="_images/a1e05d2a2f615691a27190d519afd41e8a27e10ad612d15cc585910d47967127.png" />
 </div>
 </div>
-<p>The mix of electricity generation at each bus can be shown by grouping the dispatch by <strong>bus</strong> and <strong>carrier</strong>…</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">bus_sizes</span></code> argument can be even more powerful. It can produce pie charts, e.g. for the mix of electricity generation at each bus. If we group the dispatch by <strong>bus</strong> and <strong>carrier</strong>…</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p_by_bus</span> <span class="o">=</span> <span class="n">generators</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"bus"</span><span class="p">,</span> <span class="s2">"carrier"</span><span class="p">])[</span><span class="s2">"p"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -1449,10 +1612,12 @@ Name: p, dtype: float64
 </div>
 </div>
 </div>
-<p>… which gives a multi-indexed <code class="docutils literal notranslate"><span class="pre">pandas.Series</span></code> that we can turn into a table and plot as stacked bars:</p>
+<p>… we get a multi-indexed <code class="docutils literal notranslate"><span class="pre">pandas.Series</span></code>, which we can plot as stacked bars…</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p_by_bus</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">stacked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"MW"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">{</span><span class="s2">"coal"</span><span class="p">:</span> <span class="s2">"grey"</span><span class="p">,</span> <span class="s2">"gas"</span><span class="p">:</span> <span class="s2">"indianred"</span><span class="p">,</span> <span class="s2">"oil"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span> <span class="s2">"hydro"</span><span class="p">:</span> <span class="s2">"aquamarine"</span><span class="p">,</span> <span class="s2">"wind"</span><span class="p">:</span> <span class="s2">"dodgerblue"</span><span class="p">});</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">carrier_colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"coal"</span><span class="p">:</span> <span class="s2">"grey"</span><span class="p">,</span> <span class="s2">"gas"</span><span class="p">:</span> <span class="s2">"indianred"</span><span class="p">,</span> <span class="s2">"oil"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span> <span class="s2">"hydro"</span><span class="p">:</span> <span class="s2">"aquamarine"</span><span class="p">,</span> <span class="s2">"wind"</span><span class="p">:</span> <span class="s2">"dodgerblue"</span><span class="p">}</span>
+
+<span class="n">p_by_bus</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">stacked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"MW"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">carrier_colors</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -1460,6 +1625,25 @@ Name: p, dtype: float64
 <img alt="_images/1b9b395bfdedbdb172e3728b0e3e8092e070ed421943df4c5ae6650101cd06fe.png" src="_images/1b9b395bfdedbdb172e3728b0e3e8092e070ed421943df4c5ae6650101cd06fe.png" />
 </div>
 </div>
+<p>… or pass to <code class="docutils literal notranslate"><span class="pre">plot_network(bus_sizes=...)</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">EqualEarth</span><span class="p">())</span>
+<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">buses</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="n">p_by_bus</span> <span class="o">/</span> <span class="mi">3000</span><span class="p">,</span> <span class="n">carrier_colors</span><span class="o">=</span><span class="n">carrier_colors</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="n">handles</span><span class="o">=</span><span class="p">[</span><span class="n">Patch</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">carrier</span><span class="p">)</span> <span class="k">for</span> <span class="n">carrier</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">carrier_colors</span><span class="o">.</span><span class="n">items</span><span class="p">()],</span>
+    <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span>
+    <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/09912f7753c6b013fd0393b7883b0cfc2930713861e2a30bcabcd8fa3b7529b2.png" src="_images/09912f7753c6b013fd0393b7883b0cfc2930713861e2a30bcabcd8fa3b7529b2.png" />
+</div>
+</div>
+<p><strong>How does this work?</strong> When <code class="docutils literal notranslate"><span class="pre">bus_sizes</span></code> is indexed by bus and carrier, <code class="docutils literal notranslate"><span class="pre">plot_network</span></code> draws a pie chart at every bus: one wedge per carrier, whose angle is proportional to the carrier’s share and whose color is looked up in <code class="docutils literal notranslate"><span class="pre">carrier_colors</span></code>.</p>
 </section>
 <section id="modifying-the-model">
 <h2>Modifying the model<a class="headerlink" href="#modifying-the-model" title="Link to this heading">#</a></h2>
@@ -1784,6 +1968,880 @@ Name: level, dtype: float64
 </div>
 <p>You will find complete examples with time series, storage, transmission and CO<span class="math notranslate nohighlight">\(_2\)</span> constraints in the problems of Lectures 8 to 12.</p>
 </section>
+<section id="the-following-example-is-optional-and-not-covered-in-the-course-integrated-energy-grids">
+<h2>The following example is optional and not covered in the course “Integrated Energy Grids”<a class="headerlink" href="#the-following-example-is-optional-and-not-covered-in-the-course-integrated-energy-grids" title="Link to this heading">#</a></h2>
+<p><strong>Dispatch problem with German SciGRID network</strong></p>
+<p><a class="reference external" href="https://www.scigrid.de/pages/general-information.html">SciGRID</a> is a project that provides an open reference model of the European transmission network. The network comprises time series for loads and the availability of renewable generation at an hourly resolution for January 1, 2011 as well as approximate generation capacities in 2014. This dataset is a little out of date and only intended to demonstrate the capabilities of an energy system model.</p>
+<p>The network is one of the example networks of PyPSA, which are stored as netCDF files. We use the file of PyPSA release <code class="docutils literal notranslate"><span class="pre">v1.4.0</span></code>, so that the data do not change. In the file, the static data of every component (e.g. <code class="docutils literal notranslate"><span class="pre">buses</span></code>) is stored in variables called <code class="docutils literal notranslate"><span class="pre">&lt;component&gt;_&lt;attribute&gt;</span></code> with the names of the components in <code class="docutils literal notranslate"><span class="pre">&lt;component&gt;_i</span></code>, and the time series in variables called <code class="docutils literal notranslate"><span class="pre">&lt;component&gt;_t_&lt;attribute&gt;</span></code>. We read the file with the <code class="docutils literal notranslate"><span class="pre">netCDF4</span></code> package and collect the data of every component in a <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code>, as in the first example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">netCDF4</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">"https://github.com/PyPSA/PyPSA/raw/v1.4.0/examples/networks/scigrid-de/scigrid-de.nc"</span>
+<span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">netCDF4</span><span class="o">.</span><span class="n">Dataset</span><span class="p">(</span><span class="s2">"scigrid-de.nc"</span><span class="p">,</span> <span class="n">memory</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">read_static</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">component</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Static data of a component: one row per component, one column per attribute."""</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s2">_i"</span><span class="p">][:],</span> <span class="n">name</span><span class="o">=</span><span class="n">component</span><span class="p">)</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">name</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s2">_"</span><span class="p">):</span> <span class="n">ds</span><span class="p">[</span><span class="n">name</span><span class="p">][:]</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">variables</span>
+        <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s2">_"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s2">_t_"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">!=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s2">_i"</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">read_series</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">component</span><span class="p">,</span> <span class="n">attribute</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Time series of a component attribute: one row per snapshot, one column per component."""</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s2">_t_</span><span class="si">{</span><span class="n">attribute</span><span class="si">}</span><span class="s2">_i"</span><span class="p">][:],</span> <span class="n">name</span><span class="o">=</span><span class="n">component</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s2">_t_</span><span class="si">{</span><span class="n">attribute</span><span class="si">}</span><span class="s2">"</span><span class="p">][:]),</span> <span class="n">index</span><span class="o">=</span><span class="n">snapshots</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+
+
+<span class="n">time</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"snapshots_snapshot"</span><span class="p">]</span>
+<span class="n">snapshots</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">netCDF4</span><span class="o">.</span><span class="n">num2date</span><span class="p">(</span><span class="n">time</span><span class="p">[:],</span> <span class="n">time</span><span class="o">.</span><span class="n">units</span><span class="p">,</span> <span class="n">only_use_cftime_datetimes</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"snapshot"</span><span class="p">)</span>
+
+<span class="n">buses</span> <span class="o">=</span> <span class="n">read_static</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"buses"</span><span class="p">)</span>
+<span class="n">generators</span> <span class="o">=</span> <span class="n">read_static</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"generators"</span><span class="p">)</span>
+<span class="n">loads</span> <span class="o">=</span> <span class="n">read_static</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"loads"</span><span class="p">)</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="n">read_static</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"lines"</span><span class="p">)</span>
+<span class="n">transformers</span> <span class="o">=</span> <span class="n">read_static</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"transformers"</span><span class="p">)</span>
+<span class="n">storage_units</span> <span class="o">=</span> <span class="n">read_static</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"storage_units"</span><span class="p">)</span>
+
+<span class="n">load_p_set</span> <span class="o">=</span> <span class="n">read_series</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"loads"</span><span class="p">,</span> <span class="s2">"p_set"</span><span class="p">)</span>  <span class="c1"># MW</span>
+<span class="n">p_max_pu</span> <span class="o">=</span> <span class="n">read_series</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"generators"</span><span class="p">,</span> <span class="s2">"p_max_pu"</span><span class="p">)</span>  <span class="c1"># p.u.</span>
+<span class="n">ds</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>There are some infeasibilities without allowing extension. Moreover, to approximate so-called <span class="math notranslate nohighlight">\(N-1\)</span> security, we don’t allow any line to be loaded above 70% of their thermal rating. <span class="math notranslate nohighlight">\(N-1\)</span> security is a constraint that states that no single transmission line may be overloaded by the failure of another transmission line (e.g. through a tripped connection).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lines</span><span class="p">[</span><span class="s2">"s_max_pu"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.7</span>
+<span class="n">lines</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="s2">"316"</span><span class="p">,</span> <span class="s2">"527"</span><span class="p">,</span> <span class="s2">"602"</span><span class="p">],</span> <span class="s2">"s_nom"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1715</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For the linear power flow we need the reactance of the lines. The lines do not store it directly but refer to a standard line type, whose reactance per km we take from PyPSA’s table of standard line types (from Oeding and Oswald, “Elektrische Kraftwerke und Netze”, 2011). The reactance of a line is the reactance per km times its length, divided by the number of parallel circuits:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lines</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>type
+Al/St 240/40 4-bundle 380.0    450
+Al/St 240/40 2-bundle 220.0    402
+Name: count, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x_per_length</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"Al/St 240/40 2-bundle 220.0"</span><span class="p">:</span> <span class="mf">0.301</span><span class="p">,</span> <span class="s2">"Al/St 240/40 4-bundle 380.0"</span><span class="p">:</span> <span class="mf">0.246</span><span class="p">})</span>  <span class="c1"># Ohm/km</span>
+<span class="n">lines</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span> <span class="o">=</span> <span class="n">x_per_length</span><span class="p">[</span><span class="n">lines</span><span class="o">.</span><span class="n">type</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">lines</span><span class="o">.</span><span class="n">length</span> <span class="o">/</span> <span class="n">lines</span><span class="o">.</span><span class="n">num_parallel</span>  <span class="c1"># Ohm</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The network also contains transformers between the 220 kV and the 380 kV buses. Their reactance is given in per unit of their rating. We write all reactances in per unit with a base power of 1 MVA, <span class="math notranslate nohighlight">\(x_{pu} = x / v_{nom}^2\)</span> for lines and <span class="math notranslate nohighlight">\(x_{pu} = x / s_{nom}\)</span> for transformers, so that the flow in MW is the angle difference in radians divided by <span class="math notranslate nohighlight">\(x_{pu}\)</span>. We collect lines and transformers in one table of <strong>branches</strong>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lines</span><span class="p">[</span><span class="s2">"x_pu"</span><span class="p">]</span> <span class="o">=</span> <span class="n">lines</span><span class="o">.</span><span class="n">x</span> <span class="o">/</span> <span class="n">buses</span><span class="o">.</span><span class="n">v_nom</span><span class="p">[</span><span class="n">lines</span><span class="o">.</span><span class="n">bus0</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="o">**</span><span class="mi">2</span>
+<span class="n">transformers</span><span class="p">[</span><span class="s2">"x_pu"</span><span class="p">]</span> <span class="o">=</span> <span class="n">transformers</span><span class="o">.</span><span class="n">x</span> <span class="o">/</span> <span class="n">transformers</span><span class="o">.</span><span class="n">s_nom</span>
+<span class="n">transformers</span><span class="p">[</span><span class="s2">"s_max_pu"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+<span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"bus0"</span><span class="p">,</span> <span class="s2">"bus1"</span><span class="p">,</span> <span class="s2">"x_pu"</span><span class="p">,</span> <span class="s2">"s_nom"</span><span class="p">,</span> <span class="s2">"s_max_pu"</span><span class="p">]</span>
+<span class="n">branches</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">lines</span><span class="p">[</span><span class="n">columns</span><span class="p">],</span> <span class="n">transformers</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="k">lambda</span> <span class="n">name</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"transformer </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)])</span>
+<span class="n">branches</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>bus0</th>
+      <th>bus1</th>
+      <th>x_pu</th>
+      <th>s_nom</th>
+      <th>s_max_pu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>transformer 421</th>
+      <td>421</td>
+      <td>421_220kV</td>
+      <td>0.00005</td>
+      <td>2000.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>transformer 450</th>
+      <td>450</td>
+      <td>450_220kV</td>
+      <td>0.00005</td>
+      <td>2000.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>transformer 458</th>
+      <td>458</td>
+      <td>458_220kV</td>
+      <td>0.00005</td>
+      <td>2000.0</td>
+      <td>1.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Because this network includes time-varying data, now is the time to look at the <strong>snapshots</strong>, the time steps of the model. In most cases, they represent a particular hour.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">snapshots</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>DatetimeIndex(['2011-01-01 00:00:00', '2011-01-01 01:00:00',
+               '2011-01-01 02:00:00', '2011-01-01 03:00:00',
+               '2011-01-01 04:00:00', '2011-01-01 05:00:00',
+               '2011-01-01 06:00:00', '2011-01-01 07:00:00',
+               '2011-01-01 08:00:00', '2011-01-01 09:00:00',
+               '2011-01-01 10:00:00', '2011-01-01 11:00:00',
+               '2011-01-01 12:00:00', '2011-01-01 13:00:00',
+               '2011-01-01 14:00:00', '2011-01-01 15:00:00',
+               '2011-01-01 16:00:00', '2011-01-01 17:00:00',
+               '2011-01-01 18:00:00', '2011-01-01 19:00:00',
+               '2011-01-01 20:00:00', '2011-01-01 21:00:00',
+               '2011-01-01 22:00:00', '2011-01-01 23:00:00'],
+              dtype='datetime64[us]', name='snapshot', freq=None)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The time series of the loads have one row per snapshot:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">load_p_set</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>loads</th>
+      <th>1</th>
+      <th>3</th>
+      <th>4</th>
+      <th>6</th>
+      <th>7</th>
+      <th>8</th>
+      <th>9</th>
+      <th>11</th>
+      <th>14</th>
+      <th>16</th>
+      <th>...</th>
+      <th>382_220kV</th>
+      <th>384_220kV</th>
+      <th>385_220kV</th>
+      <th>391_220kV</th>
+      <th>403_220kV</th>
+      <th>404_220kV</th>
+      <th>413_220kV</th>
+      <th>421_220kV</th>
+      <th>450_220kV</th>
+      <th>458_220kV</th>
+    </tr>
+    <tr>
+      <th>snapshot</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2011-01-01 00:00:00</th>
+      <td>231.716206</td>
+      <td>40.613618</td>
+      <td>66.790442</td>
+      <td>196.124424</td>
+      <td>147.804142</td>
+      <td>123.671946</td>
+      <td>83.637404</td>
+      <td>73.280624</td>
+      <td>175.260369</td>
+      <td>298.900165</td>
+      <td>...</td>
+      <td>202.010114</td>
+      <td>222.695091</td>
+      <td>212.621816</td>
+      <td>77.570241</td>
+      <td>16.148970</td>
+      <td>0.092794</td>
+      <td>58.427056</td>
+      <td>67.013686</td>
+      <td>38.449243</td>
+      <td>66.752618</td>
+    </tr>
+    <tr>
+      <th>2011-01-01 01:00:00</th>
+      <td>221.822547</td>
+      <td>38.879526</td>
+      <td>63.938670</td>
+      <td>187.750439</td>
+      <td>141.493303</td>
+      <td>118.391487</td>
+      <td>80.066312</td>
+      <td>70.151738</td>
+      <td>167.777223</td>
+      <td>286.137932</td>
+      <td>...</td>
+      <td>193.384825</td>
+      <td>213.186609</td>
+      <td>203.543436</td>
+      <td>74.258201</td>
+      <td>15.459452</td>
+      <td>0.088831</td>
+      <td>55.932378</td>
+      <td>64.152382</td>
+      <td>36.807564</td>
+      <td>63.902460</td>
+    </tr>
+    <tr>
+      <th>2011-01-01 02:00:00</th>
+      <td>213.127360</td>
+      <td>37.355494</td>
+      <td>61.432348</td>
+      <td>180.390839</td>
+      <td>135.946929</td>
+      <td>113.750678</td>
+      <td>76.927805</td>
+      <td>67.401871</td>
+      <td>161.200550</td>
+      <td>274.921657</td>
+      <td>...</td>
+      <td>185.804364</td>
+      <td>204.829941</td>
+      <td>195.564769</td>
+      <td>71.347365</td>
+      <td>14.853460</td>
+      <td>0.085349</td>
+      <td>53.739893</td>
+      <td>61.637683</td>
+      <td>35.364750</td>
+      <td>61.397558</td>
+    </tr>
+  </tbody>
+</table>
+<p>3 rows × 485 columns</p>
+</div></div></div>
+</div>
+<p>We can use simple <code class="docutils literal notranslate"><span class="pre">pandas</span></code> syntax, to create an overview of the load time series…</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">load_p_set</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="mf">1e3</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ylim</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"GW"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='snapshot', ylabel='GW'&gt;
+</pre></div>
+</div>
+<img alt="_images/0c5017331e5d8f100e3f7b93550af898f354691ee33de331ecfbe79932bd6468.png" src="_images/0c5017331e5d8f100e3f7b93550af898f354691ee33de331ecfbe79932bd6468.png" />
+</div>
+</div>
+<p>… and the capacity factor time series:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p_max_pu</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">generators</span><span class="o">.</span><span class="n">carrier</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="s2">"p.u."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='snapshot', ylabel='p.u.'&gt;
+</pre></div>
+</div>
+<img alt="_images/5ec887f025719b1ecdca4cbc31db1ccc713e03a0693e72b8fff9cde67ef212f2.png" src="_images/5ec887f025719b1ecdca4cbc31db1ccc713e03a0693e72b8fff9cde67ef212f2.png" />
+</div>
+</div>
+<p>We can also inspect the total power plant capacities per technology…</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">generators</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"carrier"</span><span class="p">)</span><span class="o">.</span><span class="n">p_nom</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="mf">1e3</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">barh</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"GW"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 0, 'GW')
+</pre></div>
+</div>
+<img alt="_images/cf2d5833d99d3ddc8239cb3b16ffa3b3eaf1399a9ce5284b6df11112b7a4d3ce.png" src="_images/cf2d5833d99d3ddc8239cb3b16ffa3b3eaf1399a9ce5284b6df11112b7a4d3ce.png" />
+</div>
+</div>
+<p>… and plot the regional distribution of loads…</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">load</span> <span class="o">=</span> <span class="n">load_p_set</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">loads</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">EqualEarth</span><span class="p">())</span>
+
+<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">buses</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="n">load</span> <span class="o">/</span> <span class="mf">2e5</span><span class="p">,</span> <span class="n">line_widths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/ddb2fc9525d50fd4077d31ef8580055e3cec537560bada4b29a9a92d49e440bb.png" src="_images/ddb2fc9525d50fd4077d31ef8580055e3cec537560bada4b29a9a92d49e440bb.png" />
+</div>
+</div>
+<p>… and power plant capacities:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">capacities</span> <span class="o">=</span> <span class="n">generators</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"bus"</span><span class="p">,</span> <span class="s2">"carrier"</span><span class="p">])</span><span class="o">.</span><span class="n">p_nom</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For plotting we need to assign some colors to the technologies.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">carriers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">generators</span><span class="o">.</span><span class="n">carrier</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">storage_units</span><span class="o">.</span><span class="n">carrier</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<span class="n">carrier_colors</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">carriers</span><span class="p">,</span> <span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">tab20</span><span class="o">.</span><span class="n">colors</span><span class="p">))</span>
+<span class="n">carriers</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['Gas',
+ 'Hard Coal',
+ 'Run of River',
+ 'Waste',
+ 'Brown Coal',
+ 'Oil',
+ 'Storage Hydro',
+ 'Other',
+ 'Multiple',
+ 'Nuclear',
+ 'Geothermal',
+ 'Wind Offshore',
+ 'Wind Onshore',
+ 'Solar',
+ 'Pumped Hydro']
+</pre></div>
+</div>
+</div>
+</div>
+<p>Because we want to see which color represents which technology, we add a legend with one patch per carrier.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">EqualEarth</span><span class="p">())</span>
+
+<span class="n">plot_network</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">buses</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">bus_sizes</span><span class="o">=</span><span class="n">capacities</span> <span class="o">/</span> <span class="mf">2e4</span><span class="p">,</span> <span class="n">carrier_colors</span><span class="o">=</span><span class="n">carrier_colors</span><span class="p">,</span> <span class="n">line_widths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="n">handles</span><span class="o">=</span><span class="p">[</span><span class="n">Patch</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">carrier</span><span class="p">)</span> <span class="k">for</span> <span class="n">carrier</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">carrier_colors</span><span class="o">.</span><span class="n">items</span><span class="p">()],</span>
+    <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">,</span>
+    <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/4bf04f3ab8f3fbbc378ecdf01740fc717e95686f6fd33b6804ee34d7a239b267.png" src="_images/4bf04f3ab8f3fbbc378ecdf01740fc717e95686f6fd33b6804ee34d7a239b267.png" />
+</div>
+</div>
+<p>This dataset also includes a few hydro storage units:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">storage_units</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>bus</th>
+      <th>control</th>
+      <th>type</th>
+      <th>p_nom</th>
+      <th>carrier</th>
+      <th>marginal_cost</th>
+      <th>max_hours</th>
+      <th>efficiency_store</th>
+      <th>efficiency_dispatch</th>
+    </tr>
+    <tr>
+      <th>storage_units</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>100_220kV Pumped Hydro</th>
+      <td>100_220kV</td>
+      <td>PQ</td>
+      <td></td>
+      <td>144.5</td>
+      <td>Pumped Hydro</td>
+      <td>3.0</td>
+      <td>6.0</td>
+      <td>0.95</td>
+      <td>0.95</td>
+    </tr>
+    <tr>
+      <th>114 Pumped Hydro</th>
+      <td>114</td>
+      <td>PQ</td>
+      <td></td>
+      <td>138.0</td>
+      <td>Pumped Hydro</td>
+      <td>3.0</td>
+      <td>6.0</td>
+      <td>0.95</td>
+      <td>0.95</td>
+    </tr>
+    <tr>
+      <th>121 Pumped Hydro</th>
+      <td>121</td>
+      <td>PQ</td>
+      <td></td>
+      <td>238.0</td>
+      <td>Pumped Hydro</td>
+      <td>3.0</td>
+      <td>6.0</td>
+      <td>0.95</td>
+      <td>0.95</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="the-optimisation-problem">
+<h3>The optimisation problem<a class="headerlink" href="#the-optimisation-problem" title="Link to this heading">#</a></h3>
+<p>The dispatch problem extends the first example with time steps <span class="math notranslate nohighlight">\(t\)</span>, the linear power flow and storage units <span class="math notranslate nohighlight">\(r\)</span>. Every branch <span class="math notranslate nohighlight">\(\ell\)</span> (line or transformer) has a flow <span class="math notranslate nohighlight">\(p_{\ell,t}\)</span> and every bus <span class="math notranslate nohighlight">\(i\)</span> a voltage angle <span class="math notranslate nohighlight">\(\theta_{i,t}\)</span>. The storage units dispatch <span class="math notranslate nohighlight">\(h^{dis}_{r,t}\)</span> and store <span class="math notranslate nohighlight">\(h^{sto}_{r,t}\)</span>, with a state of charge <span class="math notranslate nohighlight">\(e_{r,t}\)</span>:</p>
+<div class="amsmath math notranslate nohighlight" id="equation-158e8b05-58b0-41e3-833d-7ccfcfd5edee">
+<span class="eqno">(7)<a class="headerlink" href="#equation-158e8b05-58b0-41e3-833d-7ccfcfd5edee" title="Permalink to this equation">#</a></span>\[\begin{equation}
+\min_{g, p, \theta, h, e} \quad \sum_{s,t} o_s g_{s,t} + \sum_{r,t} o_r h^{dis}_{r,t}
+\end{equation}\]</div>
+<p>such that</p>
+<div class="amsmath math notranslate nohighlight" id="equation-f053d023-5425-4d44-b3c9-f73cdaa3ad11">
+<span class="eqno">(8)<a class="headerlink" href="#equation-f053d023-5425-4d44-b3c9-f73cdaa3ad11" title="Permalink to this equation">#</a></span>\[\begin{align}
+\sum_{s \text{ at } i} g_{s,t} + \sum_{r \text{ at } i} \left(h^{dis}_{r,t} - h^{sto}_{r,t}\right) - \sum_\ell K_{i\ell}\, p_{\ell,t} &amp;= d_{i,t} &amp; \leftrightarrow \lambda_{i,t} \\
+x_\ell\, p_{\ell,t} &amp;= \sum_i K_{i\ell}\, \theta_{i,t} \\
+0 \leq g_{s,t} &amp;\leq \bar{g}_{s,t} G_s \\
+-\bar{p}_\ell P_\ell \leq p_{\ell,t} &amp;\leq \bar{p}_\ell P_\ell \\
+0 \leq h^{dis}_{r,t},\, h^{sto}_{r,t} &amp;\leq H_r \\
+e_{r,t} &amp;= e_{r,t-1} + \eta^{sto}_r h^{sto}_{r,t} - h^{dis}_{r,t} / \eta^{dis}_r \\
+0 \leq e_{r,t} &amp;\leq T_r H_r
+\end{align}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\bar{g}_{s,t}\)</span> is the availability (<code class="docutils literal notranslate"><span class="pre">p_max_pu</span></code>) of the generators, <span class="math notranslate nohighlight">\(\bar{p}_\ell\)</span> the maximum loading of the branches (<code class="docutils literal notranslate"><span class="pre">s_max_pu</span></code>), <span class="math notranslate nohighlight">\(H_r\)</span> the power and <span class="math notranslate nohighlight">\(T_r\)</span> the hours at full power (<code class="docutils literal notranslate"><span class="pre">max_hours</span></code>) of the storage units. The second equation is Kirchhoff’s voltage law (KVL) written with voltage angles. PyPSA writes it with a cycle basis of the network instead, which gives the same flows. As in PyPSA, the storage units start empty (<span class="math notranslate nohighlight">\(e_{r,0}=0\)</span>) and their state of charge is not cyclic, so we use <code class="docutils literal notranslate"><span class="pre">t.lag(1)</span></code>, which is empty in the first hour.</p>
+<p>The availability is given only for the wind and solar generators; the other generators are available with their full capacity:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p_max_pu</span> <span class="o">=</span> <span class="n">p_max_pu</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">generators</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">demand</span> <span class="o">=</span> <span class="n">load_p_set</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">loads</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">buses</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+<span class="n">incidence</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">branches</span><span class="o">.</span><span class="n">bus0</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="n">branches</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}),</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">branches</span><span class="o">.</span><span class="n">bus1</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="n">branches</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">}),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We create a new GAMSPy <code class="docutils literal notranslate"><span class="pre">Container</span></code> with the sets, the parameters, the variables and the equations. The incidence matrix is passed in long format (only its nonzero entries), and the time series get the index <code class="docutils literal notranslate"><span class="pre">t</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">snapshot_labels</span> <span class="o">=</span> <span class="n">snapshots</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M"</span><span class="p">)</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">Container</span><span class="p">()</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">snapshot_labels</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"snapshots"</span><span class="p">)</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">buses</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"buses"</span><span class="p">)</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">generators</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generators"</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">storage_units</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"storage units"</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">branches</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"branches (lines and transformers)"</span><span class="p">)</span>
+<span class="n">gen_at</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"gen_at"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">n</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">generators</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generator s is at bus n"</span><span class="p">)</span>
+<span class="n">sto_at</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"sto_at"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">storage_units</span><span class="o">.</span><span class="n">bus</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"storage unit r is at bus n"</span><span class="p">)</span>
+
+<span class="n">o</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">generators</span><span class="o">.</span><span class="n">marginal_cost</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"marginal cost (EUR/MWh)"</span><span class="p">)</span>
+<span class="n">g_max</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"g_max"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">(</span><span class="n">p_max_pu</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">snapshot_labels</span><span class="p">)</span> <span class="o">*</span> <span class="n">generators</span><span class="o">.</span><span class="n">p_nom</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"available generation (MW)"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">demand</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">snapshot_labels</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"load (MW)"</span><span class="p">)</span>
+<span class="n">K</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">incidence</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"incidence matrix"</span><span class="p">)</span>
+<span class="n">x_pu</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x_pu"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">branches</span><span class="o">.</span><span class="n">x_pu</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"reactance (p.u.)"</span><span class="p">)</span>
+<span class="n">p_max</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_max"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">(</span><span class="n">branches</span><span class="o">.</span><span class="n">s_nom</span> <span class="o">*</span> <span class="n">branches</span><span class="o">.</span><span class="n">s_max_pu</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"branch limit (MW)"</span><span class="p">)</span>
+<span class="n">o_sto</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"o_sto"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">r</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">storage_units</span><span class="o">.</span><span class="n">marginal_cost</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"marginal cost of dispatch (EUR/MWh)"</span><span class="p">)</span>
+<span class="n">h_max</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"h_max"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">r</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">storage_units</span><span class="o">.</span><span class="n">p_nom</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"storage power (MW)"</span><span class="p">)</span>
+<span class="n">e_max</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"e_max"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">r</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">(</span><span class="n">storage_units</span><span class="o">.</span><span class="n">p_nom</span> <span class="o">*</span> <span class="n">storage_units</span><span class="o">.</span><span class="n">max_hours</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"storage energy capacity (MWh)"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">eta_sto</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"eta_sto"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">r</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">storage_units</span><span class="o">.</span><span class="n">efficiency_store</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"storing efficiency"</span><span class="p">)</span>
+<span class="n">eta_dis</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"eta_dis"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">r</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">storage_units</span><span class="o">.</span><span class="n">efficiency_dispatch</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"dispatch efficiency"</span><span class="p">)</span>
+
+<span class="n">gen</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"gen"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"dispatch (MW)"</span><span class="p">)</span>
+<span class="n">flow</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"flow"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"power flow from bus0 to bus1 (MW)"</span><span class="p">)</span>
+<span class="n">theta</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"theta"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"voltage angle (rad)"</span><span class="p">)</span>
+<span class="n">h_dis</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"h_dis"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"storage dispatch (MW)"</span><span class="p">)</span>
+<span class="n">h_sto</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"h_sto"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"storage charging (MW)"</span><span class="p">)</span>
+<span class="n">soc</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"soc"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"state of charge (MWh)"</span><span class="p">)</span>
+
+<span class="n">gen</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">g_max</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span>
+<span class="n">flow</span><span class="o">.</span><span class="n">lo</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">p_max</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+<span class="n">flow</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_max</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+<span class="n">h_dis</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">h_max</span><span class="p">[</span><span class="n">r</span><span class="p">]</span>
+<span class="n">h_sto</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">h_max</span><span class="p">[</span><span class="n">r</span><span class="p">]</span>
+<span class="n">soc</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">e_max</span><span class="p">[</span><span class="n">r</span><span class="p">]</span>
+
+<span class="n">balance</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"balance"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"energy balance (KCL)"</span><span class="p">)</span>
+<span class="n">balance</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">Sum</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">gen_at</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">n</span><span class="p">]],</span> <span class="n">gen</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">])</span>
+    <span class="o">+</span> <span class="n">Sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">sto_at</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">]],</span> <span class="n">h_dis</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">h_sto</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">])</span>
+    <span class="o">-</span> <span class="n">Sum</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">K</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">*</span> <span class="n">flow</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">])</span>
+    <span class="o">==</span> <span class="n">d</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">kvl</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"kvl"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Kirchhoff's voltage law"</span><span class="p">)</span>
+<span class="n">kvl</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">x_pu</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">*</span> <span class="n">flow</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="n">Sum</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">K</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">*</span> <span class="n">theta</span><span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">])</span>
+
+<span class="n">soc_balance</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"soc_balance"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"state of charge"</span><span class="p">)</span>
+<span class="n">soc_balance</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">soc</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="n">soc</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">+</span> <span class="n">eta_sto</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">*</span> <span class="n">h_sto</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">h_dis</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">/</span> <span class="n">eta_dis</span><span class="p">[</span><span class="n">r</span><span class="p">]</span>
+
+<span class="n">scigrid</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"scigrid"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">balance</span><span class="p">,</span> <span class="n">kvl</span><span class="p">,</span> <span class="n">soc_balance</span><span class="p">],</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="n">Sense</span><span class="o">.</span><span class="n">MIN</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="n">Sum</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">),</span> <span class="n">o</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">*</span> <span class="n">gen</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">])</span> <span class="o">+</span> <span class="n">Sum</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">),</span> <span class="n">o_sto</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">*</span> <span class="n">h_dis</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">]),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>So let’s solve the electricity market simulation for January 1, 2011. It’ll take a short moment.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">scigrid</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Solver Status</th>
+      <th>Model Status</th>
+      <th>Objective</th>
+      <th>Num of Equations</th>
+      <th>Num of Variables</th>
+      <th>Model Type</th>
+      <th>Solver</th>
+      <th>Solver Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>NormalCompletion</td>
+      <td>OptimalGlobal</td>
+      <td>9.199288e+06</td>
+      <td>37705.0</td>
+      <td>73681.0</td>
+      <td>LP</td>
+      <td>CPLEX</td>
+      <td>3.208</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>The total operational cost of the day in EUR (PyPSA finds the same value, 9.2 million EUR):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">scigrid</span><span class="o">.</span><span class="n">objective_value</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9199288.040524691
+</pre></div>
+</div>
+</div>
+</div>
+<p>We collect the results in <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code>s with one row per snapshot. <code class="docutils literal notranslate"><span class="pre">pivot</span></code> drops zeros, so we reindex with <code class="docutils literal notranslate"><span class="pre">fill_value=0</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">results</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">domain</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"level"</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">symbol</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"t"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">domain</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">attribute</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">snapshot_labels</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">index</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">snapshots</span><span class="p">)</span>
+    <span class="p">)</span>
+
+
+<span class="n">p_gen</span> <span class="o">=</span> <span class="n">results</span><span class="p">(</span><span class="n">gen</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">generators</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">p_flow</span> <span class="o">=</span> <span class="n">results</span><span class="p">(</span><span class="n">flow</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">branches</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">p_storage</span> <span class="o">=</span> <span class="n">results</span><span class="p">(</span><span class="n">h_dis</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">storage_units</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">-</span> <span class="n">results</span><span class="p">(</span><span class="n">h_sto</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">storage_units</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">state_of_charge</span> <span class="o">=</span> <span class="n">results</span><span class="p">(</span><span class="n">soc</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">storage_units</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">marginal_price</span> <span class="o">=</span> <span class="n">results</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">,</span> <span class="n">buses</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="s2">"marginal"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, we can also plot model outputs, like the calculated power flows on the network map.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">line_loading</span> <span class="o">=</span> <span class="n">p_flow</span><span class="p">[</span><span class="n">lines</span><span class="o">.</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">/</span> <span class="n">lines</span><span class="o">.</span><span class="n">s_nom</span> <span class="o">/</span> <span class="n">lines</span><span class="o">.</span><span class="n">s_max_pu</span> <span class="o">*</span> <span class="mi">100</span>  <span class="c1"># %</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">norm</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">EqualEarth</span><span class="p">())</span>
+
+<span class="n">plot_network</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">,</span>
+    <span class="n">buses</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">,</span>
+    <span class="n">bus_sizes</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">line_colors</span><span class="o">=</span><span class="n">line_loading</span><span class="p">,</span>
+    <span class="n">line_norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span>
+    <span class="n">line_cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span>
+    <span class="n">line_widths</span><span class="o">=</span><span class="n">lines</span><span class="o">.</span><span class="n">s_nom</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">ScalarMappable</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">),</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"Relative line loading [%]"</span><span class="p">,</span>
+    <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x716c93da7a70&gt;
+</pre></div>
+</div>
+<img alt="_images/6fb8cb12e042fbcd6d0e755dfc03cad7e2d940d7e7737c5b6008bca11c8ebd57.png" src="_images/6fb8cb12e042fbcd6d0e755dfc03cad7e2d940d7e7737c5b6008bca11c8ebd57.png" />
+</div>
+</div>
+<p>Or plot the hourly dispatch grouped by carrier:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p_by_carrier</span> <span class="o">=</span> <span class="n">p_gen</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">generators</span><span class="o">.</span><span class="n">carrier</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="mf">1e3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">p_by_carrier</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">kind</span><span class="o">=</span><span class="s2">"area"</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"tab20b"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ncol</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"GW"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/579105139fda1ce306e7a4fdeb64b739d487b49ffe6b08245867965581ca727d.png" src="_images/579105139fda1ce306e7a4fdeb64b739d487b49ffe6b08245867965581ca727d.png" />
+</div>
+</div>
+<p>Or plot the aggregate dispatch of the pumped hydro storage units and the state of charge throughout the day:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+
+<span class="n">p_storage</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="mf">1e3</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Pumped hydro dispatch [GW]"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">state_of_charge</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="mf">1e3</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"State of charge [GWh]"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"GWh or GW"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0, 0.5, 'GWh or GW')
+</pre></div>
+</div>
+<img alt="_images/5465b9c11a41e6cbe022a8cff6ffba17608061373da18dc0065bf1e0ee747a22.png" src="_images/5465b9c11a41e6cbe022a8cff6ffba17608061373da18dc0065bf1e0ee747a22.png" />
+</div>
+</div>
+<p>Or plot the locational marginal prices (LMPs):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">EqualEarth</span><span class="p">())</span>
+
+<span class="n">norm</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>  <span class="c1"># €/MWh</span>
+
+<span class="n">plot_network</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">,</span>
+    <span class="n">buses</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">,</span>
+    <span class="n">bus_sizes</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+    <span class="n">bus_colors</span><span class="o">=</span><span class="n">marginal_price</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+    <span class="n">bus_cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span>
+    <span class="n">bus_norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span>
+    <span class="n">bus_alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+    <span class="n">line_widths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">ScalarMappable</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">),</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"LMP [€/MWh]"</span><span class="p">,</span>
+    <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x716c9638ff80&gt;
+</pre></div>
+</div>
+<img alt="_images/f3f6e5d277111500ace03845a6316904e3a0f4d2262873656b136557aa458680.png" src="_images/f3f6e5d277111500ace03845a6316904e3a0f4d2262873656b136557aa458680.png" />
+</div>
+</div>
+</section>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -1862,6 +2920,10 @@ Name: level, dtype: float64
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-the-model">Modifying the model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-import-and-export">Data import and export</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-series">Time series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-following-example-is-optional-and-not-covered-in-the-course-integrated-energy-grids">The following example is optional and not covered in the course “Integrated Energy Grids”</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-optimisation-problem">The optimisation problem</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

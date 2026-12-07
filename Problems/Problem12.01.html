@@ -817,13 +817,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <section id="join-capacity-and-dispatch-optimization">
 <h3>Join capacity and dispatch optimization<a class="headerlink" href="#join-capacity-and-dispatch-optimization" title="Link to this heading">#</a></h3>
 <p>The energy island has two buses, electricity and hydrogen. The offshore wind generator with capacity <span class="math notranslate nohighlight">\(G_W\)</span> produces <span class="math notranslate nohighlight">\(g_t\)</span> at the electricity bus. The electrolyzer with capacity <span class="math notranslate nohighlight">\(G_E\)</span> (MW of electricity input) withdraws <span class="math notranslate nohighlight">\(p_t\)</span> from the electricity bus and injects <span class="math notranslate nohighlight">\(\eta p_t\)</span> at the hydrogen bus, where <span class="math notranslate nohighlight">\(\eta\)</span> is its efficiency. The hydrogen store has an energy capacity <span class="math notranslate nohighlight">\(E\)</span> (MWh), a filling level <span class="math notranslate nohighlight">\(e_t\)</span> and a dispatch <span class="math notranslate nohighlight">\(h_t\)</span> (positive when it discharges into the hydrogen bus, negative when it charges). The store has no cost, and its filling level is cyclic.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-559de6aa-6a78-4228-b98c-dcc88c7f5667">
-<span class="eqno">(42)<a class="headerlink" href="#equation-559de6aa-6a78-4228-b98c-dcc88c7f5667" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-23a1e30a-c835-4bb9-8cfc-0e05c7e01c0b">
+<span class="eqno">(44)<a class="headerlink" href="#equation-23a1e30a-c835-4bb9-8cfc-0e05c7e01c0b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G_W, G_E, E, g_t, p_t, h_t, e_t} \quad c_W G_W + c_E G_E + \sum_t o_W g_t
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-344c5afe-89cd-4410-9846-bbe253559574">
-<span class="eqno">(43)<a class="headerlink" href="#equation-344c5afe-89cd-4410-9846-bbe253559574" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-61842a45-cc8a-4cad-92f6-5f839ce54765">
+<span class="eqno">(45)<a class="headerlink" href="#equation-61842a45-cc8a-4cad-92f6-5f839ce54765" title="Permalink to this equation">#</a></span>\[\begin{align}
 g_t - p_t &amp;= 0 &amp; \leftrightarrow \lambda^{el}_t \\
 \eta p_t + h_t &amp;= d_t &amp; \leftrightarrow \lambda^{H_2}_t \\
 0 \leq g_t &amp;\leq \bar{g}_t G_W \\
@@ -1026,7 +1026,7 @@ The hydrogen store is added below as a set of variables with no cost.</p>
       <td>35044.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.626999</td>
+      <td>0.598</td>
     </tr>
   </tbody>
 </table>

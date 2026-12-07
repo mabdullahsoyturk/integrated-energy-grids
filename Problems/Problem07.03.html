@@ -538,13 +538,13 @@
 <li><p>links <span class="math notranslate nohighlight">\(k\)</span> (the heat pumps), which withdraw <span class="math notranslate nohighlight">\(p_k\)</span> from their electric bus (<code class="docutils literal notranslate"><span class="pre">bus0</span></code>) and inject <span class="math notranslate nohighlight">\(\eta_k p_k\)</span> into their heat bus (<code class="docutils literal notranslate"><span class="pre">bus1</span></code>), with capacity <span class="math notranslate nohighlight">\(P_k\)</span> and marginal cost <span class="math notranslate nohighlight">\(o_k\)</span> per MWh of electricity consumed;</p></li>
 <li><p>lines <span class="math notranslate nohighlight">\(l\)</span> (the transmission lines), with flow <span class="math notranslate nohighlight">\(f_l\)</span> from <code class="docutils literal notranslate"><span class="pre">bus0</span></code> to <code class="docutils literal notranslate"><span class="pre">bus1</span></code>, reactance <span class="math notranslate nohighlight">\(x_l\)</span> and capacity <span class="math notranslate nohighlight">\(F_l\)</span>, and the voltage angles <span class="math notranslate nohighlight">\(\theta_b\)</span> of the electric buses (linear power flow).</p></li>
 </ul>
-<div class="amsmath math notranslate nohighlight" id="equation-52eca3ac-5626-4c6a-9d54-86fd0728b613">
-<span class="eqno">(21)<a class="headerlink" href="#equation-52eca3ac-5626-4c6a-9d54-86fd0728b613" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-0959347e-2015-4314-ba1a-dd6bf8372f30">
+<span class="eqno">(23)<a class="headerlink" href="#equation-0959347e-2015-4314-ba1a-dd6bf8372f30" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_s, p_k, f_l, \theta_b} \quad \sum_s o_s g_s + \sum_k o_k p_k
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-94899b25-7b6c-4477-b264-65e2a1640ccf">
-<span class="eqno">(22)<a class="headerlink" href="#equation-94899b25-7b6c-4477-b264-65e2a1640ccf" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4bcf5586-5518-4a58-b035-9aa778f85070">
+<span class="eqno">(24)<a class="headerlink" href="#equation-4bcf5586-5518-4a58-b035-9aa778f85070" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_{s \in b} g_s + \sum_{k: \text{bus1}(k)=b} \eta_k p_k - \sum_{k: \text{bus0}(k)=b} p_k + \sum_{l: \text{bus1}(l)=b} f_l - \sum_{l: \text{bus0}(l)=b} f_l &amp;= d_b &amp; \leftrightarrow \lambda_b \\
 f_l &amp;= \frac{\theta_{\text{bus0}(l)} - \theta_{\text{bus1}(l)}}{x_l} \\
 -F_l \leq f_l &amp;\leq F_l \\

@@ -941,13 +941,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <section class="tex2jax_ignore mathjax_ignore" id="a-capacity-and-dispatch-optimisation-in-a-network-f-0-gw">
 <h1>a. Capacity and dispatch optimisation in a network, F = 0 GW<a class="headerlink" href="#a-capacity-and-dispatch-optimisation-in-a-network-f-0-gw" title="Link to this heading">#</a></h1>
 <p>We extend the single-node model of Problem 8 to a network of buses <span class="math notranslate nohighlight">\(n\)</span> (one per country) connected by lines <span class="math notranslate nohighlight">\(l\)</span>. Every bus has its own demand <span class="math notranslate nohighlight">\(d_{n,t}\)</span> and its own generators: the capacity <span class="math notranslate nohighlight">\(G_{n,s}\)</span> and the dispatch <span class="math notranslate nohighlight">\(g_{n,s,t}\)</span> are indexed by bus <span class="math notranslate nohighlight">\(n\)</span> and technology <span class="math notranslate nohighlight">\(s\)</span>. The line <span class="math notranslate nohighlight">\(l\)</span> has a capacity <span class="math notranslate nohighlight">\(F_l\)</span> and carries the flow <span class="math notranslate nohighlight">\(f_{l,t}\)</span> from its first bus (<code class="docutils literal notranslate"><span class="pre">bus0</span></code>, here Portugal) to its second bus (<code class="docutils literal notranslate"><span class="pre">bus1</span></code>, here Denmark); a negative flow goes in the opposite direction.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f8d71cd0-a135-4647-8109-044169c5ee83">
-<span class="eqno">(34)<a class="headerlink" href="#equation-f8d71cd0-a135-4647-8109-044169c5ee83" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-dd5a38af-318d-4cf6-a1f5-8b4aa30fc1a7">
+<span class="eqno">(36)<a class="headerlink" href="#equation-dd5a38af-318d-4cf6-a1f5-8b4aa30fc1a7" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G_{n,s}, g_{n,s,t}, F_l, f_{l,t}} \quad \sum_{n,s} c_s G_{n,s} + \sum_{l \in ext} c_l F_l + \sum_{n,s,t} o_s g_{n,s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c58621ef-90ce-455a-9b1a-8219dbd6dc70">
-<span class="eqno">(35)<a class="headerlink" href="#equation-c58621ef-90ce-455a-9b1a-8219dbd6dc70" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-01dbfcb7-c410-416e-bfc5-abb07868b7d2">
+<span class="eqno">(37)<a class="headerlink" href="#equation-01dbfcb7-c410-416e-bfc5-abb07868b7d2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_{n,s,t} - \sum_l K_{n,l} f_{l,t} &amp;= d_{n,t} &amp; \leftrightarrow \lambda_{n,t} \\
 0 \leq g_{n,s,t} &amp;\leq \bar{g}_{n,s,t} G_{n,s} \\
 -F_l \leq f_{l,t} &amp;\leq F_l
@@ -1167,7 +1167,7 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
       <td>61328.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.901</td>
+      <td>0.869</td>
     </tr>
   </tbody>
 </table>

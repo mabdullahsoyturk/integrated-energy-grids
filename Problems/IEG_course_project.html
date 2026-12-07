@@ -1044,13 +1044,13 @@ Name: DNK, dtype: float64
 <section id="model">
 <h2>Model<a class="headerlink" href="#model" title="Link to this heading">#</a></h2>
 <p>We optimize the installed capacity <span class="math notranslate nohighlight">\(G_s\)</span> and the hourly dispatch <span class="math notranslate nohighlight">\(g_{s,t}\)</span> of every generator <span class="math notranslate nohighlight">\(s\)</span> to minimize the total annualized system cost:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-071f9190-6798-4633-a91c-d2abe9cf2800">
-<span class="eqno">(46)<a class="headerlink" href="#equation-071f9190-6798-4633-a91c-d2abe9cf2800" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-8addf671-3ed2-4488-bd4f-a821609d0a5d">
+<span class="eqno">(48)<a class="headerlink" href="#equation-8addf671-3ed2-4488-bd4f-a821609d0a5d" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G_s, g_{s,t}} \quad \sum_s c_s G_s + \sum_{s,t} o_s g_{s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-50f4768d-9260-4174-a4bf-f51197a877c0">
-<span class="eqno">(47)<a class="headerlink" href="#equation-50f4768d-9260-4174-a4bf-f51197a877c0" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c8cd9105-9def-468d-8224-d27759c5e057">
+<span class="eqno">(49)<a class="headerlink" href="#equation-c8cd9105-9def-468d-8224-d27759c5e057" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_{s,t} &amp;= d_t &amp; \leftrightarrow \lambda_t \\
 0 \leq g_{s,t} &amp;\leq \bar{g}_{s,t} G_s
 \end{align}\]</div>
@@ -1133,7 +1133,7 @@ Name: DNK, dtype: float64
       <td>26284.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.313</td>
+      <td>0.374</td>
     </tr>
   </tbody>
 </table>
@@ -1206,7 +1206,7 @@ We import the matplotlib package which is very useful to plot results.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x7b1632f04620&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x7f7168a7bbc0&gt;
 </pre></div>
 </div>
 <img alt="../_images/0b3241dc1489b249e81b05cabb544da6448052d7aba0339d86d6516b9d5220e9.png" src="../_images/0b3241dc1489b249e81b05cabb544da6448052d7aba0339d86d6516b9d5220e9.png" />
@@ -1234,8 +1234,8 @@ We import the matplotlib package which is very useful to plot results.</p>
 </div>
 </div>
 <p>We can add a global CO2 constraint and solve again.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8ca0f1dc-03ec-410b-8672-f512ed75f87a">
-<span class="eqno">(48)<a class="headerlink" href="#equation-8ca0f1dc-03ec-410b-8672-f512ed75f87a" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-b375c14b-9815-4d3c-84f0-dfb5ad977155">
+<span class="eqno">(50)<a class="headerlink" href="#equation-b375c14b-9815-4d3c-84f0-dfb5ad977155" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \sum_{s,t} e_s\, g_{s,t} \leq CO_2^{limit} \quad \leftrightarrow \mu
 \end{equation}\]</div>
 <p>where <span class="math notranslate nohighlight">\(e_s\)</span> are the CO<span class="math notranslate nohighlight">\(_2\)</span> emissions per MWh of electricity of generator <span class="math notranslate nohighlight">\(s\)</span>. We create a new model that includes all the equations of the container, i.e. also the CO<span class="math notranslate nohighlight">\(_2\)</span> constraint. To try another limit, change the parameter with <code class="docutils literal notranslate"><span class="pre">co2_limit.setRecords(...)</span></code> and call <code class="docutils literal notranslate"><span class="pre">model_co2.solve()</span></code> again.</p>
@@ -1297,7 +1297,7 @@ We import the matplotlib package which is very useful to plot results.</p>
       <td>26285.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.444</td>
+      <td>0.46</td>
     </tr>
   </tbody>
 </table>
@@ -1333,7 +1333,7 @@ Name: level, dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x7b1632d41520&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x7f7168fd7f20&gt;
 </pre></div>
 </div>
 <img alt="../_images/407eade479d2085c8ef9045894a62f61a9c9c34fe7e413f0bff433115f2138a9.png" src="../_images/407eade479d2085c8ef9045894a62f61a9c9c34fe7e413f0bff433115f2138a9.png" />
@@ -1524,7 +1524,7 @@ Allowing negative flows (down to minus the capacity) makes the link reversible.<
       <td>52569.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>2.484</td>
+      <td>2.368</td>
     </tr>
   </tbody>
 </table>

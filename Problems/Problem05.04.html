@@ -812,13 +812,13 @@
 </div>
 <p>We optimize searching for the minimum system cost.</p>
 <p>In the optimization, the power flows in the lines are described by the linearized power flow equations (as PyPSA does). The flow <span class="math notranslate nohighlight">\(f_\ell\)</span> in line <span class="math notranslate nohighlight">\(\ell\)</span> from bus <span class="math notranslate nohighlight">\(i\)</span> to bus <span class="math notranslate nohighlight">\(k\)</span> is determined by the difference of the voltage angles <span class="math notranslate nohighlight">\(\theta\)</span> and the reactance in per unit, <span class="math notranslate nohighlight">\(x^{pu}_\ell = x_\ell / V_{nom}^2\)</span> (base power 1 MVA). The optimal dispatch <span class="math notranslate nohighlight">\(g_s\)</span> of the generators <span class="math notranslate nohighlight">\(s\)</span> with installed capacity <span class="math notranslate nohighlight">\(G_s\)</span> and marginal cost <span class="math notranslate nohighlight">\(o_s\)</span> is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8e52452f-f57f-4059-8ae0-c54891b0f5f7">
-<span class="eqno">(14)<a class="headerlink" href="#equation-8e52452f-f57f-4059-8ae0-c54891b0f5f7" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-5ca89942-dda4-4a0b-a256-e84fa1807ea4">
+<span class="eqno">(16)<a class="headerlink" href="#equation-5ca89942-dda4-4a0b-a256-e84fa1807ea4" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_s, f_\ell, \theta_n} \quad \sum_s o_s g_s
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-242644d3-6753-43c6-8ec2-624d4280bcae">
-<span class="eqno">(15)<a class="headerlink" href="#equation-242644d3-6753-43c6-8ec2-624d4280bcae" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3c431152-46bf-422a-96c0-7d7042fee7ba">
+<span class="eqno">(17)<a class="headerlink" href="#equation-3c431152-46bf-422a-96c0-7d7042fee7ba" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_{s \text{ at } n} g_s - d_n &amp;= \sum_{\ell: n = \text{bus0}(\ell)} f_\ell - \sum_{\ell: n = \text{bus1}(\ell)} f_\ell &amp; \leftrightarrow \lambda_n \\
 f_\ell &amp;= \frac{\theta_i - \theta_k}{x^{pu}_\ell} \\
 -F_\ell \leq f_\ell &amp;\leq F_\ell \\
@@ -943,14 +943,14 @@ dtype: float64
 </div>
 <p>We can see the optimal dispatch in the generators and then solve the non-linear power flow.</p>
 <p>The AC power flow equations are the same as in Problem 5.1. In per unit (base power 1 MVA, base voltage <code class="docutils literal notranslate"><span class="pre">v_nom</span></code>), the series admittance of line <span class="math notranslate nohighlight">\(\ell\)</span> is <span class="math notranslate nohighlight">\(g_\ell + j b_\ell = 1 / (r^{pu}_\ell + j x^{pu}_\ell)\)</span>, and the active and reactive power flowing into line <span class="math notranslate nohighlight">\(\ell\)</span> at bus <span class="math notranslate nohighlight">\(i\)</span> (<code class="docutils literal notranslate"><span class="pre">bus0</span></code>) towards bus <span class="math notranslate nohighlight">\(k\)</span> (<code class="docutils literal notranslate"><span class="pre">bus1</span></code>) are</p>
-<div class="amsmath math notranslate nohighlight" id="equation-284cf50f-c267-48f0-8289-7b57472e5405">
-<span class="eqno">(16)<a class="headerlink" href="#equation-284cf50f-c267-48f0-8289-7b57472e5405" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b1456340-a1e8-45fa-a592-4ed48b4ddf6a">
+<span class="eqno">(18)<a class="headerlink" href="#equation-b1456340-a1e8-45fa-a592-4ed48b4ddf6a" title="Permalink to this equation">#</a></span>\[\begin{align}
 p^0_\ell &amp;= g_\ell |V_i|^2 - |V_i||V_k| \left(g_\ell \cos(\theta_i - \theta_k) + b_\ell \sin(\theta_i - \theta_k)\right) \\
 q^0_\ell &amp;= -b_\ell |V_i|^2 - |V_i||V_k| \left(g_\ell \sin(\theta_i - \theta_k) - b_\ell \cos(\theta_i - \theta_k)\right)
 \end{align}\]</div>
 <p>and <span class="math notranslate nohighlight">\(p^1_\ell\)</span>, <span class="math notranslate nohighlight">\(q^1_\ell\)</span> at bus <span class="math notranslate nohighlight">\(k\)</span> follow by swapping <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(k\)</span>. At every bus, the injection (generation minus load) equals the sum of the flows into the connected lines:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-77d95948-fda3-43a7-95ab-3ca33dc487a7">
-<span class="eqno">(17)<a class="headerlink" href="#equation-77d95948-fda3-43a7-95ab-3ca33dc487a7" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-af91b7bb-e11e-4f9d-ba11-c4caa5b8d2d5">
+<span class="eqno">(19)<a class="headerlink" href="#equation-af91b7bb-e11e-4f9d-ba11-c4caa5b8d2d5" title="Permalink to this equation">#</a></span>\[\begin{align}
 p_n &amp;= \sum_{\ell: n = \text{bus0}(\ell)} p^0_\ell + \sum_{\ell: n = \text{bus1}(\ell)} p^1_\ell \\
 q_n &amp;= \sum_{\ell: n = \text{bus0}(\ell)} q^0_\ell + \sum_{\ell: n = \text{bus1}(\ell)} q^1_\ell
 \end{align}\]</div>
@@ -1129,7 +1129,7 @@ q_n &amp;= \sum_{\ell: n = \text{bus0}(\ell)} q^0_\ell + \sum_{\ell: n = \text{b
       <td>24.0</td>
       <td>CNS</td>
       <td>PATH</td>
-      <td>0.01</td>
+      <td>0.009</td>
     </tr>
   </tbody>
 </table>

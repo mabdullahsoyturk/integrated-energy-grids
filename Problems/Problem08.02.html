@@ -1090,13 +1090,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <section id="join-capacity-and-dispatch-optimization">
 <h2>Join capacity and dispatch optimization<a class="headerlink" href="#join-capacity-and-dispatch-optimization" title="Link to this heading">#</a></h2>
 <p>We extend the model of Problem 8.1 with a battery storage. The battery has a power capacity <span class="math notranslate nohighlight">\(H\)</span> (inverter, MW) and a fixed energy-to-power ratio of <span class="math notranslate nohighlight">\(h^{max}=2\)</span> hours, so its energy capacity is <span class="math notranslate nohighlight">\(2H\)</span> (MWh). The battery charges with power <span class="math notranslate nohighlight">\(h^{store}_t\)</span>, discharges with power <span class="math notranslate nohighlight">\(h^{dispatch}_t\)</span> and has a state of charge <span class="math notranslate nohighlight">\(e_t\)</span>. The CCGT capacity is fixed to <span class="math notranslate nohighlight">\(G_{CCGT}=6000\)</span> MW; the capacities of the other generators <span class="math notranslate nohighlight">\(s\)</span> are optimized.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b9bb0f35-c016-484f-baaa-ff62fc5b7601">
-<span class="eqno">(28)<a class="headerlink" href="#equation-b9bb0f35-c016-484f-baaa-ff62fc5b7601" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-ea401007-dff0-432b-99ba-8724f81aee04">
+<span class="eqno">(30)<a class="headerlink" href="#equation-ea401007-dff0-432b-99ba-8724f81aee04" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G_s, g_{s,t}, H, h_t, e_t} \quad \sum_{s \neq CCGT} c_s G_s + c_{bat} H + \sum_{s,t} o_s g_{s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-16bd685a-1810-430b-809e-e9dfacc58d99">
-<span class="eqno">(29)<a class="headerlink" href="#equation-16bd685a-1810-430b-809e-e9dfacc58d99" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8a15724f-eadd-4fba-afcc-afaf6a761460">
+<span class="eqno">(31)<a class="headerlink" href="#equation-8a15724f-eadd-4fba-afcc-afaf6a761460" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_{s,t} + h^{dispatch}_t - h^{store}_t &amp;= d_t &amp; \leftrightarrow \lambda_t \\
 0 \leq g_{s,t} &amp;\leq \bar{g}_{s,t} G_s \\
 0 \leq h^{store}_t, h^{dispatch}_t &amp;\leq H \\
@@ -1274,7 +1274,7 @@ e_{0} &amp;= e_{|T|} &amp; \text{(cyclic state of charge)}
       <td>61326.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>1.886999</td>
+      <td>1.843</td>
     </tr>
   </tbody>
 </table>

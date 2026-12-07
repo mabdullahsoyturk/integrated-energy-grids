@@ -586,13 +586,13 @@
 <p>So, we obtain that the capacity is aproximately 5.2 GW</p>
 <p><strong>(b) Assuming steady-state conditions, use link elements (as in PyPSA) to build a network like the one shown in Fig. 1.  Assume that, in the first time step,  in every node, there is a demand for 5 GWh of methane.  In the Norway node there is a gas generator with a marginal cost of 20 EUR/MWh<span class="math notranslate nohighlight">\(_{th}\)</span>. Calculate the optimal gas flows through the network and plot them.</strong></p>
 <p>We write the network model ourselves with GAMSPy. Every pipeline is represented like a PyPSA <em>link</em>: pipeline <span class="math notranslate nohighlight">\(k\)</span> withdraws the gas flow <span class="math notranslate nohighlight">\(p_{k,t}\)</span> at its start node (<code class="docutils literal notranslate"><span class="pre">bus0</span></code>) and injects <span class="math notranslate nohighlight">\(\eta_k p_{k,t}\)</span> at its end node (<code class="docutils literal notranslate"><span class="pre">bus1</span></code>), where <span class="math notranslate nohighlight">\(\eta_k\)</span> is its efficiency. The gas generator <span class="math notranslate nohighlight">\(s\)</span> in Norway produces <span class="math notranslate nohighlight">\(g_{s,t}\)</span> at a marginal cost <span class="math notranslate nohighlight">\(o_s\)</span>. We minimize the cost of producing gas</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b01c6c85-edc3-4665-956a-faa15288581c">
-<span class="eqno">(18)<a class="headerlink" href="#equation-b01c6c85-edc3-4665-956a-faa15288581c" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-80ac3a39-3b7b-4720-8622-edceba511080">
+<span class="eqno">(20)<a class="headerlink" href="#equation-80ac3a39-3b7b-4720-8622-edceba511080" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_{s,t}, p_{k,t}} \quad \sum_{s,t} o_s g_{s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e9abebe1-6dd9-4ff1-b45e-04c32f70ef8e">
-<span class="eqno">(19)<a class="headerlink" href="#equation-e9abebe1-6dd9-4ff1-b45e-04c32f70ef8e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2efe34c8-b31a-462c-bec3-bf1ff6347934">
+<span class="eqno">(21)<a class="headerlink" href="#equation-2efe34c8-b31a-462c-bec3-bf1ff6347934" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_{s \in n} g_{s,t} + \sum_{k: \text{bus1}(k)=n} \eta_k p_{k,t} - \sum_{k: \text{bus0}(k)=n} p_{k,t} &amp;= d_{n,t} &amp; \leftrightarrow \lambda_{n,t} \\
 \underline{p}_k P_k \leq p_{k,t} &amp;\leq P_k \\
 0 \leq g_{s,t} &amp;\leq G_s
@@ -1388,7 +1388,7 @@ Name: level, dtype: float64
       <td>34.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.011</td>
+      <td>0.01</td>
     </tr>
   </tbody>
 </table>
@@ -1525,8 +1525,8 @@ Name: level, dtype: float64
 </div>
 </div>
 <p>Every linepack store <span class="math notranslate nohighlight">\(r\)</span> (a PyPSA <em>store</em>) has an energy level <span class="math notranslate nohighlight">\(e_{r,t}\)</span> limited by its capacity <span class="math notranslate nohighlight">\(E_r\)</span> and exchanges the power <span class="math notranslate nohighlight">\(h_{r,t}\)</span> with its node (<span class="math notranslate nohighlight">\(h_{r,t}&gt;0\)</span> when the store is emptied). The stores start empty, as in PyPSA by default (<span class="math notranslate nohighlight">\(e_{r,0}=0\)</span>, not cyclic):</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6c67650a-3778-44d9-b2ac-508df535cc86">
-<span class="eqno">(20)<a class="headerlink" href="#equation-6c67650a-3778-44d9-b2ac-508df535cc86" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8bf6a0a5-25ec-4c2f-9cfa-be35a4208c29">
+<span class="eqno">(22)<a class="headerlink" href="#equation-8bf6a0a5-25ec-4c2f-9cfa-be35a4208c29" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_{s \in n} g_{s,t} + \sum_{r \in n} h_{r,t} + \sum_{k: \text{bus1}(k)=n} \eta_k p_{k,t} - \sum_{k: \text{bus0}(k)=n} p_{k,t} &amp;= d_{n,t} \\
 e_{r,t} &amp;= e_{r,t-1} - h_{r,t} \\
 0 \leq e_{r,t} &amp;\leq E_r
@@ -1672,7 +1672,7 @@ e_{r,t} &amp;= e_{r,t-1} - h_{r,t} \\
       <td>65.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.011</td>
+      <td>0.01</td>
     </tr>
   </tbody>
 </table>
