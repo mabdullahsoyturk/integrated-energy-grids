@@ -1,0 +1,38 @@
+[project]
+name = "integrated-energy-grids-gamspy"
+version = "0.1.0"
+description = "Tutorials and problem solutions for the DTU course Integrated Energy Grids, with all optimization models written in GAMSPy."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "gamspy>=1.18",
+    "numpy",
+    "pandas>=2",
+    "scipy",
+    "matplotlib>=3.6",
+    "networkx",
+    "geopy",
+    "netCDF4",
+    "cartopy",
+    "openpyxl",
+    "xlrd",
+    "ipykernel",
+    "jupyterlab",
+]
+
+[dependency-groups]
+book = [
+    "jupyter-book>=1,<2",
+]
+dev = [
+    "nbconvert",
+    "nbclient",
+    "pytest",
+    "ruff",
+    "jupytext>=1.19.8",
+]
+
+[tool.uv]
+package = false
+default-groups = ["book", "dev"]

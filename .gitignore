@@ -1,0 +1,9 @@
+*\.ipynb_checkpoints
+.venv/
+__pycache__/
+integrated-energy-grids/_build/
+# files written by the notebooks
+*.gdx
+integrated-energy-grids/tmp*
+integrated-energy-grids/Problems/tmp*
+integrated-energy-grids/data.csv
