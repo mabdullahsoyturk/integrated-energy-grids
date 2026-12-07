@@ -345,7 +345,7 @@
       
       
       
-      <li><a href="https://colab.research.google.com/github/OWNER/integrated-energy-grids-gamspy/blob/main/integrated-energy-grids/Problems/Problem12.01.ipynb" target="_blank"
+      <li><a href="https://colab.research.google.com/github/mabdullahsoyturk/integrated-energy-grids/blob/master/integrated-energy-grids/Problems/Problem12.01.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Colab"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -376,7 +376,7 @@
       
       
       
-      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy" target="_blank"
+      <li><a href="https://github.com/mabdullahsoyturk/integrated-energy-grids" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -393,7 +393,7 @@
       
       
       
-      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy/issues/new?title=Issue%20on%20page%20%2FProblems/Problem12.01.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/mabdullahsoyturk/integrated-energy-grids/issues/new?title=Issue%20on%20page%20%2FProblems/Problem12.01.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -817,13 +817,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <section id="join-capacity-and-dispatch-optimization">
 <h3>Join capacity and dispatch optimization<a class="headerlink" href="#join-capacity-and-dispatch-optimization" title="Link to this heading">#</a></h3>
 <p>The energy island has two buses, electricity and hydrogen. The offshore wind generator with capacity <span class="math notranslate nohighlight">\(G_W\)</span> produces <span class="math notranslate nohighlight">\(g_t\)</span> at the electricity bus. The electrolyzer with capacity <span class="math notranslate nohighlight">\(G_E\)</span> (MW of electricity input) withdraws <span class="math notranslate nohighlight">\(p_t\)</span> from the electricity bus and injects <span class="math notranslate nohighlight">\(\eta p_t\)</span> at the hydrogen bus, where <span class="math notranslate nohighlight">\(\eta\)</span> is its efficiency. The hydrogen store has an energy capacity <span class="math notranslate nohighlight">\(E\)</span> (MWh), a filling level <span class="math notranslate nohighlight">\(e_t\)</span> and a dispatch <span class="math notranslate nohighlight">\(h_t\)</span> (positive when it discharges into the hydrogen bus, negative when it charges). The store has no cost, and its filling level is cyclic.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5dbd2005-1b9c-4188-8b88-cd807e6ecbd9">
-<span class="eqno">(42)<a class="headerlink" href="#equation-5dbd2005-1b9c-4188-8b88-cd807e6ecbd9" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-559de6aa-6a78-4228-b98c-dcc88c7f5667">
+<span class="eqno">(42)<a class="headerlink" href="#equation-559de6aa-6a78-4228-b98c-dcc88c7f5667" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G_W, G_E, E, g_t, p_t, h_t, e_t} \quad c_W G_W + c_E G_E + \sum_t o_W g_t
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4c02ba41-6677-4ad6-afbb-cce083222d54">
-<span class="eqno">(43)<a class="headerlink" href="#equation-4c02ba41-6677-4ad6-afbb-cce083222d54" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-344c5afe-89cd-4410-9846-bbe253559574">
+<span class="eqno">(43)<a class="headerlink" href="#equation-344c5afe-89cd-4410-9846-bbe253559574" title="Permalink to this equation">#</a></span>\[\begin{align}
 g_t - p_t &amp;= 0 &amp; \leftrightarrow \lambda^{el}_t \\
 \eta p_t + h_t &amp;= d_t &amp; \leftrightarrow \lambda^{H_2}_t \\
 0 \leq g_t &amp;\leq \bar{g}_t G_W \\
@@ -1026,7 +1026,7 @@ The hydrogen store is added below as a set of variables with no cost.</p>
       <td>35044.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.595</td>
+      <td>0.626999</td>
     </tr>
   </tbody>
 </table>

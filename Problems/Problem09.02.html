@@ -345,7 +345,7 @@
       
       
       
-      <li><a href="https://colab.research.google.com/github/OWNER/integrated-energy-grids-gamspy/blob/main/integrated-energy-grids/Problems/Problem09.02.ipynb" target="_blank"
+      <li><a href="https://colab.research.google.com/github/mabdullahsoyturk/integrated-energy-grids/blob/master/integrated-energy-grids/Problems/Problem09.02.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Colab"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -376,7 +376,7 @@
       
       
       
-      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy" target="_blank"
+      <li><a href="https://github.com/mabdullahsoyturk/integrated-energy-grids" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -393,7 +393,7 @@
       
       
       
-      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy/issues/new?title=Issue%20on%20page%20%2FProblems/Problem09.02.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/mabdullahsoyturk/integrated-energy-grids/issues/new?title=Issue%20on%20page%20%2FProblems/Problem09.02.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -1018,13 +1018,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <h3>Join capacity and dispatch optimization<a class="headerlink" href="#join-capacity-and-dispatch-optimization" title="Link to this heading">#</a></h3>
 <p>We use the model of Problem 8.2: the generators <span class="math notranslate nohighlight">\(s\)</span> (OCGT, onwind, solar and CCGT) with capacities <span class="math notranslate nohighlight">\(G_s\)</span> and dispatch <span class="math notranslate nohighlight">\(g_{s,t}\)</span>, and a battery with power capacity <span class="math notranslate nohighlight">\(H\)</span> (inverter, MW) and a fixed energy-to-power ratio of <span class="math notranslate nohighlight">\(h^{max}=2\)</span> hours, so its energy capacity is <span class="math notranslate nohighlight">\(2H\)</span> (MWh). The battery charges with power <span class="math notranslate nohighlight">\(h^{store}_t\)</span>, discharges with power <span class="math notranslate nohighlight">\(h^{dispatch}_t\)</span> and has a state of charge <span class="math notranslate nohighlight">\(e_t\)</span>. The CCGT capacity is fixed to <span class="math notranslate nohighlight">\(G_{CCGT}=6000\)</span> MW; the capacities of the other generators are optimized.</p>
 <p>We add a limit <span class="math notranslate nohighlight">\(\bar{E}\)</span> on the total CO<span class="math notranslate nohighlight">\(_2\)</span> emissions. A generator with efficiency <span class="math notranslate nohighlight">\(\eta_s\)</span> burns <span class="math notranslate nohighlight">\(g_{s,t}/\eta_s\)</span> MWh of fuel to produce <span class="math notranslate nohighlight">\(g_{s,t}\)</span> MWh of electricity, which emits <span class="math notranslate nohighlight">\(e_s\, g_{s,t}/\eta_s\)</span> tCO<span class="math notranslate nohighlight">\(_2\)</span>, where <span class="math notranslate nohighlight">\(e_s\)</span> is the emission factor of the fuel (0.198 tCO<span class="math notranslate nohighlight">\(_2\)</span>/MWh<span class="math notranslate nohighlight">\(_{th}\)</span> for gas, 0 for wind and solar).</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1ec63ce9-9894-4bdb-a9c2-b824585ee80a">
-<span class="eqno">(30)<a class="headerlink" href="#equation-1ec63ce9-9894-4bdb-a9c2-b824585ee80a" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-c3f3082a-9e16-44ba-bb9a-c807f328258c">
+<span class="eqno">(30)<a class="headerlink" href="#equation-c3f3082a-9e16-44ba-bb9a-c807f328258c" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G_s, g_{s,t}, H, h_t, e_t} \quad \sum_{s \neq CCGT} c_s G_s + c_{bat} H + \sum_{s,t} o_s g_{s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-76b9eb9b-6d96-44ca-b31e-0ab0829dc870">
-<span class="eqno">(31)<a class="headerlink" href="#equation-76b9eb9b-6d96-44ca-b31e-0ab0829dc870" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f58a834e-eb55-43a3-9b96-15d6b2886e4e">
+<span class="eqno">(31)<a class="headerlink" href="#equation-f58a834e-eb55-43a3-9b96-15d6b2886e4e" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_{s,t} + h^{dispatch}_t - h^{store}_t &amp;= d_t &amp; \leftrightarrow \lambda_t \\
 0 \leq g_{s,t} &amp;\leq \bar{g}_{s,t} G_s \\
 0 \leq h^{store}_t, h^{dispatch}_t &amp;\leq H \\
@@ -1239,7 +1239,7 @@ Name: value, dtype: float64
       <td>61326.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>2.156</td>
+      <td>2.221</td>
     </tr>
   </tbody>
 </table>

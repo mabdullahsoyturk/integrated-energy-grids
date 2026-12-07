@@ -345,7 +345,7 @@
       
       
       
-      <li><a href="https://colab.research.google.com/github/OWNER/integrated-energy-grids-gamspy/blob/main/integrated-energy-grids/Problems/Problem10.02.ipynb" target="_blank"
+      <li><a href="https://colab.research.google.com/github/mabdullahsoyturk/integrated-energy-grids/blob/master/integrated-energy-grids/Problems/Problem10.02.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Colab"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -376,7 +376,7 @@
       
       
       
-      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy" target="_blank"
+      <li><a href="https://github.com/mabdullahsoyturk/integrated-energy-grids" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -393,7 +393,7 @@
       
       
       
-      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy/issues/new?title=Issue%20on%20page%20%2FProblems/Problem10.02.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/mabdullahsoyturk/integrated-energy-grids/issues/new?title=Issue%20on%20page%20%2FProblems/Problem10.02.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -938,13 +938,13 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
 <section class="tex2jax_ignore mathjax_ignore" id="a-add-co2-constraint-f-endogenous">
 <h1>a. Add CO2 constraint, F endogenous.<a class="headerlink" href="#a-add-co2-constraint-f-endogenous" title="Link to this heading">#</a></h1>
 <p>We use the network model of Problem 10.1 d): buses <span class="math notranslate nohighlight">\(n\)</span> (one per country) with demand <span class="math notranslate nohighlight">\(d_{n,t}\)</span>, generators with capacity <span class="math notranslate nohighlight">\(G_{n,s}\)</span> and dispatch <span class="math notranslate nohighlight">\(g_{n,s,t}\)</span> for every bus <span class="math notranslate nohighlight">\(n\)</span> and technology <span class="math notranslate nohighlight">\(s\)</span>, and a line <span class="math notranslate nohighlight">\(l\)</span> with an endogenous capacity <span class="math notranslate nohighlight">\(F_l\)</span> and flow <span class="math notranslate nohighlight">\(f_{l,t}\)</span> from its first bus (<code class="docutils literal notranslate"><span class="pre">bus0</span></code>, here Portugal) to its second bus (<code class="docutils literal notranslate"><span class="pre">bus1</span></code>, here Denmark). We add a constraint on the CO2 emissions, which are the fuel consumption <span class="math notranslate nohighlight">\(g_{n,s,t}/\eta_s\)</span> of the generators times the emission intensity <span class="math notranslate nohighlight">\(e_s\)</span> of the fuel (0.198 tCO2/MWh<span class="math notranslate nohighlight">\(_{th}\)</span> for gas, 0 for wind and solar):</p>
-<div class="amsmath math notranslate nohighlight" id="equation-aeb20df1-ea7d-477d-85e0-e8c43a875cab">
-<span class="eqno">(36)<a class="headerlink" href="#equation-aeb20df1-ea7d-477d-85e0-e8c43a875cab" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-c81c99bb-ae12-4277-ba24-17fa02d8b520">
+<span class="eqno">(36)<a class="headerlink" href="#equation-c81c99bb-ae12-4277-ba24-17fa02d8b520" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{G_{n,s}, g_{n,s,t}, F_l, f_{l,t}} \quad \sum_{n,s} c_s G_{n,s} + \sum_{l} c_l F_l + \sum_{n,s,t} o_s g_{n,s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8229ce37-d67f-43ba-aedd-30ef9fc3b5d3">
-<span class="eqno">(37)<a class="headerlink" href="#equation-8229ce37-d67f-43ba-aedd-30ef9fc3b5d3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-83c201e9-59f1-4a8d-921e-209e13566fc9">
+<span class="eqno">(37)<a class="headerlink" href="#equation-83c201e9-59f1-4a8d-921e-209e13566fc9" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_s g_{n,s,t} - \sum_l K_{n,l} f_{l,t} &amp;= d_{n,t} &amp; \leftrightarrow \lambda_{n,t} \\
 0 \leq g_{n,s,t} &amp;\leq \bar{g}_{n,s,t} G_{n,s} \\
 -F_l \leq f_{l,t} &amp;\leq F_l \\
@@ -1173,7 +1173,7 @@ The Pandas package is used as a convenient way of managing the datasets.</p>
       <td>61328.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>1.845</td>
+      <td>1.974</td>
     </tr>
   </tbody>
 </table>

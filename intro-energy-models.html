@@ -345,7 +345,7 @@
       
       
       
-      <li><a href="https://colab.research.google.com/github/OWNER/integrated-energy-grids-gamspy/blob/main/integrated-energy-grids/intro-energy-models.ipynb" target="_blank"
+      <li><a href="https://colab.research.google.com/github/mabdullahsoyturk/integrated-energy-grids/blob/master/integrated-energy-grids/intro-energy-models.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Colab"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -376,7 +376,7 @@
       
       
       
-      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy" target="_blank"
+      <li><a href="https://github.com/mabdullahsoyturk/integrated-energy-grids" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -393,7 +393,7 @@
       
       
       
-      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy/issues/new?title=Issue%20on%20page%20%2Fintro-energy-models.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/mabdullahsoyturk/integrated-energy-grids/issues/new?title=Issue%20on%20page%20%2Fintro-energy-models.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -616,13 +616,13 @@
 <h2>From structured data to optimisation<a class="headerlink" href="#from-structured-data-to-optimisation" title="Link to this heading">#</a></h2>
 <p>Each component is associated with a set of variables and constraints that are added to the optimisation model based on the input data of the components.</p>
 <p>For an <em>hourly</em> electricity market simulation, the optimisation problem looks like this</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c16f0d49-3885-4601-b6b1-c0d88e4889f5">
-<span class="eqno">(1)<a class="headerlink" href="#equation-c16f0d49-3885-4601-b6b1-c0d88e4889f5" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-5381cd61-999c-4ef8-9e00-b3869d1b605b">
+<span class="eqno">(1)<a class="headerlink" href="#equation-5381cd61-999c-4ef8-9e00-b3869d1b605b" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_{i,s,t}; f_{\ell,t}; g_{i,r,t,\text{charge}}; g_{i,r,t,\text{discharge}}; e_{i,r,t}} \sum_s o_{s} g_{i,s,t}
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-10c704d0-f563-4841-951f-c2a6d55d0691">
-<span class="eqno">(2)<a class="headerlink" href="#equation-10c704d0-f563-4841-951f-c2a6d55d0691" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9c92c5d0-4ae3-4b01-b843-048baa5e4a9b">
+<span class="eqno">(2)<a class="headerlink" href="#equation-9c92c5d0-4ae3-4b01-b843-048baa5e4a9b" title="Permalink to this equation">#</a></span>\[\begin{align}
 0 &amp; \leq g_{i,s,t} \leq \hat{g}_{i,s,t} G_{i,s}  &amp; \text{generation limits : generator} \\
 -P_\ell &amp;\leq p_{\ell,t} \leq P_\ell &amp; \text{transmission limits : line}  \\
 d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{i,r,t,\text{charge}} - \sum_\ell K_{i\ell} p_{\ell,t} &amp; \text{KCL : bus} \\
@@ -659,13 +659,13 @@ d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{
 <section id="simple-electricity-market-economic-dispatch-example">
 <h2>Simple electricity market (economic dispatch) example<a class="headerlink" href="#simple-electricity-market-economic-dispatch-example" title="Link to this heading">#</a></h2>
 <p>Let’s assume we want to minimize the operational cost of an electricity system representing South Africa and Mozambique subject to generator limits and meeting the loads:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f00cb5e7-88a1-43c6-8b35-7d266f2c2ad3">
-<span class="eqno">(3)<a class="headerlink" href="#equation-f00cb5e7-88a1-43c6-8b35-7d266f2c2ad3" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-33550adc-431e-4cd7-a5a7-9602e1cc4a39">
+<span class="eqno">(3)<a class="headerlink" href="#equation-33550adc-431e-4cd7-a5a7-9602e1cc4a39" title="Permalink to this equation">#</a></span>\[\begin{equation}
   \min_{g_s} \sum_s o_s g_s
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e9b038e2-5b94-4388-a817-e96314e42c20">
-<span class="eqno">(4)<a class="headerlink" href="#equation-e9b038e2-5b94-4388-a817-e96314e42c20" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-194a666a-ae67-40ff-b5bf-83a44bbfd81a">
+<span class="eqno">(4)<a class="headerlink" href="#equation-194a666a-ae67-40ff-b5bf-83a44bbfd81a" title="Permalink to this equation">#</a></span>\[\begin{align}
   \sum_s g_s &amp;= d \\
   g_s &amp;\leq G_s \\
   g_s &amp;\geq 0
@@ -972,13 +972,13 @@ d_{i,t} &amp;= \sum_s g_{i,s,t} + \sum_r g_{i,r,t,\text{discharge}} - \sum_r g_{
 <section id="building-the-optimisation-problem">
 <h2>Building the optimisation problem<a class="headerlink" href="#building-the-optimisation-problem" title="Link to this heading">#</a></h2>
 <p>Now we write the economic dispatch problem with a network:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7a0aa006-0e5e-44b8-9439-0bc42b12c831">
-<span class="eqno">(5)<a class="headerlink" href="#equation-7a0aa006-0e5e-44b8-9439-0bc42b12c831" title="Permalink to this equation">#</a></span>\[\begin{equation}
+<div class="amsmath math notranslate nohighlight" id="equation-ce717393-714b-40dd-bc87-11aeb0b6f5ae">
+<span class="eqno">(5)<a class="headerlink" href="#equation-ce717393-714b-40dd-bc87-11aeb0b6f5ae" title="Permalink to this equation">#</a></span>\[\begin{equation}
 \min_{g_s, p_\ell} \sum_s o_s g_s
 \end{equation}\]</div>
 <p>such that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7c8af1c2-7c1b-47a0-a29a-cc605abe9f84">
-<span class="eqno">(6)<a class="headerlink" href="#equation-7c8af1c2-7c1b-47a0-a29a-cc605abe9f84" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4768c5c8-1929-4e55-bea9-e61bdc816037">
+<span class="eqno">(6)<a class="headerlink" href="#equation-4768c5c8-1929-4e55-bea9-e61bdc816037" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_{s \in i} g_s - \sum_\ell K_{i\ell} p_\ell &amp;= d_i &amp; \leftrightarrow \lambda_i &amp; \quad \text{KCL : bus} \\
 g_s &amp;\leq G_s &amp; \leftrightarrow \bar{\mu}_s &amp; \quad \text{generation limits} \\
 -P_\ell \leq p_\ell &amp;\leq P_\ell &amp; \leftrightarrow \underline{\mu}_\ell, \bar{\mu}_\ell &amp; \quad \text{transmission limits}\\
@@ -1423,7 +1423,7 @@ Name: level, dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x7dd1badd60c0&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.colorbar.Colorbar at 0x73d3fcb2c140&gt;
 </pre></div>
 </div>
 <img alt="_images/3fc250a6ef9b5bf84faa49488efde78aff7a881296b165ab21fb010b8940a9d3.png" src="_images/3fc250a6ef9b5bf84faa49488efde78aff7a881296b165ab21fb010b8940a9d3.png" />
@@ -1549,7 +1549,7 @@ Name: p, dtype: float64
       <td>7.0</td>
       <td>LP</td>
       <td>CPLEX</td>
-      <td>0.011001</td>
+      <td>0.01</td>
     </tr>
   </tbody>
 </table>
