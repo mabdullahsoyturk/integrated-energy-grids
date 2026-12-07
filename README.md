@@ -28,11 +28,11 @@ GAMSPy works out of the box for small models (demo license: up to 2000 variables
 
 ## Building the html version of this repository
 
-1. Clone this repository
-2. Run `uv sync` to create the environment
-3. Install a GAMSPy license (`uv run gamspy install license <access-code>`)
-4. Run `uv run jupyter-book clean integrated-energy-grids/` to remove any existing builds
-5. Run `uv run jupyter-book build integrated-energy-grids/`
+0. Clone this repository
+1. Run `uv sync` to create the environment
+2. Install a GAMSPy license (`uv run gamspy install license <access-code>`)
+3. Run `uv run jupyter-book clean integrated-energy-grids/` to remove any existing builds
+4. Run `uv run jupyter-book build integrated-energy-grids/`
 
 The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and publishes the book on every push to `main`. It reads the GAMSPy license access code from the repository secret `GAMSPY_LICENSE`.
 
