@@ -14,7 +14,7 @@ written in the same style.
 | `intro-gurobi.md` (Gurobi license) | `intro-gamspy-license.md` (GAMSPy license) |
 | `intro-linopy.ipynb` | `intro-gamspy.ipynb` |
 | `intro-gurobipy.ipynb` (quadratic constraints, `abs`) | `intro-gamspy-nonlinear.ipynb` |
-| `intro-pypsa.ipynb` | `intro-energy-models.ipynb` (building PyPSA-style models by hand in GAMSPy) |
+| `intro-pypsa.ipynb` | `intro-energy-models.ipynb` (building PyPSA-style models by hand in GAMSPy; `n.plot()` is replaced by a small `plot_network` function, and the optional SciGRID example is a GAMSPy DC power flow model, see below) |
 | Problems using `linopy`, `gurobipy`, `pypsa` | same file names, explicit GAMSPy models |
 | `Problems/testing.ipynb`, `Problems/tutorial_connectiong_several_countries.ipynb` | removed (scratch notebooks, not part of the book) |
 
@@ -154,6 +154,11 @@ The main cases are:
 - Problem 6.3: both supply routes cost 15 EUR/kg and there are no pressure bounds, so every split of the
   supply is a global optimum (objective 3e9 EUR). The notebook shows two optimal solutions from different
   starting points and fixes two typos of the formulation (demand node, last Weymouth equation).
+- `intro-energy-models`, SciGRID example: the network is read from PyPSA's example file (release v1.4.0)
+  with `netCDF4`. Line reactances come from PyPSA's standard line types (`x_per_length * length /
+  num_parallel`, per unit `x / v_nom^2`; transformers `x / s_nom`), and KVL is written with voltage angles
+  instead of PyPSA's cycle basis. Objective (9,199,288 EUR) and the mean LMP of every bus are identical to
+  `n.optimize()` in PyPSA.
 - Problem 9.3: the original summed `n.statistics.capex() + opex()`, which is NaN for storage units, so
   the battery cost was missing from the cost plot. The port includes it.
 
