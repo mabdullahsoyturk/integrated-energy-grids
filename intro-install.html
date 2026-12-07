@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Python and uv &#8212; integrated-energy-grids (GAMSPy)</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'intro-install';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="GAMSPy license" href="intro-gamspy-license.html" />
+    <link rel="prev" title="Welcome" href="intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/DTUlogo.jpg" class="logo__image only-light" alt="integrated-energy-grids (GAMSPy) - Home"/>
+    <img src="_static/DTUlogo.jpg" class="logo__image only-dark pst-js-only" alt="integrated-energy-grids (GAMSPy) - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Python and uv</a></li>
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro-gamspy-license.html">GAMSPy license</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-python.html">Introduction to <code class="docutils literal notranslate"><span class="pre">Python</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-numpy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">numpy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-matplotlib.html">Introduction to <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-pandas.html">Introduction to <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem01.01.html">Problem 1.1</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem01.03.html">Problem 1.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem01.04.html">Problem 1.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem01.05.html">Problem 1.5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem02.01.html">Problem 2.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-gamspy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem02.02.html">Problem 2.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem02.03.html">Problem 2.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem03.01.html">Problem 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem03.02.html">Problem 3.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-networkx.html">Introduction to <code class="docutils literal notranslate"><span class="pre">networkx</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem03.03.html">Problem 3.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem03.04.html">Problem 3.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-energy-models.html">Energy system models with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem04.01.html">Problem 4.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem04.02.html">Problem 4.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem04.03.html">Problem 4.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem04.04.html">Problem 4.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem05.01.html">Problem 5.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem05.02.html">Problem 5.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem05.03.html">Problem 5.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem05.04.html">Problem 5.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem06.01.html">Problem 6.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem06.02.html">Problem 6.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-gamspy-nonlinear.html">Nonlinear problems with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem06.03.html">Problem 6.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem07.01.html">Problem 7.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem07.02.html">Problem 7.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem07.03.html">Problem 7.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem07.04.html">Problem 7.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem08.01.html">Problem 8.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem08.02.html">Problem 8.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem09.02.html">Problem 9.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem09.03.html">Problem 9.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem10.01.html">Problem 10.1</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem10.02.html">Problem 10.2</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem11.01.html">Problem 11.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem11.02.html">Problem 11.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem12.01.html">Problem 12.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem12.02.html">Problem 12.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/IEG_course_project.html">Course project</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy/issues/new?title=Issue%20on%20page%20%2Fintro-install.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/intro-install.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Python and uv</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Python and uv</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-uv">Installing <code class="docutils literal notranslate"><span class="pre">uv</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-python-without-a-local-installation">Using Python without a local installation</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-environments-with-uv">Managing environments with <code class="docutils literal notranslate"><span class="pre">uv</span></code></a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#python-environment-for-this-book-integrated-energy-grids">Python environment for this book: <code class="docutils literal notranslate"><span class="pre">integrated-energy-grids</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-uv">With <code class="docutils literal notranslate"><span class="pre">uv</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-pip">With <code class="docutils literal notranslate"><span class="pre">pip</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-license">GAMSPy license</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-and-jupyter-notebooks">JupyterLab and Jupyter Notebooks</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#markdown-syntax">Markdown Syntax</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="python-and-uv">
+<h1>Python and uv<a class="headerlink" href="#python-and-uv" title="Link to this heading">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This material is mostly adapted from the following resources:</p>
+<p><a class="reference external" href="https://earth-env-data-science.github.io/lectures/environment/python_environments.html">Earth and Environmental Data Science: Python Environments</a></p>
+<p><a class="reference external" href="https://fneum.github.io/data-science-for-esm/intro.html"> Data Science for Energy System Modelling</a></p>
+<p><a class="reference external" href="https://docs.astral.sh/uv/">uv documentation</a></p>
+</div>
+<p>Python is a programming language. Packages are built using this language, e.g. <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, <code class="docutils literal notranslate"><span class="pre">pandas</span></code>, <code class="docutils literal notranslate"><span class="pre">gamspy</span></code>.
+When we are writing a piece of code, we can benefit from functions that are included in packages previously developed by others. To do that we need to (a) install that package on our computer and (b) import it into our script.</p>
+<p>Python and nearly all of the software packages in the scientific python ecosystem are <a class="reference external" href="https://opensource.org/">open source</a>. Coordinating the compatibility between these different packages and their multiple versions used to be a nightmare! Fortunately, the problem is solved by using a <em>package manager</em>. You should use a package manager!</p>
+<p>In this course we use <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>, a fast Python package and project manager. <code class="docutils literal notranslate"><span class="pre">uv</span></code> can install Python itself, create isolated environments and install packages into them.</p>
+</section>
+<section id="installing-uv">
+<h1>Installing <code class="docutils literal notranslate"><span class="pre">uv</span></code><a class="headerlink" href="#installing-uv" title="Link to this heading">#</a></h1>
+<p>On <strong>Windows</strong>, open PowerShell and run</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+</pre></div>
+</div>
+<p>On <strong>Linux and MacOS</strong>, open a terminal and run</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>curl -LsSf https://astral.sh/uv/install.sh | sh
+</pre></div>
+</div>
+<p>Other installation methods (e.g. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">uv</span></code>, <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">uv</span></code> or <code class="docutils literal notranslate"><span class="pre">winget</span> <span class="pre">install</span> <span class="pre">--id=astral-sh.uv</span> <span class="pre">-e</span></code>) are described in the <a class="reference external" href="https://docs.astral.sh/uv/getting-started/installation/">uv installation guide</a>. After the installation, close and reopen the terminal and check that <code class="docutils literal notranslate"><span class="pre">uv</span></code> works:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv --version
+</pre></div>
+</div>
+<p>You don’t need to install Python separately: <code class="docutils literal notranslate"><span class="pre">uv</span></code> downloads a suitable Python version automatically when it is needed.</p>
+<p>The instructions below assume you have access to a command line. For <strong>Linux and MacOS users</strong>, you can access the command line by opening the <em>terminal</em> program. For <strong>Windows users</strong>, use <em>PowerShell</em> or the <em>Terminal</em> app.</p>
+<section id="using-python-without-a-local-installation">
+<h2>Using Python without a local installation<a class="headerlink" href="#using-python-without-a-local-installation" title="Link to this heading">#</a></h2>
+<p>You can even read the solution to the problems without a local Python installation using online services like <a class="reference external" href="https://colab.google">Google Colab (colab.google)</a> which provide an online Python version in a <a class="reference external" href="https://jupyter.org/">Jupyter Notebook</a> environment.</p>
+</section>
+</section>
+<section id="managing-environments-with-uv">
+<h1>Managing environments with <code class="docutils literal notranslate"><span class="pre">uv</span></code><a class="headerlink" href="#managing-environments-with-uv" title="Link to this heading">#</a></h1>
+<p>Python coupled with a package manager provides a way to make isolated,
+reproducible <em>environments</em> where you have fine-tuned control over all packages
+and configuration. Think of the environment as a group of curated package versions that work together.
+You might have different environments on your local computer for different purposes.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">uv</span></code>, an environment usually belongs to a <em>project</em>: a folder with a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> file that lists the packages the project needs. To create a new project, run</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv init my_project
+cd my_project
+</pre></div>
+</div>
+<p>To install additional packages into the project’s environment:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv add &lt;package-name&gt;
+</pre></div>
+</div>
+<p>for instance <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span> <span class="pre">gamspy</span> <span class="pre">pandas</span></code>. <code class="docutils literal notranslate"><span class="pre">uv</span></code> records the packages in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and the exact versions of all installed packages in a lock file, <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>. The environment itself is stored in the folder <code class="docutils literal notranslate"><span class="pre">.venv</span></code> inside the project.</p>
+<p>To run a command inside the environment, prefix it with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv run python my_script.py
+</pre></div>
+</div>
+<p>You don’t need to activate the environment when you use <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code>. If you prefer to activate it, run <code class="docutils literal notranslate"><span class="pre">.venv\Scripts\activate</span></code> (Windows) or <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">.venv/bin/activate</span></code> (Linux and MacOS); <code class="docutils literal notranslate"><span class="pre">deactivate</span></code> leaves it again.</p>
+<p>To remove a package:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv remove &lt;package-name&gt;
+</pre></div>
+</div>
+<p>To see all the packages installed in the environment:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv pip list
+</pre></div>
+</div>
+<p>Anyone who has the files <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> can create exactly the same environment by running, in the project folder,</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv sync
+</pre></div>
+</div>
+<p>If you want to permanently remove an environment, delete the <code class="docutils literal notranslate"><span class="pre">.venv</span></code> folder; <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> recreates it.</p>
+<p>For extensive documentation on projects and environments, please see
+<a class="reference external" href="https://docs.astral.sh/uv/guides/projects/">the uv documentation</a>.</p>
+</section>
+<section id="python-environment-for-this-book-integrated-energy-grids">
+<h1>Python environment for this book: <code class="docutils literal notranslate"><span class="pre">integrated-energy-grids</span></code><a class="headerlink" href="#python-environment-for-this-book-integrated-energy-grids" title="Link to this heading">#</a></h1>
+<section id="with-uv">
+<h2>With <code class="docutils literal notranslate"><span class="pre">uv</span></code><a class="headerlink" href="#with-uv" title="Link to this heading">#</a></h2>
+<p>The environment for this course is defined in the files <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> of the course repository (follow the repository button at the top right corner of this page). The easiest way to get them is to clone (or download as a zip file) the repository:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>git clone &lt;repository-url&gt;
+cd integrated-energy-grids-gamspy
+</pre></div>
+</div>
+<p>and create the environment with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv sync
+</pre></div>
+</div>
+<p>This environment should be sufficient for all of the problems in this repository. To start a new Jupyter window, run, in the same folder,</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>uv run jupyter lab
+</pre></div>
+</div>
+</section>
+<section id="with-pip">
+<h2>With <code class="docutils literal notranslate"><span class="pre">pip</span></code><a class="headerlink" href="#with-pip" title="Link to this heading">#</a></h2>
+<p>If you want to use <code class="docutils literal notranslate"><span class="pre">pip</span></code> for managing your environment, create and activate a <a class="reference external" href="https://docs.python.org/3/library/venv.html">virtual environment</a> and install the required packages with</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>pip install gamspy numpy pandas scipy matplotlib networkx geopy netCDF4 cartopy openpyxl xlrd jupyterlab
+</pre></div>
+</div>
+<p>This should allow you to start a new Jupyter window:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>jupyter lab
+</pre></div>
+</div>
+</section>
+<section id="gamspy-license">
+<h2>GAMSPy license<a class="headerlink" href="#gamspy-license" title="Link to this heading">#</a></h2>
+<p>The optimization problems in this course are solved with <a class="reference external" href="https://gamspy.readthedocs.io">GAMSPy</a>. GAMSPy works out of the box for small models, but you need a free academic license for the larger models of the course. See <a class="reference internal" href="intro-gamspy-license.html"><span class="std std-doc">GAMSPy license</span></a>.</p>
+</section>
+</section>
+<section id="jupyterlab-and-jupyter-notebooks">
+<h1>JupyterLab and Jupyter Notebooks<a class="headerlink" href="#jupyterlab-and-jupyter-notebooks" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://jupyterlab.readthedocs.io">JupyterLab</a> will be our primary method for
+solving the problems. JupyterLab contains a complete environment for
+interactive programming which runs in your web browser.</p>
+<p>JupyterLab has excellent documentation. Rather than repeat that documentation
+here, we point you to their docs. The following pages are particularly relevant:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/interface.html">The JupyterLab Interface</a></p></li>
+<li><p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/files.html">Working with Files</a></p></li>
+<li><p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/file_editor.html">The Text Editor</a></p></li>
+<li><p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/notebook.html">Notebooks</a></p></li>
+<li><p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/terminal.html">Terminals</a></p></li>
+<li><p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/running.html">Managing Kernels and Terminals</a></p></li>
+</ul>
+<p>You can also open the notebooks in editors such as <a class="reference external" href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">VS Code</a>; select the Python interpreter in the <code class="docutils literal notranslate"><span class="pre">.venv</span></code> folder of the project as the kernel.</p>
+</section>
+<section id="markdown-syntax">
+<h1>Markdown Syntax<a class="headerlink" href="#markdown-syntax" title="Link to this heading">#</a></h1>
+<p>When using Jupyter Nootebooks, you might want to write rich text documents using Markdown.
+Here are some useful references on Markdown syntax.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.markdownguide.org/basic-syntax">Markdown Guide / Basic Syntax</a></p></li>
+<li><p><a class="reference external" href="https://daringfireball.net/projects/markdown/">Official Markdown Documentation</a></p></li>
+</ul>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Welcome</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="intro-gamspy-license.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">GAMSPy license</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Python and uv</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-uv">Installing <code class="docutils literal notranslate"><span class="pre">uv</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-python-without-a-local-installation">Using Python without a local installation</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-environments-with-uv">Managing environments with <code class="docutils literal notranslate"><span class="pre">uv</span></code></a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#python-environment-for-this-book-integrated-energy-grids">Python environment for this book: <code class="docutils literal notranslate"><span class="pre">integrated-energy-grids</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-uv">With <code class="docutils literal notranslate"><span class="pre">uv</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#with-pip">With <code class="docutils literal notranslate"><span class="pre">pip</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-license">GAMSPy license</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-and-jupyter-notebooks">JupyterLab and Jupyter Notebooks</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#markdown-syntax">Markdown Syntax</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Marta Victoria, Aleksander Grochowicz
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

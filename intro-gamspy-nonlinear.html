@@ -1,0 +1,1066 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Nonlinear problems with gamspy &#8212; integrated-energy-grids (GAMSPy)</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'intro-gamspy-nonlinear';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Problem 6.3" href="Problems/Problem06.03.html" />
+    <link rel="prev" title="Problem 6.2" href="Problems/Problem06.02.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/DTUlogo.jpg" class="logo__image only-light" alt="integrated-energy-grids (GAMSPy) - Home"/>
+    <img src="_static/DTUlogo.jpg" class="logo__image only-dark pst-js-only" alt="integrated-energy-grids (GAMSPy) - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro-install.html">Python and uv</a></li>
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="intro-gamspy-license.html">GAMSPy license</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-python.html">Introduction to <code class="docutils literal notranslate"><span class="pre">Python</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-numpy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">numpy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-matplotlib.html">Introduction to <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-pandas.html">Introduction to <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem01.01.html">Problem 1.1</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem01.03.html">Problem 1.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem01.04.html">Problem 1.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem01.05.html">Problem 1.5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem02.01.html">Problem 2.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-gamspy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem02.02.html">Problem 2.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem02.03.html">Problem 2.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem03.01.html">Problem 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem03.02.html">Problem 3.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-networkx.html">Introduction to <code class="docutils literal notranslate"><span class="pre">networkx</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem03.03.html">Problem 3.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem03.04.html">Problem 3.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro-energy-models.html">Energy system models with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem04.01.html">Problem 4.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem04.02.html">Problem 4.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem04.03.html">Problem 4.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem04.04.html">Problem 4.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem05.01.html">Problem 5.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem05.02.html">Problem 5.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem05.03.html">Problem 5.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem05.04.html">Problem 5.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem06.01.html">Problem 6.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem06.02.html">Problem 6.2</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Nonlinear problems with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem06.03.html">Problem 6.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem07.01.html">Problem 7.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem07.02.html">Problem 7.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem07.03.html">Problem 7.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem07.04.html">Problem 7.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem08.01.html">Problem 8.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem08.02.html">Problem 8.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem09.02.html">Problem 9.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem09.03.html">Problem 9.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem10.01.html">Problem 10.1</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem10.02.html">Problem 10.2</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem11.01.html">Problem 11.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem11.02.html">Problem 11.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem12.01.html">Problem 12.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/Problem12.02.html">Problem 12.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problems/IEG_course_project.html">Course project</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/OWNER/integrated-energy-grids-gamspy/blob/main/integrated-energy-grids/intro-gamspy-nonlinear.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy/issues/new?title=Issue%20on%20page%20%2Fintro-gamspy-nonlinear.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/intro-gamspy-nonlinear.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Nonlinear problems with gamspy</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-simple-linear-optimization-problem">Example: Simple linear optimization problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-adding-quadratic-constraints-and-absolute-values-for-variables">Example: Adding quadratic constraints and absolute values for variables</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="nonlinear-problems-with-gamspy">
+<h1>Nonlinear problems with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code><a class="headerlink" href="#nonlinear-problems-with-gamspy" title="Link to this heading">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This material is adapted from the gurobipy introduction prepared for the course <a class="reference external" href="https://kurser.dtu.dk/course/2023-2024/46750?menulanguage=en">“Optimization in Modern Power Systems” by Lesia Mitridati</a>, which was used in the original version of this course.</p>
+</div>
+<p>Most problems in this course are linear programs. Some problems, for instance gas networks (Lecture 6), include nonlinear constraints such as quadratic terms or absolute values of variables. In this tutorial, we first recap how to write, solve and read the results of a linear problem with <a class="reference external" href="https://gamspy.readthedocs.io">GAMSPy</a>, and then show how to add quadratic constraints and absolute values.</p>
+<p>If you have not done it yet, start with the <a class="reference internal" href="intro-gamspy.html"><span class="std std-doc">introduction to GAMSPy</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you have not yet set up Python on your computer, you can execute this tutorial in your browser via <a class="reference external" href="https://colab.research.google.com/">Google Colab</a>. Click on the rocket in the top right corner and launch “Colab”. If that doesn’t work download the <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> file and import it in <a class="reference external" href="https://colab.research.google.com/">Google Colab</a>.</p>
+<p>Then install the following packages by executing the following command in a Jupyter cell at the top of the notebook.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>!pip<span class="w"> </span>install<span class="w"> </span>gamspy
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p>We import the GAMSPy classes that we need.</p></li>
+<li><p>The module <code class="docutils literal notranslate"><span class="pre">gamspy.math</span></code> contains mathematical functions (<code class="docutils literal notranslate"><span class="pre">abs</span></code>, <code class="docutils literal notranslate"><span class="pre">sqr</span></code>, <code class="docutils literal notranslate"><span class="pre">sqrt</span></code>, <code class="docutils literal notranslate"><span class="pre">exp</span></code>, <code class="docutils literal notranslate"><span class="pre">log</span></code>, …) that can be used in GAMSPy expressions. It is commonly imported as <code class="docutils literal notranslate"><span class="pre">gpm</span></code>.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gamspy.math</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Container</span><span class="p">,</span> <span class="n">Equation</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">ModelStatus</span><span class="p">,</span> <span class="n">Sense</span><span class="p">,</span> <span class="n">Variable</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="example-simple-linear-optimization-problem">
+<h2>Example: Simple linear optimization problem<a class="headerlink" href="#example-simple-linear-optimization-problem" title="Link to this heading">#</a></h2>
+<p>Let’s use the following problem as an example:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+  \begin{align}
+      \textrm{minimize} \quad &amp;30x_1 + 20x_2 \\
+      \textrm{subject to} \quad &amp;0.6x_1 + 0.2x_2 \geq 60 \\
+      &amp;0.4x_1 + 0.8x_2 \geq 100 \\
+      &amp;x_1 \geq 0, x_2 \geq 0 \\
+  \end{align}
+\end{split}\]</div>
+<ul class="simple">
+<li><p>We initialize a container object in which we’ll store the problem.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">Container</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Now, we can add variables with <code class="docutils literal notranslate"><span class="pre">Variable(container,</span> <span class="pre">name,</span> <span class="pre">type=&quot;free&quot;)</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">type</span></code> sets the domain and the default bounds: <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> (default, unbounded), <code class="docutils literal notranslate"><span class="pre">&quot;positive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;negative&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;binary&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;integer&quot;</span></code>.</p></li>
+<li><p>Bounds can be changed with the attributes <code class="docutils literal notranslate"><span class="pre">.lo</span></code> and <code class="docutils literal notranslate"><span class="pre">.up</span></code>.</p></li>
+<li><p>Note that, unlike in some other packages, the default lower bound of a (free) variable is <span class="math notranslate nohighlight">\(-\infty\)</span>!</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Note that these two variables have the same bounds and domain</span>
+<span class="n">x_1</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x_1"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+<span class="n">x_2</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x_2"</span><span class="p">)</span>
+<span class="n">x_2</span><span class="o">.</span><span class="n">lo</span> <span class="o">=</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>We add constraints with <code class="docutils literal notranslate"><span class="pre">Equation(container,</span> <span class="pre">name,</span> <span class="pre">definition=...)</span></code>. The sense of the constraint is given by the operator in the definition: <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">==</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>.</p></li>
+<li><p>Here, it’s important to store the equations in a meaningful way so you can easily access specific dual variables after solving.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">constraint_1</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_1"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="mf">0.6</span> <span class="o">*</span> <span class="n">x_1</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">x_2</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">constraint_2</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_2"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="mf">0.4</span> <span class="o">*</span> <span class="n">x_1</span> <span class="o">+</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">x_2</span> <span class="o">&gt;=</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>We define the problem with <code class="docutils literal notranslate"><span class="pre">Model(container,</span> <span class="pre">name,</span> <span class="pre">equations,</span> <span class="pre">problem,</span> <span class="pre">sense,</span> <span class="pre">objective)</span></code>.</p></li>
+<li><p>Remember to set the <code class="docutils literal notranslate"><span class="pre">sense</span></code> argument and the problem type (<code class="docutils literal notranslate"><span class="pre">&quot;LP&quot;</span></code> for a linear program)!</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"My_LP_problem"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">constraint_1</span><span class="p">,</span> <span class="n">constraint_2</span><span class="p">],</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="n">Sense</span><span class="o">.</span><span class="n">MIN</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="mi">30</span> <span class="o">*</span> <span class="n">x_1</span> <span class="o">+</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">x_2</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Now, we can solve the optimization problem with the method <code class="docutils literal notranslate"><span class="pre">model.solve()</span></code>.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Solver Status</th>
+      <th>Model Status</th>
+      <th>Objective</th>
+      <th>Num of Equations</th>
+      <th>Num of Variables</th>
+      <th>Model Type</th>
+      <th>Solver</th>
+      <th>Solver Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>NormalCompletion</td>
+      <td>OptimalGlobal</td>
+      <td>3900.0</td>
+      <td>3.0</td>
+      <td>3.0</td>
+      <td>LP</td>
+      <td>CPLEX</td>
+      <td>0.011</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<ul class="simple">
+<li><p>We can check whether the problem was solved to optimality with <code class="docutils literal notranslate"><span class="pre">model.status</span></code>.</p></li>
+<li><p>If so, we retrieve the optimal objective function with <code class="docutils literal notranslate"><span class="pre">model.objective_value</span></code></p></li>
+<li><p>and optimal primal and dual variable values with <code class="docutils literal notranslate"><span class="pre">variable.toValue()</span></code> and the <code class="docutils literal notranslate"><span class="pre">marginal</span></code> of the equation records, respectively.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span><span class="p">:</span>
+    <span class="n">optimal_objective</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">objective_value</span>
+    <span class="n">optimal_x_1</span> <span class="o">=</span> <span class="n">x_1</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span>
+    <span class="n">optimal_x_2</span> <span class="o">=</span> <span class="n">x_2</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span>
+    <span class="n">optimal_dual_1</span> <span class="o">=</span> <span class="n">constraint_1</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">marginal</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">optimal_dual_2</span> <span class="o">=</span> <span class="n">constraint_2</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">marginal</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"optimal objective: </span><span class="si">{</span><span class="n">optimal_objective</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"optimal value of </span><span class="si">{</span><span class="n">x_1</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">optimal_x_1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"optimal value of </span><span class="si">{</span><span class="n">x_2</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">optimal_x_2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"optimal value of dual for </span><span class="si">{</span><span class="n">constraint_1</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">optimal_dual_1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"optimal value of dual for </span><span class="si">{</span><span class="n">constraint_2</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">optimal_dual_2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"optimization of </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> was not successful"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>optimal objective: 3900.0
+optimal value of x_1: 70.0
+optimal value of x_2: 90.0
+optimal value of dual for constraint_1: 40.0
+optimal value of dual for constraint_2: 15.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="example-adding-quadratic-constraints-and-absolute-values-for-variables">
+<h2>Example: Adding quadratic constraints and absolute values for variables<a class="headerlink" href="#example-adding-quadratic-constraints-and-absolute-values-for-variables" title="Link to this heading">#</a></h2>
+<p>In GAMSPy, nonlinear constraints are written exactly like linear ones: we simply use products of variables, powers (<code class="docutils literal notranslate"><span class="pre">**</span></code>) or functions from <code class="docutils literal notranslate"><span class="pre">gamspy.math</span></code>. The model type then has to reflect the nonlinearity:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Problem type</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Default solver</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;LP&quot;</span></code></p></td>
+<td><p>linear program</p></td>
+<td><p>CPLEX</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;QCP&quot;</span></code></p></td>
+<td><p>quadratic objective and/or quadratic constraints</p></td>
+<td><p>CONOPT</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;NLP&quot;</span></code></p></td>
+<td><p>smooth nonlinear program</p></td>
+<td><p>CONOPT</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;DNLP&quot;</span></code></p></td>
+<td><p>nonlinear program with non-smooth functions such as <code class="docutils literal notranslate"><span class="pre">abs</span></code>, <code class="docutils literal notranslate"><span class="pre">min</span></code> or <code class="docutils literal notranslate"><span class="pre">max</span></code></p></td>
+<td><p>CONOPT</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Nonlinear solvers such as CONOPT find <em>locally</em> optimal solutions. If the problem is non-convex (for instance, an equality constraint with quadratic terms), the solution found can depend on the starting point. You can set the starting point of a variable with its level attribute, e.g. <code class="docutils literal notranslate"><span class="pre">p_2.l</span> <span class="pre">=</span> <span class="pre">50</span></code>.</p>
+</div>
+<p>As an example, consider a single gas pipeline that transports a mass flow <span class="math notranslate nohighlight">\(m_{12}\)</span> from node 1 to node 2, where a demand <span class="math notranslate nohighlight">\(d_2\)</span> has to be supplied. Gas is injected at node 1 at a cost <span class="math notranslate nohighlight">\(o_1\)</span> per unit. The pressure drop in the pipeline is described by the Weymouth equation</p>
+<div class="math notranslate nohighlight">
+\[
+\pi_1^2 - \pi_2^2 = a_{12} \, m_{12} |m_{12}|,
+\]</div>
+<p>which includes a quadratic term and the absolute value of the mass flow (so that the pressure drops in the direction of the flow). The pressures have to stay within bounds.</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{alignat*}{3}
+\min_{g_1, m_{12}, \pi_1, \pi_2} \quad &amp; o_1 g_1 &amp; \\
+\text{s.t.} \quad &amp; g_1 = m_{12} &amp; \\
+&amp; m_{12} = d_2 &amp; \\
+&amp; \pi_1^2 - \pi_2^2 = a_{12} \, m_{12} |m_{12}| &amp; \\
+&amp; \pi_1 \leq 70, \quad \pi_2 \geq 30 &amp;
+\end{alignat*}\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">o_1</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># EUR/unit</span>
+<span class="n">d_2</span> <span class="o">=</span> <span class="mi">50</span>  <span class="c1"># units</span>
+<span class="n">a_12</span> <span class="o">=</span> <span class="mf">1.2</span>  <span class="c1"># pressure drop coefficient</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">Container</span><span class="p">()</span>
+
+<span class="n">g_1</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"g_1"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+<span class="n">m_12</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"m_12"</span><span class="p">)</span>  <span class="c1"># free: the gas can flow in both directions</span>
+<span class="n">pi_1</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"pi_1"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+<span class="n">pi_2</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"pi_2"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+
+<span class="n">pi_1</span><span class="o">.</span><span class="n">up</span> <span class="o">=</span> <span class="mi">70</span>
+<span class="n">pi_2</span><span class="o">.</span><span class="n">lo</span> <span class="o">=</span> <span class="mi">30</span>
+
+<span class="n">supply</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"supply"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">g_1</span> <span class="o">==</span> <span class="n">m_12</span><span class="p">)</span>
+<span class="n">demand</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"demand"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">m_12</span> <span class="o">==</span> <span class="n">d_2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>If we want to use the absolute value of a variable we can use <code class="docutils literal notranslate"><span class="pre">gpm.abs()</span></code> directly inside the equation:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">weymouth</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"weymouth"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">pi_1</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">pi_2</span><span class="o">**</span><span class="mi">2</span> <span class="o">==</span> <span class="n">a_12</span> <span class="o">*</span> <span class="n">m_12</span> <span class="o">*</span> <span class="n">gpm</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">m_12</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Because of the absolute value, the problem type is <code class="docutils literal notranslate"><span class="pre">&quot;DNLP&quot;</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipeline</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"pipeline"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"DNLP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="n">Sense</span><span class="o">.</span><span class="n">MIN</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="n">o_1</span> <span class="o">*</span> <span class="n">g_1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">pipeline</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Solver Status</th>
+      <th>Model Status</th>
+      <th>Objective</th>
+      <th>Num of Equations</th>
+      <th>Num of Variables</th>
+      <th>Model Type</th>
+      <th>Solver</th>
+      <th>Solver Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>NormalCompletion</td>
+      <td>OptimalLocal</td>
+      <td>500.0</td>
+      <td>4.0</td>
+      <td>5.0</td>
+      <td>DNLP</td>
+      <td>CONOPT4</td>
+      <td>0.011</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"g_1 = </span><span class="si">{</span><span class="n">g_1</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, m_12 = </span><span class="si">{</span><span class="n">m_12</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pi_1 = </span><span class="si">{</span><span class="n">pi_1</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, pi_2 = </span><span class="si">{</span><span class="n">pi_2</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pi_1^2 - pi_2^2 = </span><span class="si">{</span><span class="n">pi_1</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pi_2</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> = a_12 m_12 |m_12| = </span><span class="si">{</span><span class="n">a_12</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">50</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>g_1 = 50.0, m_12 = 50.0
+pi_1 = 62.45, pi_2 = 30.00
+pi_1^2 - pi_2^2 = 3000.0 = a_12 m_12 |m_12| = 3000.0
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The absolute value is not differentiable at zero, which can make the problem harder for the solver. If the direction of the flow is known in advance, a common alternative is to bound the flow variable (e.g. <code class="docutils literal notranslate"><span class="pre">m_12.lo</span> <span class="pre">=</span> <span class="pre">0</span></code>) and write the quadratic term <code class="docutils literal notranslate"><span class="pre">m_12</span> <span class="pre">*</span> <span class="pre">m_12</span></code> (or <code class="docutils literal notranslate"><span class="pre">m_12**2</span></code>) instead. The problem is then a smooth quadratically constrained program (<code class="docutils literal notranslate"><span class="pre">&quot;QCP&quot;</span></code>).</p>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m_12</span><span class="o">.</span><span class="n">lo</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">weymouth_smooth</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"weymouth_smooth"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">pi_1</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">pi_2</span><span class="o">**</span><span class="mi">2</span> <span class="o">==</span> <span class="n">a_12</span> <span class="o">*</span> <span class="n">m_12</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">pipeline_smooth</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"pipeline_smooth"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">supply</span><span class="p">,</span> <span class="n">demand</span><span class="p">,</span> <span class="n">weymouth_smooth</span><span class="p">],</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"QCP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="n">Sense</span><span class="o">.</span><span class="n">MIN</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="n">o_1</span> <span class="o">*</span> <span class="n">g_1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">pipeline_smooth</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Solver Status</th>
+      <th>Model Status</th>
+      <th>Objective</th>
+      <th>Num of Equations</th>
+      <th>Num of Variables</th>
+      <th>Model Type</th>
+      <th>Solver</th>
+      <th>Solver Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>NormalCompletion</td>
+      <td>OptimalLocal</td>
+      <td>500.0</td>
+      <td>4.0</td>
+      <td>5.0</td>
+      <td>QCP</td>
+      <td>CONOPT4</td>
+      <td>0.012</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pi_1 = </span><span class="si">{</span><span class="n">pi_1</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, pi_2 = </span><span class="si">{</span><span class="n">pi_2</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>pi_1 = 62.45, pi_2 = 30.00
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Problems/Problem06.02.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Problem 6.2</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Problems/Problem06.03.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Problem 6.3</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-simple-linear-optimization-problem">Example: Simple linear optimization problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-adding-quadratic-constraints-and-absolute-values-for-variables">Example: Adding quadratic constraints and absolute values for variables</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Marta Victoria, Aleksander Grochowicz
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

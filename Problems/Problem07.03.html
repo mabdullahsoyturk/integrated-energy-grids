@@ -1,0 +1,1221 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Problem 7.3 &#8212; integrated-energy-grids (GAMSPy)</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Problems/Problem07.03';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Problem 7.4" href="Problem07.04.html" />
+    <link rel="prev" title="Problem 7.2" href="Problem07.02.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/DTUlogo.jpg" class="logo__image only-light" alt="integrated-energy-grids (GAMSPy) - Home"/>
+    <img src="../_static/DTUlogo.jpg" class="logo__image only-dark pst-js-only" alt="integrated-energy-grids (GAMSPy) - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../intro-install.html">Python and uv</a></li>
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../intro-gamspy-license.html">GAMSPy license</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-python.html">Introduction to <code class="docutils literal notranslate"><span class="pre">Python</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-numpy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">numpy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-matplotlib.html">Introduction to <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-pandas.html">Introduction to <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem01.01.html">Problem 1.1</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="Problem01.03.html">Problem 1.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem01.04.html">Problem 1.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem01.05.html">Problem 1.5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem02.01.html">Problem 2.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-gamspy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem02.02.html">Problem 2.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem02.03.html">Problem 2.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.01.html">Problem 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.02.html">Problem 3.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-networkx.html">Introduction to <code class="docutils literal notranslate"><span class="pre">networkx</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.03.html">Problem 3.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.04.html">Problem 3.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-energy-models.html">Energy system models with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.01.html">Problem 4.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.02.html">Problem 4.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.03.html">Problem 4.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.04.html">Problem 4.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.01.html">Problem 5.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.02.html">Problem 5.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.03.html">Problem 5.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.04.html">Problem 5.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem06.01.html">Problem 6.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem06.02.html">Problem 6.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-gamspy-nonlinear.html">Nonlinear problems with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem06.03.html">Problem 6.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.01.html">Problem 7.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.02.html">Problem 7.2</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Problem 7.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.04.html">Problem 7.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem08.01.html">Problem 8.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem08.02.html">Problem 8.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem09.02.html">Problem 9.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem09.03.html">Problem 9.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem10.01.html">Problem 10.1</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Problem10.02.html">Problem 10.2</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Problem11.01.html">Problem 11.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem11.02.html">Problem 11.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem12.01.html">Problem 12.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem12.02.html">Problem 12.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="IEG_course_project.html">Course project</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/OWNER/integrated-energy-grids-gamspy/blob/main/integrated-energy-grids/Problems/Problem07.03.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy/issues/new?title=Issue%20on%20page%20%2FProblems/Problem07.03.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Problems/Problem07.03.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Problem 7.3</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="problem-7-3">
+<h1>Problem 7.3<a class="headerlink" href="#problem-7-3" title="Link to this heading">#</a></h1>
+<p><strong>Integrated Energy Grids</strong></p>
+<p><strong>Problem 7.3</strong></p>
+<p><strong>Assume that we have three locations (1,2,3) with an electric bus and a heating bus. The electricity loads are [0, 10, 20] MWh and the heating loads are [30, 20, 10] MWh. The electric buses are connected with transmission lines in a ring and there is a gas power generator at node 1 with an efficiency of 0.3 and a marginal cost of 50 EUR/MWh. At each location the electric and heating buses are connected with heat pumps with a coefficient of performance (COP) of 3; heat can also be supplied to every heat bus with a gas boiler with an efficiency of 0.9 and a marginal cost of 20 EUR/MWh.</strong></p>
+<p><strong>(a) Calculate the optimal heat generation by every component and the optical power flowing through the lines.</strong></p>
+<p><strong>(b) Repeat (a) assuming that the marginal cost of heat pumps is 10 EUR/MWh.</strong></p>
+<p><em>Note: This problem is based on the PyPSA example <a class="reference external" href="https://pypsa.readthedocs.io/en/stable/examples/lopf-with-heating.html">LOPF with coupling to heating sector</a>.</em></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you have not yet set up Python on your computer, you can execute this tutorial in your browser via <a class="reference external" href="https://colab.research.google.com/">Google Colab</a>. Click on the rocket in the top right corner and launch “Colab”. If that doesn’t work download the <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> file and import it in <a class="reference external" href="https://colab.research.google.com/">Google Colab</a>.</p>
+<p>Then install the following packages by executing the following command in a Jupyter cell at the top of the notebook.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Container</span><span class="p">,</span> <span class="n">Equation</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">Sense</span><span class="p">,</span> <span class="n">Set</span><span class="p">,</span> <span class="n">Sum</span><span class="p">,</span> <span class="n">Variable</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We write the linear optimal power flow problem coupled to the heating sector ourselves with GAMSPy. The network has buses <span class="math notranslate nohighlight">\(b\)</span> (three electric and three heat buses) and the following components:</p>
+<ul class="simple">
+<li><p>generators <span class="math notranslate nohighlight">\(s\)</span> (the gas generator and the boilers), with dispatch <span class="math notranslate nohighlight">\(g_s\)</span>, capacity <span class="math notranslate nohighlight">\(G_s\)</span> and marginal cost <span class="math notranslate nohighlight">\(o_s\)</span>;</p></li>
+<li><p>links <span class="math notranslate nohighlight">\(k\)</span> (the heat pumps), which withdraw <span class="math notranslate nohighlight">\(p_k\)</span> from their electric bus (<code class="docutils literal notranslate"><span class="pre">bus0</span></code>) and inject <span class="math notranslate nohighlight">\(\eta_k p_k\)</span> into their heat bus (<code class="docutils literal notranslate"><span class="pre">bus1</span></code>), with capacity <span class="math notranslate nohighlight">\(P_k\)</span> and marginal cost <span class="math notranslate nohighlight">\(o_k\)</span> per MWh of electricity consumed;</p></li>
+<li><p>lines <span class="math notranslate nohighlight">\(l\)</span> (the transmission lines), with flow <span class="math notranslate nohighlight">\(f_l\)</span> from <code class="docutils literal notranslate"><span class="pre">bus0</span></code> to <code class="docutils literal notranslate"><span class="pre">bus1</span></code>, reactance <span class="math notranslate nohighlight">\(x_l\)</span> and capacity <span class="math notranslate nohighlight">\(F_l\)</span>, and the voltage angles <span class="math notranslate nohighlight">\(\theta_b\)</span> of the electric buses (linear power flow).</p></li>
+</ul>
+<div class="amsmath math notranslate nohighlight" id="equation-68fa4ddb-a58f-4319-ab38-ffcde8f81374">
+<span class="eqno">(21)<a class="headerlink" href="#equation-68fa4ddb-a58f-4319-ab38-ffcde8f81374" title="Permalink to this equation">#</a></span>\[\begin{equation}
+\min_{g_s, p_k, f_l, \theta_b} \quad \sum_s o_s g_s + \sum_k o_k p_k
+\end{equation}\]</div>
+<p>such that</p>
+<div class="amsmath math notranslate nohighlight" id="equation-d698ccf9-534c-4fa1-9af7-1885345f2e83">
+<span class="eqno">(22)<a class="headerlink" href="#equation-d698ccf9-534c-4fa1-9af7-1885345f2e83" title="Permalink to this equation">#</a></span>\[\begin{align}
+\sum_{s \in b} g_s + \sum_{k: \text{bus1}(k)=b} \eta_k p_k - \sum_{k: \text{bus0}(k)=b} p_k + \sum_{l: \text{bus1}(l)=b} f_l - \sum_{l: \text{bus0}(l)=b} f_l &amp;= d_b &amp; \leftrightarrow \lambda_b \\
+f_l &amp;= \frac{\theta_{\text{bus0}(l)} - \theta_{\text{bus1}(l)}}{x_l} \\
+-F_l \leq f_l &amp;\leq F_l \\
+0 \leq g_s &amp;\leq G_s \\
+0 \leq p_k &amp;\leq P_k \\
+\theta_{\text{electric bus 0}} &amp;= 0
+\end{align}\]</div>
+<p>As in PyPSA, the efficiency of a generator does not enter the optimization: the marginal cost is given per MWh produced.</p>
+<p>We start by creating the container that will contain the optimization problem</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">Container</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Add three buses of AC and heat carrier each</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">buses</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"carrier"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"AC"</span><span class="p">,</span> <span class="s2">"heat"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">},</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">carrier</span><span class="si">}</span><span class="s2"> bus </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">carrier</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"electric"</span><span class="p">,</span> <span class="s2">"heat"</span><span class="p">]],</span>
+<span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">buses</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"buses"</span><span class="p">)</span>
+<span class="n">buses</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>carrier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>electric bus 0</th>
+      <td>AC</td>
+    </tr>
+    <tr>
+      <th>heat bus 0</th>
+      <td>heat</td>
+    </tr>
+    <tr>
+      <th>electric bus 1</th>
+      <td>AC</td>
+    </tr>
+    <tr>
+      <th>heat bus 1</th>
+      <td>heat</td>
+    </tr>
+    <tr>
+      <th>electric bus 2</th>
+      <td>AC</td>
+    </tr>
+    <tr>
+      <th>heat bus 2</th>
+      <td>heat</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Now, we add three transmission lines in a ring</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lines</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"bus0"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"electric bus </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+        <span class="s2">"bus1"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"electric bus </span><span class="si">{</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">3</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+        <span class="s2">"x"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+        <span class="s2">"s_nom"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"line </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+<span class="p">)</span>
+<span class="n">l</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"l"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">lines</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"transmission lines"</span><span class="p">)</span>
+<span class="n">line_bus0</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"line_bus0"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">lines</span><span class="p">[</span><span class="s2">"bus0"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"start bus of line l"</span><span class="p">)</span>
+<span class="n">line_bus1</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"line_bus1"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">lines</span><span class="p">[</span><span class="s2">"bus1"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"end bus of line l"</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">lines</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"line reactance"</span><span class="p">)</span>
+<span class="n">s_nom</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"s_nom"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">lines</span><span class="p">[</span><span class="s2">"s_nom"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"line capacity (MW)"</span><span class="p">)</span>
+<span class="n">lines</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>bus0</th>
+      <th>bus1</th>
+      <th>x</th>
+      <th>s_nom</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>line 0</th>
+      <td>electric bus 0</td>
+      <td>electric bus 1</td>
+      <td>0.1</td>
+      <td>1000</td>
+    </tr>
+    <tr>
+      <th>line 1</th>
+      <td>electric bus 1</td>
+      <td>electric bus 2</td>
+      <td>0.1</td>
+      <td>1000</td>
+    </tr>
+    <tr>
+      <th>line 2</th>
+      <td>electric bus 2</td>
+      <td>electric bus 0</td>
+      <td>0.1</td>
+      <td>1000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>We connect every electricity bus to its corresponding heat bus using a heat pump with Coefficient of Performance (COP) 3</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">links</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"bus0"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"electric bus </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+        <span class="s2">"bus1"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"heat bus </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+        <span class="s2">"p_nom"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="s2">"efficiency"</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span>
+        <span class="s2">"marginal_cost"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"heat pump </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+<span class="p">)</span>
+<span class="n">k</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">links</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"links (heat pumps)"</span><span class="p">)</span>
+<span class="n">link_bus0</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"link_bus0"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">links</span><span class="p">[</span><span class="s2">"bus0"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"input bus of link k"</span><span class="p">)</span>
+<span class="n">link_bus1</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"link_bus1"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">links</span><span class="p">[</span><span class="s2">"bus1"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"output bus of link k"</span><span class="p">)</span>
+<span class="n">p_nom</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_nom"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">links</span><span class="p">[</span><span class="s2">"p_nom"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"link capacity (MW of input)"</span><span class="p">)</span>
+<span class="n">eta</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"eta"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">links</span><span class="p">[</span><span class="s2">"efficiency"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"link efficiency (COP)"</span><span class="p">)</span>
+<span class="n">o_link</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"o_link"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">links</span><span class="p">[</span><span class="s2">"marginal_cost"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"link marginal cost (EUR/MWh of input)"</span><span class="p">)</span>
+<span class="n">links</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>bus0</th>
+      <th>bus1</th>
+      <th>p_nom</th>
+      <th>efficiency</th>
+      <th>marginal_cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>heat pump 0</th>
+      <td>electric bus 0</td>
+      <td>heat bus 0</td>
+      <td>100</td>
+      <td>3.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>heat pump 1</th>
+      <td>electric bus 1</td>
+      <td>heat bus 1</td>
+      <td>100</td>
+      <td>3.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>heat pump 2</th>
+      <td>electric bus 2</td>
+      <td>heat bus 2</td>
+      <td>100</td>
+      <td>3.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>We add a gas generator at electric bus 0 and a boiler at all heat buses</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">generators</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"bus"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"electric bus 0"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"heat bus </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+        <span class="s2">"p_nom"</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">],</span>
+        <span class="s2">"marginal_cost"</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span>
+        <span class="s2">"efficiency"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">],</span>
+    <span class="p">},</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"gas generator"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"boiler </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+<span class="p">)</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">generators</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generators"</span><span class="p">)</span>
+<span class="n">gen_bus</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"gen_bus"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">generators</span><span class="p">[</span><span class="s2">"bus"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"bus of generator s"</span><span class="p">)</span>
+<span class="n">g_nom</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"g_nom"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">generators</span><span class="p">[</span><span class="s2">"p_nom"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generator capacity (MW)"</span><span class="p">)</span>
+<span class="n">o</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">generators</span><span class="p">[</span><span class="s2">"marginal_cost"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generator marginal cost (EUR/MWh)"</span><span class="p">)</span>
+<span class="n">generators</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>bus</th>
+      <th>p_nom</th>
+      <th>marginal_cost</th>
+      <th>efficiency</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>gas generator</th>
+      <td>electric bus 0</td>
+      <td>100</td>
+      <td>50</td>
+      <td>0.3</td>
+    </tr>
+    <tr>
+      <th>boiler 0</th>
+      <td>heat bus 0</td>
+      <td>1000</td>
+      <td>20</td>
+      <td>0.9</td>
+    </tr>
+    <tr>
+      <th>boiler 1</th>
+      <td>heat bus 1</td>
+      <td>1000</td>
+      <td>20</td>
+      <td>0.9</td>
+    </tr>
+    <tr>
+      <th>boiler 2</th>
+      <td>heat bus 2</td>
+      <td>1000</td>
+      <td>20</td>
+      <td>0.9</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Add electric loads and heat loads.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">loads</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="mi">10</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[(</span><span class="mi">3</span> <span class="o">-</span> <span class="n">i</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"electric bus </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"heat bus </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+    <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">loads</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"load (MW)"</span><span class="p">)</span>
+<span class="n">loads</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>electric bus 0     0.0
+electric bus 1    10.0
+electric bus 2    20.0
+heat bus 0        30.0
+heat bus 1        20.0
+heat bus 2        10.0
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>We add the variables and the constraints. The line flows and the voltage angles are free variables; the angle of <code class="docutils literal notranslate"><span class="pre">electric</span> <span class="pre">bus</span> <span class="pre">0</span></code> is fixed to 0 (slack bus).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gen</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"gen"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generator dispatch (MW)"</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"link input power (MW)"</span><span class="p">)</span>
+<span class="n">flow</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"flow"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"line flow from bus0 to bus1 (MW)"</span><span class="p">)</span>
+<span class="n">theta</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"theta"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"voltage angle of electric buses"</span><span class="p">)</span>
+<span class="n">theta</span><span class="o">.</span><span class="n">fx</span><span class="p">[</span><span class="s2">"electric bus 0"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">balance</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"balance"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"energy balance at every bus"</span><span class="p">)</span>
+<span class="n">balance</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">Sum</span><span class="p">(</span><span class="n">gen_bus</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">gen</span><span class="p">[</span><span class="n">s</span><span class="p">])</span>
+    <span class="o">+</span> <span class="n">Sum</span><span class="p">(</span><span class="n">link_bus1</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">eta</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+    <span class="o">-</span> <span class="n">Sum</span><span class="p">(</span><span class="n">link_bus0</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+    <span class="o">+</span> <span class="n">Sum</span><span class="p">(</span><span class="n">line_bus1</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">flow</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+    <span class="o">-</span> <span class="n">Sum</span><span class="p">(</span><span class="n">line_bus0</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">flow</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+    <span class="o">==</span> <span class="n">d</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">kvl</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"kvl"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"linear power flow"</span><span class="p">)</span>
+<span class="n">kvl</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">==</span> <span class="n">Sum</span><span class="p">(</span><span class="n">line_bus0</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">theta</span><span class="p">[</span><span class="n">b</span><span class="p">])</span> <span class="o">-</span> <span class="n">Sum</span><span class="p">(</span><span class="n">line_bus1</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">theta</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>
+
+<span class="n">line_upper</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"line_upper"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"line capacity"</span><span class="p">)</span>
+<span class="n">line_upper</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">s_nom</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>
+
+<span class="n">line_lower</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"line_lower"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">l</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"line capacity in reverse direction"</span><span class="p">)</span>
+<span class="n">line_lower</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="n">s_nom</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>
+
+<span class="n">gen_limit</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"gen_limit"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generator capacity"</span><span class="p">)</span>
+<span class="n">gen_limit</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">g_nom</span><span class="p">[</span><span class="n">s</span><span class="p">]</span>
+
+<span class="n">link_limit</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"link_limit"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"link capacity"</span><span class="p">)</span>
+<span class="n">link_limit</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">p_nom</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"lopf_heating"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="n">Sense</span><span class="o">.</span><span class="n">MIN</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="n">Sum</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">o</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">*</span> <span class="n">gen</span><span class="p">[</span><span class="n">s</span><span class="p">])</span> <span class="o">+</span> <span class="n">Sum</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">o_link</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Solver Status</th>
+      <th>Model Status</th>
+      <th>Objective</th>
+      <th>Num of Equations</th>
+      <th>Num of Variables</th>
+      <th>Model Type</th>
+      <th>Solver</th>
+      <th>Solver Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>NormalCompletion</td>
+      <td>OptimalGlobal</td>
+      <td>2500.0</td>
+      <td>23.0</td>
+      <td>14.0</td>
+      <td>LP</td>
+      <td>CPLEX</td>
+      <td>0.011</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>We can calculate and plot the energy produced by every boiler, heat pumps and trasmitted through the lines</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">results</span><span class="p">():</span>
+    <span class="n">generators</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"s"</span><span class="p">)</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s2">"Generator"</span><span class="p">)</span>
+    <span class="n">links</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"k"</span><span class="p">)</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s2">"Link"</span><span class="p">)</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">flow</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"l"</span><span class="p">)</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">l</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s2">"Line"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">generators</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">lines</span>
+
+
+<span class="n">generators</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">lines</span> <span class="o">=</span> <span class="n">results</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">generators</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='Generator'&gt;
+</pre></div>
+</div>
+<img alt="../_images/c4718d53fb274d0919e567d7409ecfb74ebd329779f3964177e7239edfe43aa9.png" src="../_images/c4718d53fb274d0919e567d7409ecfb74ebd329779f3964177e7239edfe43aa9.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">links</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='Link'&gt;
+</pre></div>
+</div>
+<img alt="../_images/f718739d2899a42d74c1f2bbb18328fc755680477cff1f42473a49876ac9dc85.png" src="../_images/f718739d2899a42d74c1f2bbb18328fc755680477cff1f42473a49876ac9dc85.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lines</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='Line'&gt;
+</pre></div>
+</div>
+<img alt="../_images/48ce4ea9ea3c0ef45ffe37cb72e77f46096b590c0f97810157e0e67936b46469.png" src="../_images/48ce4ea9ea3c0ef45ffe37cb72e77f46096b590c0f97810157e0e67936b46469.png" />
+</div>
+</div>
+<p>The total cost is</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2499.9999999999995
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>(b) Repeat (a) assuming that the marginal cost of heat pumps is 10 EUR/MWh.</strong></p>
+<p>We update the marginal cost of heat pumps and redo the optimization</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">o_link</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+
+<span class="n">generators</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">lines</span> <span class="o">=</span> <span class="n">results</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">generators</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='Generator'&gt;
+</pre></div>
+</div>
+<img alt="../_images/9189eacf74d19459b91e67075c7f2e17be669b9bd849aa7fd99a99f5d57654bc.png" src="../_images/9189eacf74d19459b91e67075c7f2e17be669b9bd849aa7fd99a99f5d57654bc.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">links</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='Link'&gt;
+</pre></div>
+</div>
+<img alt="../_images/9bd5220708f930f40e81b26723b77e669754d77c565bb6548367fa45043d2497.png" src="../_images/9bd5220708f930f40e81b26723b77e669754d77c565bb6548367fa45043d2497.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lines</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='Line'&gt;
+</pre></div>
+</div>
+<img alt="../_images/1e481e0f48b75b37aa094d06b6bcb66a9f20a7e08e8d1cbef96710484af93cfa.png" src="../_images/1e481e0f48b75b37aa094d06b6bcb66a9f20a7e08e8d1cbef96710484af93cfa.png" />
+</div>
+</div>
+<p>The total cost is</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2700.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that heat from a heat pump now costs <span class="math notranslate nohighlight">\((50 + 10)/3 = 20\)</span> EUR/MWh (electricity from the gas generator plus the marginal cost of the heat pump, divided by the COP), exactly the same as heat from a boiler. The optimal split between heat pumps and boilers is therefore not unique: any combination gives the same total cost, and another solver could return a different split.</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Problems"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Problem07.02.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Problem 7.2</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Problem07.04.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Problem 7.4</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Marta Victoria, Aleksander Grochowicz
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

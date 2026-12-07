@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Problem 6.3 &#8212; integrated-energy-grids (GAMSPy)</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Problems/Problem06.03';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Problem 7.1" href="Problem07.01.html" />
+    <link rel="prev" title="Nonlinear problems with gamspy" href="../intro-gamspy-nonlinear.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/DTUlogo.jpg" class="logo__image only-light" alt="integrated-energy-grids (GAMSPy) - Home"/>
+    <img src="../_static/DTUlogo.jpg" class="logo__image only-dark pst-js-only" alt="integrated-energy-grids (GAMSPy) - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../intro-install.html">Python and uv</a></li>
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../intro-gamspy-license.html">GAMSPy license</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-python.html">Introduction to <code class="docutils literal notranslate"><span class="pre">Python</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-numpy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">numpy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-matplotlib.html">Introduction to <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-pandas.html">Introduction to <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem01.01.html">Problem 1.1</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="Problem01.03.html">Problem 1.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem01.04.html">Problem 1.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem01.05.html">Problem 1.5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem02.01.html">Problem 2.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-gamspy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem02.02.html">Problem 2.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem02.03.html">Problem 2.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.01.html">Problem 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.02.html">Problem 3.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-networkx.html">Introduction to <code class="docutils literal notranslate"><span class="pre">networkx</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.03.html">Problem 3.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.04.html">Problem 3.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-energy-models.html">Energy system models with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.01.html">Problem 4.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.02.html">Problem 4.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.03.html">Problem 4.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.04.html">Problem 4.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.01.html">Problem 5.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.02.html">Problem 5.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.03.html">Problem 5.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.04.html">Problem 5.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem06.01.html">Problem 6.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem06.02.html">Problem 6.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-gamspy-nonlinear.html">Nonlinear problems with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Problem 6.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.01.html">Problem 7.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.02.html">Problem 7.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.03.html">Problem 7.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.04.html">Problem 7.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem08.01.html">Problem 8.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem08.02.html">Problem 8.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem09.02.html">Problem 9.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem09.03.html">Problem 9.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem10.01.html">Problem 10.1</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Problem10.02.html">Problem 10.2</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Problem11.01.html">Problem 11.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem11.02.html">Problem 11.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem12.01.html">Problem 12.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem12.02.html">Problem 12.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="IEG_course_project.html">Course project</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/OWNER/integrated-energy-grids-gamspy/blob/main/integrated-energy-grids/Problems/Problem06.03.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy/issues/new?title=Issue%20on%20page%20%2FProblems/Problem06.03.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Problems/Problem06.03.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Problem 6.3</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="problem-6-3">
+<h1>Problem 6.3<a class="headerlink" href="#problem-6-3" title="Link to this heading">#</a></h1>
+<p><strong>Integrated Energy Grids</strong></p>
+<p><strong>Problem 6.3</strong></p>
+<p><strong>Assume the gas transport system that is shown in Figure 2. Gas can be injected in Node 1 at a marginal price of 10 EUR/kg or at Node 5 at 15 EUR/kg. There is a demand of 2·<span class="math notranslate nohighlight">\(10^8\)</span> kg/s in Node 3. Finally, Node 2-3 represents a pumping station where gas pressure can be increased by <span class="math notranslate nohighlight">\(k_{23}\)</span>=1.2 at a cost that is proportional to the mass flow <span class="math notranslate nohighlight">\(m_{23}\)</span> by a constant <span class="math notranslate nohighlight">\(o_{23}\)</span> =5 EUR/kg.</strong></p>
+<p><strong>To calculate the speed of sound in gas <span class="math notranslate nohighlight">\(c\)</span>, assume the universal gas constant <span class="math notranslate nohighlight">\(R\)</span>=8.314 J/molK, the molar mass of methane <span class="math notranslate nohighlight">\(M\)</span>=16 g/mol, compression factor <span class="math notranslate nohighlight">\(Z\)</span>=1.31, and temperature T=25<span class="math notranslate nohighlight">\(^{\circ}\)</span>C. Assume the diameter of the pipelines is <span class="math notranslate nohighlight">\(D\)</span> = 1000 mm, the length <span class="math notranslate nohighlight">\(L_{12}\)</span>=<span class="math notranslate nohighlight">\(L_{34}\)</span>=<span class="math notranslate nohighlight">\(L_{45}\)</span>=100 km, and calculate the Darcy friction  coefficient <span class="math notranslate nohighlight">\(f_{D}\)</span> assuming fully-turbulent flow and roughness <span class="math notranslate nohighlight">\(\epsilon\)</span>=0.001m.</strong></p>
+<p><strong>(a) Write the equations of the optimization problem that minimizes the total system cost and use the Weymouth equation to represent pressure drop in the pipelines as a function of the mass flow <span class="math notranslate nohighlight">\(m_{ij}\)</span>.</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The text says that the demand is in Node 3, but Figure 2 shows the demand <span class="math notranslate nohighlight">\(d_4\)</span> in Node 4: Node 3 is the outlet of the pumping station 2-3, which is directly followed by pipeline 3-4. We follow the figure and place the demand in Node 4.</p>
+</div>
+<p>We define the pressure at differet node as <span class="math notranslate nohighlight">\(\pi_i\)</span> and the mass flow at different pipes as <span class="math notranslate nohighlight">\(m_{ij}\)</span>
+We have 9 variables (<span class="math notranslate nohighlight">\(m_{12}\)</span>, <span class="math notranslate nohighlight">\(m_{23}\)</span>, <span class="math notranslate nohighlight">\(m_{34}\)</span>, <span class="math notranslate nohighlight">\(m_{45}\)</span>, <span class="math notranslate nohighlight">\(\pi_1\)</span>, <span class="math notranslate nohighlight">\(\pi_2\)</span>, <span class="math notranslate nohighlight">\(\pi_3\)</span>, <span class="math notranslate nohighlight">\(\pi_4\)</span>, <span class="math notranslate nohighlight">\(\pi_5\)</span>).</p>
+<p>We impose the energy balance constraint in nodes 1, 4 and 5, and the pipeline mass conservation and Weymouth equation in pipelines 12, 34 and 45.</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{alignat*}{3}
+\min_{x,y} \quad &amp; o_1g_1 + o_5g_5 +o_{23}m_{23} &amp; \
+\text{s.t.} \quad &amp; g_{1}=m_{12}  \
+\quad &amp; -d_{4}=-m_{34}+m_{45}  \
+\quad &amp; g_{5}=-m_{45}  \
+\quad &amp; m_{12}=m_{23}  \
+\quad &amp; m_{23}=m_{34}  \
+\quad &amp; \pi_{3}=k_{23}\pi_{2}  \
+\quad &amp; \pi_{1}^2-\pi_{2}^2=a_{12}m_{12} |m_{12} | \
+\quad &amp; \pi_{3}^2-\pi_{4}^2=a_{34}m_{34} |m_{34} | \
+\quad &amp; \pi_{4}^2-\pi_{5}^2=a_{45}m_{45} |m_{45} | \
+\end{alignat*}\]</div>
+<p>where the coefficients <span class="math notranslate nohighlight">\(a_{ij}=\frac{Lf^Dc^2}{DA^2}\)</span> depend on the physical properties of the pipelines and the methane gas.</p>
+<p>The mass flow <span class="math notranslate nohighlight">\(m_{45}\)</span> is defined from Node 4 to Node 5, so it is negative when gas injected in Node 5 flows to the demand. (The first version of these equations also included <span class="math notranslate nohighlight">\(m_{34}=m_{45}\)</span>, which contradicts the balance in Node 4, and <span class="math notranslate nohighlight">\(|m_{34}|\)</span> instead of <span class="math notranslate nohighlight">\(|m_{45}|\)</span> in the last Weymouth equation; both are corrected above. The code below, like the original code, uses the corrected equations.)</p>
+<p><strong>(b) Use GAMSPy to formulate and solve the problem</strong></p>
+<p>We start by calculating the cofficients <span class="math notranslate nohighlight">\(a_{ij}\)</span> from the Weymouth equation</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Container</span><span class="p">,</span> <span class="n">Equation</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">Options</span><span class="p">,</span> <span class="n">Sense</span><span class="p">,</span> <span class="n">Variable</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The cross-sectional area <span class="math notranslate nohighlight">\(A\)</span>, and the speed of sound in gas <span class="math notranslate nohighlight">\(c\)</span>, can be calculated as</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">D</span> <span class="o">=</span> <span class="mi">1</span> <span class="c1"># m</span>
+
+<span class="n">Z</span> <span class="o">=</span> <span class="mf">1.31</span>
+<span class="n">R</span> <span class="o">=</span> <span class="mf">8.314</span> <span class="c1"># J/molk</span>
+<span class="n">M</span> <span class="o">=</span> <span class="mf">0.016</span> <span class="c1"># Kg/mol</span>
+<span class="n">T</span> <span class="o">=</span> <span class="mi">273</span><span class="o">+</span><span class="mi">25</span> <span class="c1"># K</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="p">(</span><span class="n">D</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+<span class="n">c</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">Z</span><span class="o">*</span><span class="n">R</span><span class="o">*</span><span class="n">T</span><span class="o">/</span><span class="n">M</span><span class="p">)</span>
+<span class="n">c</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(450.3900615022494)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The Darcy friction coefficient can be calculated as <span class="math notranslate nohighlight">\(\frac{1}{\sqrt f_D}=-2log_{10}(\frac{\epsilon}{3.7D})\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">epsilon</span> <span class="o">=</span> <span class="mf">0.001</span> <span class="c1"># m</span>
+
+<span class="n">f_D</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">epsilon</span><span class="o">/</span><span class="p">(</span><span class="mf">3.7</span><span class="o">*</span><span class="n">D</span><span class="p">))))</span><span class="o">**</span><span class="mi">2</span>
+<span class="n">f_D</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.0196354659355267)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The coefficients from the Weymouth equation can be calculated as <span class="math notranslate nohighlight">\(a_{ij}=\frac{Lf_Dc^2}{DA^2}\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">L</span> <span class="o">=</span> <span class="mi">100</span><span class="o">*</span><span class="mi">1000</span> <span class="c1"># km -&gt; m</span>
+<span class="n">L_12</span><span class="o">=</span><span class="n">L</span>
+<span class="n">a_12</span><span class="o">=</span><span class="n">L_12</span><span class="o">*</span><span class="n">f_D</span><span class="o">*</span><span class="n">c</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="p">(</span><span class="n">D</span><span class="o">*</span><span class="n">A</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">a_34</span><span class="o">=</span><span class="n">a_12</span>
+<span class="n">a_45</span><span class="o">=</span><span class="n">a_12</span>
+<span class="n">a_12</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(645712279.9219108)
+</pre></div>
+</div>
+</div>
+</div>
+<p>We write the problem with GAMSPy.</p>
+<p><strong>Flow directions.</strong> The Weymouth equation contains the term <span class="math notranslate nohighlight">\(m_{ij}|m_{ij}|\)</span>, which makes sure that the pressure drops in the direction of the flow. In this network the direction of every flow is known in advance: gas injected in Node 1 can only flow towards the demand, so <span class="math notranslate nohighlight">\(m_{12}=m_{23}=m_{34}=g_1 \geq 0\)</span>, and gas injected in Node 5 flows from Node 5 to Node 4, so <span class="math notranslate nohighlight">\(m_{45}=-g_5 \leq 0\)</span>. With these bounds, <span class="math notranslate nohighlight">\(m_{12}|m_{12}|=m_{12}^2\)</span>, <span class="math notranslate nohighlight">\(m_{34}|m_{34}|=m_{34}^2\)</span> and <span class="math notranslate nohighlight">\(m_{45}|m_{45}|=-m_{45}^2\)</span>. The problem is then a smooth nonlinear problem (<code class="docutils literal notranslate"><span class="pre">&quot;NLP&quot;</span></code>, solved by default with CONOPT) and we do not need the absolute value. (Alternatively, <code class="docutils literal notranslate"><span class="pre">m_45</span> <span class="pre">*</span> <span class="pre">gamspy.math.abs(m_45)</span></code> can be used in a <code class="docutils literal notranslate"><span class="pre">&quot;DNLP&quot;</span></code> model when the direction of the flows is not known.)</p>
+<p><strong>Non-convexity.</strong> The Weymouth equations are quadratic <em>equality</em> constraints, so the problem is non-convex. CONOPT finds a <em>locally</em> optimal solution, which can depend on the starting point, i.e. the initial levels <code class="docutils literal notranslate"><span class="pre">.l</span></code> of the variables.</p>
+<p><strong>Scaling.</strong> The mass flows are of the order of <span class="math notranslate nohighlight">\(10^8\)</span> kg/s, the pressures of the order of <span class="math notranslate nohighlight">\(10^{12}\)</span> Pa and the Weymouth equations of the order of <span class="math notranslate nohighlight">\(10^{24}\)</span> Pa<span class="math notranslate nohighlight">\(^2\)</span>. To help the solver, we give GAMS the typical size of every variable and equation with the <code class="docutils literal notranslate"><span class="pre">.scale</span></code> attribute and activate scaling with <code class="docutils literal notranslate"><span class="pre">Options(enable_scaling=True)</span></code>. The solver then works with variables and equations of order 1, while the results are reported in kg/s and Pa.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">k_23</span> <span class="o">=</span> <span class="mf">1.2</span>
+<span class="n">d_4</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="mi">100000000</span> <span class="c1">#kg/s</span>
+<span class="n">o_1</span> <span class="o">=</span> <span class="mi">10</span> <span class="c1">#EUR/kg</span>
+<span class="n">o_5</span> <span class="o">=</span> <span class="mi">15</span> <span class="c1">#EUR/kg</span>
+<span class="n">o_m23</span> <span class="o">=</span> <span class="mi">5</span> <span class="c1">#EUR/kg</span>
+
+<span class="c1"># float() converts the numpy number to a Python float, which can be combined with GAMSPy expressions</span>
+<span class="n">a_12</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">a_12</span><span class="p">)</span>
+<span class="n">a_34</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">a_34</span><span class="p">)</span>
+<span class="n">a_45</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">a_45</span><span class="p">)</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">Container</span><span class="p">()</span>
+
+<span class="n">g_1</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"g_1"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"gas injection in Node 1 (kg/s)"</span><span class="p">)</span>
+<span class="n">g_5</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"g_5"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"gas injection in Node 5 (kg/s)"</span><span class="p">)</span>
+
+<span class="n">m_12</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"m_12"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"mass flow from Node 1 to Node 2 (kg/s)"</span><span class="p">)</span>
+<span class="n">m_23</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"m_23"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"mass flow through the pumping station (kg/s)"</span><span class="p">)</span>
+<span class="n">m_34</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"m_34"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"mass flow from Node 3 to Node 4 (kg/s)"</span><span class="p">)</span>
+<span class="n">m_45</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"m_45"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"mass flow from Node 4 to Node 5 (kg/s)"</span><span class="p">)</span>
+<span class="n">m_45</span><span class="o">.</span><span class="n">lo</span> <span class="o">=</span> <span class="o">-</span><span class="n">d_4</span>
+<span class="n">m_45</span><span class="o">.</span><span class="n">up</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">p_1</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_1"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"pressure in Node 1 (Pa)"</span><span class="p">)</span>
+<span class="n">p_2</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_2"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"pressure in Node 2 (Pa)"</span><span class="p">)</span>
+<span class="n">p_3</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_3"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"pressure in Node 3 (Pa)"</span><span class="p">)</span>
+<span class="n">p_4</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_4"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"pressure in Node 4 (Pa)"</span><span class="p">)</span>
+<span class="n">p_5</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_5"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"pressure in Node 5 (Pa)"</span><span class="p">)</span>
+
+<span class="n">constraint_a</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_a"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">g_1</span> <span class="o">==</span> <span class="n">m_12</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"balance in Node 1"</span><span class="p">)</span>
+<span class="n">constraint_b</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_b"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=-</span><span class="n">g_5</span> <span class="o">==</span> <span class="n">m_45</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"balance in Node 5"</span><span class="p">)</span>
+<span class="n">constraint_c</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_c"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=-</span><span class="n">d_4</span> <span class="o">==</span> <span class="o">-</span><span class="n">m_34</span> <span class="o">+</span> <span class="n">m_45</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"balance in Node 4"</span><span class="p">)</span>
+<span class="n">constraint_d</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_d"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">m_12</span> <span class="o">==</span> <span class="n">m_23</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"mass conservation in pipeline 12"</span><span class="p">)</span>
+<span class="n">constraint_e</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_e"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">m_23</span> <span class="o">==</span> <span class="n">m_34</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"mass conservation in the pumping station"</span><span class="p">)</span>
+<span class="n">constraint_f</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_f"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">p_3</span> <span class="o">==</span> <span class="n">k_23</span> <span class="o">*</span> <span class="n">p_2</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"pressure increase in the pumping station"</span><span class="p">)</span>
+
+<span class="n">constraint_g</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_g"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">a_12</span> <span class="o">*</span> <span class="n">m_12</span><span class="o">**</span><span class="mi">2</span> <span class="o">==</span> <span class="n">p_1</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">p_2</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Weymouth equation pipeline 12"</span><span class="p">)</span>
+<span class="n">constraint_h</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_h"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">a_34</span> <span class="o">*</span> <span class="n">m_34</span><span class="o">**</span><span class="mi">2</span> <span class="o">==</span> <span class="n">p_3</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">p_4</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Weymouth equation pipeline 34"</span><span class="p">)</span>
+<span class="n">constraint_i</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"constraint_i"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=-</span><span class="n">a_45</span> <span class="o">*</span> <span class="n">m_45</span><span class="o">**</span><span class="mi">2</span> <span class="o">==</span> <span class="n">p_4</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">p_5</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Weymouth equation pipeline 45"</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"weymouth"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"NLP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="n">Sense</span><span class="o">.</span><span class="n">MIN</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="n">o_1</span> <span class="o">*</span> <span class="n">g_1</span> <span class="o">+</span> <span class="n">o_5</span> <span class="o">*</span> <span class="n">g_5</span> <span class="o">+</span> <span class="n">o_m23</span> <span class="o">*</span> <span class="n">m_23</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We set the scale of the variables and equations,</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="n">g_1</span><span class="p">,</span> <span class="n">g_5</span><span class="p">,</span> <span class="n">m_12</span><span class="p">,</span> <span class="n">m_23</span><span class="p">,</span> <span class="n">m_34</span><span class="p">,</span> <span class="n">m_45</span><span class="p">]:</span>
+    <span class="n">v</span><span class="o">.</span><span class="n">scale</span> <span class="o">=</span> <span class="mf">1e8</span> <span class="c1"># kg/s</span>
+<span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="n">p_1</span><span class="p">,</span> <span class="n">p_2</span><span class="p">,</span> <span class="n">p_3</span><span class="p">,</span> <span class="n">p_4</span><span class="p">,</span> <span class="n">p_5</span><span class="p">]:</span>
+    <span class="n">v</span><span class="o">.</span><span class="n">scale</span> <span class="o">=</span> <span class="mf">1e12</span> <span class="c1"># Pa</span>
+<span class="k">for</span> <span class="n">eq</span> <span class="ow">in</span> <span class="p">[</span><span class="n">constraint_a</span><span class="p">,</span> <span class="n">constraint_b</span><span class="p">,</span> <span class="n">constraint_c</span><span class="p">,</span> <span class="n">constraint_d</span><span class="p">,</span> <span class="n">constraint_e</span><span class="p">]:</span>
+    <span class="n">eq</span><span class="o">.</span><span class="n">scale</span> <span class="o">=</span> <span class="mf">1e8</span> <span class="c1"># kg/s</span>
+<span class="n">constraint_f</span><span class="o">.</span><span class="n">scale</span> <span class="o">=</span> <span class="mf">1e12</span> <span class="c1"># Pa</span>
+<span class="k">for</span> <span class="n">eq</span> <span class="ow">in</span> <span class="p">[</span><span class="n">constraint_g</span><span class="p">,</span> <span class="n">constraint_h</span><span class="p">,</span> <span class="n">constraint_i</span><span class="p">]:</span>
+    <span class="n">eq</span><span class="o">.</span><span class="n">scale</span> <span class="o">=</span> <span class="mf">1e24</span> <span class="c1"># Pa^2</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>and the starting point: half of the demand is supplied from each node, and all the pressures start at <span class="math notranslate nohighlight">\(10^{12}\)</span> Pa.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="n">g_1</span><span class="p">,</span> <span class="n">g_5</span><span class="p">,</span> <span class="n">m_12</span><span class="p">,</span> <span class="n">m_23</span><span class="p">,</span> <span class="n">m_34</span><span class="p">]:</span>
+    <span class="n">v</span><span class="o">.</span><span class="n">l</span> <span class="o">=</span> <span class="n">d_4</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="n">m_45</span><span class="o">.</span><span class="n">l</span> <span class="o">=</span> <span class="o">-</span><span class="n">d_4</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="n">p_1</span><span class="p">,</span> <span class="n">p_2</span><span class="p">,</span> <span class="n">p_3</span><span class="p">,</span> <span class="n">p_4</span><span class="p">,</span> <span class="n">p_5</span><span class="p">]:</span>
+    <span class="n">v</span><span class="o">.</span><span class="n">l</span> <span class="o">=</span> <span class="mf">1e12</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">Options</span><span class="p">(</span><span class="n">enable_scaling</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Solver Status</th>
+      <th>Model Status</th>
+      <th>Objective</th>
+      <th>Num of Equations</th>
+      <th>Num of Variables</th>
+      <th>Model Type</th>
+      <th>Solver</th>
+      <th>Solver Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>NormalCompletion</td>
+      <td>OptimalLocal</td>
+      <td>3.000000e+09</td>
+      <td>10.0</td>
+      <td>12.0</td>
+      <td>NLP</td>
+      <td>CONOPT4</td>
+      <td>0.018</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>We print the values of the variables in the solution</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="n">g_1</span><span class="p">,</span> <span class="n">g_5</span><span class="p">,</span> <span class="n">m_12</span><span class="p">,</span> <span class="n">m_23</span><span class="p">,</span> <span class="n">m_34</span><span class="p">,</span> <span class="n">m_45</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">' '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">toValue</span><span class="p">()))</span>
+<span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="n">p_1</span><span class="p">,</span> <span class="n">p_2</span><span class="p">,</span> <span class="n">p_3</span><span class="p">,</span> <span class="n">p_4</span><span class="p">,</span> <span class="n">p_5</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">' '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">toValue</span><span class="p">()))</span> <span class="o">+</span> <span class="s1">' Pa'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>g_1 100000000.0
+g_5 100000000.0
+m_12 100000000.0
+m_23 100000000.0
+m_34 100000000.0
+m_45 -100000000.0
+p_1 3411111299790 Pa
+p_2 2275644414411 Pa
+p_3 2730773297294 Pa
+p_4 1000000000000 Pa
+p_5 2730773296929 Pa
+</pre></div>
+</div>
+</div>
+</div>
+<p>The total system cost is</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3000000000.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>The solution satisfies the Weymouth equations (relative error of each equation):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">a_ij</span><span class="p">,</span> <span class="n">flow</span><span class="p">,</span> <span class="n">p_in</span><span class="p">,</span> <span class="n">p_out</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">a_12</span><span class="p">,</span> <span class="n">m_12</span><span class="p">,</span> <span class="n">p_1</span><span class="p">,</span> <span class="n">p_2</span><span class="p">),</span> <span class="p">(</span><span class="n">a_34</span><span class="p">,</span> <span class="n">m_34</span><span class="p">,</span> <span class="n">p_3</span><span class="p">,</span> <span class="n">p_4</span><span class="p">),</span> <span class="p">(</span><span class="n">a_45</span><span class="p">,</span> <span class="n">m_45</span><span class="p">,</span> <span class="n">p_4</span><span class="p">,</span> <span class="n">p_5</span><span class="p">)]:</span>
+    <span class="n">lhs</span> <span class="o">=</span> <span class="n">a_ij</span> <span class="o">*</span> <span class="n">flow</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">flow</span><span class="o">.</span><span class="n">toValue</span><span class="p">())</span>
+    <span class="n">rhs</span> <span class="o">=</span> <span class="n">p_in</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">p_out</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="o">**</span><span class="mi">2</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">flow</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">lhs</span> <span class="o">-</span> <span class="n">rhs</span><span class="p">)</span> <span class="o">/</span> <span class="n">lhs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>m_12 7.856857016471695e-11
+m_34 -3.0864925759366597e-10
+m_45 9.761103672431686e-14
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Interpretation.</strong> The solution is not unique. Supplying 1 kg/s from Node 1 costs <span class="math notranslate nohighlight">\(o_1 + o_{23} = 10 + 5 = 15\)</span> EUR/kg (gas plus pumping), exactly the same as supplying it from Node 5 (<span class="math notranslate nohighlight">\(o_5 = 15\)</span> EUR/kg). Since <span class="math notranslate nohighlight">\(g_1 + g_5 = d_4\)</span>, every feasible solution has the same cost</p>
+<div class="math notranslate nohighlight">
+\[15 \cdot d_4 = 15 \cdot 2 \cdot 10^8 = 3 \cdot 10^9 \text{ EUR/s},\]</div>
+<p>and, because there are no limits on the pressures, every split of the demand between Node 1 and Node 5 is feasible: the pressures adjust to the flows through the Weymouth equations. Every feasible point is therefore a (global) optimum, and the solver returns the one it reaches first from its starting point. Here we started from an equal split, and the solution keeps it. Starting from the default levels (all variables equal to zero) gives another optimal solution with the same cost:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">getVariables</span><span class="p">():</span>
+    <span class="n">v</span><span class="o">.</span><span class="n">l</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">Options</span><span class="p">(</span><span class="n">enable_scaling</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="n">g_1</span><span class="p">,</span> <span class="n">g_5</span><span class="p">,</span> <span class="n">m_12</span><span class="p">,</span> <span class="n">m_23</span><span class="p">,</span> <span class="n">m_34</span><span class="p">,</span> <span class="n">m_45</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">' '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">toValue</span><span class="p">()))</span>
+<span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="n">p_1</span><span class="p">,</span> <span class="n">p_2</span><span class="p">,</span> <span class="n">p_3</span><span class="p">,</span> <span class="n">p_4</span><span class="p">,</span> <span class="n">p_5</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s1">' '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">toValue</span><span class="p">()))</span> <span class="o">+</span> <span class="s1">' Pa'</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">objective_value</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>g_1 94889849.47530104
+g_5 105110150.52469406
+m_12 94889849.47530104
+m_23 94889849.47530104
+m_34 94889849.47530104
+m_45 -105110150.52469406
+p_1 3138722695523 Pa
+p_2 2009361304827 Pa
+p_3 2411233565792 Pa
+p_4 0 Pa
+p_5 2670940300055 Pa
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2999999999.9999266
+</pre></div>
+</div>
+</div>
+</div>
+<p>The original version of this notebook, solved with Gurobi, also found the cost of <span class="math notranslate nohighlight">\(3 \cdot 10^9\)</span> EUR/s, with yet another split (<span class="math notranslate nohighlight">\(g_1 \approx 0\)</span>, <span class="math notranslate nohighlight">\(g_5 \approx 2 \cdot 10^8\)</span> kg/s and <span class="math notranslate nohighlight">\(\pi_4=0\)</span>). Adding information that is not in the problem statement, e.g. a minimum delivery pressure in Node 4, limits on the pressures, or different costs, would make the solution unique.</p>
+<p>Note also that the pressures are of the order of <span class="math notranslate nohighlight">\(10^{12}\)</span> Pa (<span class="math notranslate nohighlight">\(10^7\)</span> bar), far above the pressure of real gas pipelines (50-100 bar). This is a consequence of the very large demand of <span class="math notranslate nohighlight">\(2 \cdot 10^8\)</span> kg/s: a 1 m pipeline at 50 bar and 15 m/s transports only <span class="math notranslate nohighlight">\(\rho A u \approx 300\)</span> kg/s (see Problem 6.1), and the pressure drop grows with the square of the flow.</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Problems"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../intro-gamspy-nonlinear.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Nonlinear problems with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Problem07.01.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Problem 7.1</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Marta Victoria, Aleksander Grochowicz
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

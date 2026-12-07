@@ -1,0 +1,1437 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Problem 11.1 &#8212; integrated-energy-grids (GAMSPy)</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Problems/Problem11.01';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Problem 11.2" href="Problem11.02.html" />
+    <link rel="prev" title="Problem 10.2" href="Problem10.02.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/DTUlogo.jpg" class="logo__image only-light" alt="integrated-energy-grids (GAMSPy) - Home"/>
+    <img src="../_static/DTUlogo.jpg" class="logo__image only-dark pst-js-only" alt="integrated-energy-grids (GAMSPy) - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../intro-install.html">Python and uv</a></li>
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../intro-gamspy-license.html">GAMSPy license</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-python.html">Introduction to <code class="docutils literal notranslate"><span class="pre">Python</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-numpy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">numpy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-matplotlib.html">Introduction to <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-pandas.html">Introduction to <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem01.01.html">Problem 1.1</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="Problem01.03.html">Problem 1.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem01.04.html">Problem 1.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem01.05.html">Problem 1.5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem02.01.html">Problem 2.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-gamspy.html">Introduction to <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem02.02.html">Problem 2.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem02.03.html">Problem 2.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.01.html">Problem 3.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.02.html">Problem 3.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-networkx.html">Introduction to <code class="docutils literal notranslate"><span class="pre">networkx</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.03.html">Problem 3.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem03.04.html">Problem 3.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-energy-models.html">Energy system models with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.01.html">Problem 4.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.02.html">Problem 4.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.03.html">Problem 4.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem04.04.html">Problem 4.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.01.html">Problem 5.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.02.html">Problem 5.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.03.html">Problem 5.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem05.04.html">Problem 5.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem06.01.html">Problem 6.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem06.02.html">Problem 6.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro-gamspy-nonlinear.html">Nonlinear problems with <code class="docutils literal notranslate"><span class="pre">gamspy</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem06.03.html">Problem 6.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.01.html">Problem 7.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.02.html">Problem 7.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.03.html">Problem 7.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem07.04.html">Problem 7.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem08.01.html">Problem 8.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem08.02.html">Problem 8.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem09.02.html">Problem 9.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem09.03.html">Problem 9.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem10.01.html">Problem 10.1</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Problem10.02.html">Problem 10.2</a></li>
+
+
+
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Problem 11.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem11.02.html">Problem 11.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem12.01.html">Problem 12.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Problem12.02.html">Problem 12.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="IEG_course_project.html">Course project</a></li>
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/OWNER/integrated-energy-grids-gamspy/blob/main/integrated-energy-grids/Problems/Problem11.01.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/OWNER/integrated-energy-grids-gamspy/issues/new?title=Issue%20on%20page%20%2FProblems/Problem11.01.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Problems/Problem11.01.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Problem 11.1</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites-handling-technology-data-and-costs">Prerequisites: handling technology data and costs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#retrieving-time-series-data">Retrieving time series data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#join-capacity-and-dispatch-optimization">Join capacity and dispatch optimization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-run">Model Run</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="problem-11-1">
+<h1>Problem 11.1<a class="headerlink" href="#problem-11-1" title="Link to this heading">#</a></h1>
+<p><strong>Integrated Energy Grids</strong></p>
+<p><strong>Problem 11.1. Join capacity and dispatch optimization.</strong></p>
+<p>This is an extension of Problem 8.1 from Lecture 8 in which only the electricity sector was included.</p>
+<p><strong>Optimize the capacity and dispatch of solar PV, onshore wind, battery, and heat pumps to supply the inelastic electricity and heating demand throughout one year. Assume that a Combined Heat and Power (CHP) unit with capacity of 1GW exist in the system. To do this, take the time series for the <a class="reference external" href="https://zenodo.org/record/3253876#.XSiVOEdS8l0">wind</a> and <a class="reference external" href="https://zenodo.org/record/2613651#.X0kbhDVS-uV">solar</a> capacity factors for Portugal in 2015 and the <a class="reference external" href="https://github.com/martavp/integrated-energy-grids/tree/main/integrated-energy-grids/Problems/data">electricity demand</a>.</strong></p>
+<p><strong>To estimate the hourly heating demand, consider the <a class="reference external" href="https://github.com/martavp/integrated-energy-grids/tree/main/integrated-energy-grids/Problems/data">population-weighted temperature time series</a>. Assume an annual heating demand for space heating and hot water of of 11,500 GWh/a and 8760 GWh/a respectively and a threshold temperature <span class="math notranslate nohighlight">\(T_{th}\)</span>=17<span class="math notranslate nohighlight">\(^{\circ}\)</span>C.</strong></p>
+<p><strong>Consider the annualized capital costs and marginal generation costs for the different technologies in the table.</strong></p>
+<p><strong>The annualized capital cost of the battery comprises  12,894 EUR/MWh/a for the energy capacity and 24,678 EUR/MW/a for the inverter. The inverter efficiency is 0.96 and the battery is assumed to have a fixed energy-to-power ratio of 2 hours. The Coefficient of Performance (COP) of heat pumps can be estimated as <span class="math notranslate nohighlight">\(COP (\Delta T) = 6.81 - 0.121 \Delta T + 0.00063 \Delta T^2\)</span> where  <span class="math notranslate nohighlight">\(\Delta T = T_{sink} - T_{source}\)</span> and <span class="math notranslate nohighlight">\(T_{sink}\)</span>=55 <span class="math notranslate nohighlight">\(^{\circ}\)</span>C. The  CHP unit can be modelled usig a multilink and assuming an efficiency of 0.4 when producing electricity and 0.4 when producing heat, assuming a marginal cost of 80 EUR/MWh and adding a gas store to the gas bus that represents an unlimited supply of gas.</strong></p>
+<p><strong>Calculate the total system cost, the optimal installed capacities, the annual generation per technology, and plot the hourly generation and demand of electricity and heat during January.</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you have not yet set up Python on your computer, you can execute this tutorial in your browser via <a class="reference external" href="https://colab.research.google.com/">Google Colab</a>. Click on the rocket in the top right corner and launch “Colab”. If that doesn’t work download the <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> file and import it in <a class="reference external" href="https://colab.research.google.com/">Google Colab</a>.</p>
+<p>Then install the required packages by executing the following command in a Jupyter cell at the top of the notebook.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>!pip<span class="w"> </span>install<span class="w"> </span>gamspy<span class="w"> </span>pandas<span class="w"> </span>matplotlib
+</pre></div>
+</div>
+<p>This model has several variables per technology and hour of the year, which exceeds the size limit of the free GAMSPy demo license. Install your free academic license first (see <a class="reference internal" href="../intro-gamspy-license.html"><span class="std std-doc">GAMSPy license</span></a>):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>!gamspy<span class="w"> </span>install<span class="w"> </span>license<span class="w"> </span>&lt;your-access-code&gt;
+</pre></div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Container</span><span class="p">,</span> <span class="n">Equation</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">Sense</span><span class="p">,</span> <span class="n">Set</span><span class="p">,</span> <span class="n">Sum</span><span class="p">,</span> <span class="n">Variable</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="prerequisites-handling-technology-data-and-costs">
+<h2>Prerequisites: handling technology data and costs<a class="headerlink" href="#prerequisites-handling-technology-data-and-costs" title="Link to this heading">#</a></h2>
+<p>We maintain a database (<a class="github reference external" href="https://github.com/PyPSA/technology-data">PyPSA/technology-data</a>) which collects assumptions and projections for energy system technologies (such as costs, efficiencies, lifetimes, etc.) for given years, which we can load into a <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code>. This requires some pre-processing to load (e.g. converting units, setting defaults, re-arranging dimensions).</p>
+<p>We use release <code class="docutils literal notranslate"><span class="pre">v0.11.0</span></code> of the database so that the results in this notebook do not change when the database is updated.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">year</span> <span class="o">=</span> <span class="mi">2030</span>
+<span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"https://raw.githubusercontent.com/PyPSA/technology-data/v0.11.0/outputs/costs_</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2">.csv"</span>
+<span class="n">costs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">costs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">costs</span><span class="o">.</span><span class="n">unit</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"/kW"</span><span class="p">),</span> <span class="s2">"value"</span><span class="p">]</span> <span class="o">*=</span> <span class="mf">1e3</span>
+<span class="n">costs</span><span class="o">.</span><span class="n">unit</span> <span class="o">=</span> <span class="n">costs</span><span class="o">.</span><span class="n">unit</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"/kW"</span><span class="p">,</span> <span class="s2">"/MW"</span><span class="p">)</span>
+
+<span class="n">defaults</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"FOM"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"VOM"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"efficiency"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="s2">"fuel"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"investment"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"lifetime"</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span>
+    <span class="s2">"CO2 intensity"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"discount rate"</span><span class="p">:</span> <span class="mf">0.07</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">costs</span> <span class="o">=</span> <span class="n">costs</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">defaults</span><span class="p">)</span>
+
+<span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"OCGT"</span><span class="p">,</span> <span class="s2">"fuel"</span><span class="p">]</span> <span class="o">=</span> <span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"gas"</span><span class="p">,</span> <span class="s2">"fuel"</span><span class="p">]</span>
+<span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"OCGT"</span><span class="p">,</span> <span class="s2">"CO2 intensity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"gas"</span><span class="p">,</span> <span class="s2">"CO2 intensity"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Let’s also write a small utility function that calculates the <strong>annuity</strong> to annualise investment costs. The formula is</p>
+<div class="math notranslate nohighlight">
+\[
+a(r, n) = \frac{r}{1-(1+r)^{-n}}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(r\)</span> is the discount rate and <span class="math notranslate nohighlight">\(n\)</span> is the lifetime.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">annuity</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">r</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">r</span><span class="p">)</span> <span class="o">**</span> <span class="n">n</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">annuity</span><span class="p">(</span><span class="mf">0.07</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.09439292574325567
+</pre></div>
+</div>
+</div>
+</div>
+<p>Based on this, we can calculate the marginal generation costs (€/MWh):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">costs</span><span class="p">[</span><span class="s2">"marginal_cost"</span><span class="p">]</span> <span class="o">=</span> <span class="n">costs</span><span class="p">[</span><span class="s2">"VOM"</span><span class="p">]</span> <span class="o">+</span> <span class="n">costs</span><span class="p">[</span><span class="s2">"fuel"</span><span class="p">]</span> <span class="o">/</span> <span class="n">costs</span><span class="p">[</span><span class="s2">"efficiency"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>and the annualised investment costs (<code class="docutils literal notranslate"><span class="pre">capital_cost</span></code>, €/MW/a):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">annuity</span> <span class="o">=</span> <span class="n">costs</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">annuity</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"discount rate"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"lifetime"</span><span class="p">]),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">costs</span><span class="p">[</span><span class="s2">"capital_cost"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">annuity</span> <span class="o">+</span> <span class="n">costs</span><span class="p">[</span><span class="s2">"FOM"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">*</span> <span class="n">costs</span><span class="p">[</span><span class="s2">"investment"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can now read the capital and marginal cost of onshore wind and solar.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"onwind"</span><span class="p">,</span> <span class="s2">"capital_cost"</span><span class="p">]</span>  <span class="c1"># EUR/MW/a</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(101644.12332388277)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"solar"</span><span class="p">,</span> <span class="s2">"capital_cost"</span><span class="p">]</span>  <span class="c1"># EUR/MW/a</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(51346.82981964593)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="retrieving-time-series-data">
+<h2>Retrieving time series data<a class="headerlink" href="#retrieving-time-series-data" title="Link to this heading">#</a></h2>
+<p>In this example, wind data from <a class="reference external" href="https://zenodo.org/record/3253876#.XSiVOEdS8l0">https://zenodo.org/record/3253876#.XSiVOEdS8l0</a> and solar PV data from <a class="reference external" href="https://zenodo.org/record/3253876#.XSiVOEdS8l0">https://zenodo.org/record/2613651#.X0kbhDVS-uV</a> is used. The data is downloaded in csv format and saved in the ‘data’ folder.
+The Pandas package is used as a convenient way of managing the datasets.</p>
+<p>For convenience, the column including date information is converted into Datetime and set as index</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_solar</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/pv_optimal.csv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">)</span>
+<span class="n">data_solar</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">data_solar</span><span class="p">[</span><span class="s2">"utc_time"</span><span class="p">])</span>
+
+<span class="n">data_wind</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/onshore_wind_1979-2017.csv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">)</span>
+<span class="n">data_wind</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">data_wind</span><span class="p">[</span><span class="s2">"utc_time"</span><span class="p">])</span>
+
+<span class="n">data_el</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/electricity_demand.csv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">)</span>
+<span class="n">data_el</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">data_el</span><span class="p">[</span><span class="s2">"utc_time"</span><span class="p">])</span>
+
+<span class="n">data_T</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/temperature.csv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">)</span>
+<span class="n">data_T</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">data_el</span><span class="p">[</span><span class="s2">"utc_time"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The data format can now be analyzed using the .head() function to show the first lines of the data set</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_T</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>utc_time</th>
+      <th>PRT</th>
+    </tr>
+    <tr>
+      <th>utc_time</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2015-01-01 00:00:00+00:00</th>
+      <td>2015-01-01T00:00:00Z</td>
+      <td>5.8</td>
+    </tr>
+    <tr>
+      <th>2015-01-01 01:00:00+00:00</th>
+      <td>2015-01-01T01:00:00Z</td>
+      <td>5.4</td>
+    </tr>
+    <tr>
+      <th>2015-01-01 02:00:00+00:00</th>
+      <td>2015-01-01T02:00:00Z</td>
+      <td>5.2</td>
+    </tr>
+    <tr>
+      <th>2015-01-01 03:00:00+00:00</th>
+      <td>2015-01-01T03:00:00Z</td>
+      <td>4.9</td>
+    </tr>
+    <tr>
+      <th>2015-01-01 04:00:00+00:00</th>
+      <td>2015-01-01T04:00:00Z</td>
+      <td>4.5</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>We will use timeseries for Portugal in this excercise</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">country</span> <span class="o">=</span> <span class="s2">"PRT"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We select the hours of 2015 and collect the electricity demand in a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> of loads, to which we will add the heating demand below.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hours_in_2015</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2015-01-01 00:00Z"</span><span class="p">,</span> <span class="s2">"2015-12-31 23:00Z"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"h"</span><span class="p">)</span>
+
+<span class="n">loads</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"electricity demand"</span><span class="p">:</span> <span class="n">data_el</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">hours_in_2015</span><span class="p">,</span> <span class="n">country</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">hours_in_2015</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Let’s have a check whether the data was read-in correctly.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">loads</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"MW"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: ylabel='MW'&gt;
+</pre></div>
+</div>
+<img alt="../_images/9eff3ea47e92fa7537ce3b771d249ae5baf5b4faa3f942e07f9f98763e527a36.png" src="../_images/9eff3ea47e92fa7537ce3b771d249ae5baf5b4faa3f942e07f9f98763e527a36.png" />
+</div>
+</div>
+<p>We estimate now the hourly heating demand, based on the annual demand, the population-weighted temperature and the threshold temperature.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">T_th</span> <span class="o">=</span> <span class="mi">17</span>  <span class="c1"># ºC</span>
+<span class="n">annual_space_heating</span> <span class="o">=</span> <span class="mi">11500000</span>  <span class="c1"># GWh/a</span>
+<span class="n">annual_hot_water</span> <span class="o">=</span> <span class="mi">8760000</span>  <span class="c1"># GWh/a</span>
+
+<span class="n">HDH</span> <span class="o">=</span> <span class="n">T_th</span> <span class="o">-</span> <span class="n">data_T</span><span class="p">[</span><span class="s2">"PRT"</span><span class="p">]</span>
+<span class="n">HDH</span><span class="p">[</span><span class="n">HDH</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">scale</span> <span class="o">=</span> <span class="n">annual_space_heating</span> <span class="o">/</span> <span class="n">HDH</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">heating_demand</span> <span class="o">=</span> <span class="n">scale</span> <span class="o">*</span> <span class="n">HDH</span> <span class="o">+</span> <span class="n">annual_hot_water</span> <span class="o">/</span> <span class="mi">8760</span>
+<span class="n">heating_demand</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='utc_time'&gt;
+</pre></div>
+</div>
+<img alt="../_images/0189140a9ebd120f2a17ab029bbafe17a8eb663abf6edb2f5bffb461affaeddf.png" src="../_images/0189140a9ebd120f2a17ab029bbafe17a8eb663abf6edb2f5bffb461affaeddf.png" />
+</div>
+</div>
+<p>We add the heating demand to the loads and plot it to check that it was properly added.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">loads</span><span class="p">[</span><span class="s2">"heat demand"</span><span class="p">]</span> <span class="o">=</span> <span class="n">heating_demand</span><span class="o">.</span><span class="n">values</span>
+
+<span class="n">loads</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"MW"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: ylabel='MW'&gt;
+</pre></div>
+</div>
+<img alt="../_images/6df8553dd333cc37c726a3e5854e7b05c0143ab23143e60b1a35b0a2b445aefc.png" src="../_images/6df8553dd333cc37c726a3e5854e7b05c0143ab23143e60b1a35b0a2b445aefc.png" />
+</div>
+</div>
+<p>For the wind and solar generators, we need the capacity factor or maximum power per unit <code class="docutils literal notranslate"><span class="pre">p_max_pu</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p_max_pu</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"onwind"</span><span class="p">:</span> <span class="n">data_wind</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">hours_in_2015</span><span class="p">,</span> <span class="n">country</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="s2">"solar"</span><span class="p">:</span> <span class="n">data_solar</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">hours_in_2015</span><span class="p">,</span> <span class="n">country</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">hours_in_2015</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>So let’s make sure the capacity factors are read-in correctly.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p_max_pu</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2015-01"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"CF"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: ylabel='CF'&gt;
+</pre></div>
+</div>
+<img alt="../_images/3fa8374b21edd5a8366b76221c79c8a0f85c6e7f54be12f2b33077a96198b259.png" src="../_images/3fa8374b21edd5a8366b76221c79c8a0f85c6e7f54be12f2b33077a96198b259.png" />
+</div>
+</div>
+<p>In order to add the air heat pumps to the model.</p>
+<p>We calculate their time-dependent COP with a sink temperature of 55° C and the population-weighted ambient temperature profile for Portugal.</p>
+<p>The heat pump performance is given by the following function:</p>
+<div class="math notranslate nohighlight">
+\[
+COP(\Delta T) = 6.81 - 0.121 \Delta T + 0.00063 \Delta T^2
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Delta T = T_{sink} - T_{source}\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cop</span><span class="p">(</span><span class="n">t_source</span><span class="p">,</span> <span class="n">t_sink</span><span class="o">=</span><span class="mi">55</span><span class="p">):</span>
+    <span class="n">delta_t</span> <span class="o">=</span> <span class="n">t_sink</span> <span class="o">-</span> <span class="n">t_source</span>
+    <span class="k">return</span> <span class="mf">6.81</span> <span class="o">-</span> <span class="mf">0.121</span> <span class="o">*</span> <span class="n">delta_t</span> <span class="o">+</span> <span class="mf">0.00063</span> <span class="o">*</span> <span class="n">delta_t</span><span class="o">**</span><span class="mi">2</span>
+
+
+<span class="n">temp</span> <span class="o">=</span> <span class="n">data_T</span><span class="p">[</span><span class="n">country</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We plot the COP time series to check that it was properly calculated.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">COP</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">cop</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">hours_in_2015</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"heat pump"</span><span class="p">)</span>
+
+<span class="n">COP</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"COP"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: ylabel='COP'&gt;
+</pre></div>
+</div>
+<img alt="../_images/543d2f7b1f7fba5d9caace27b405dffe3e9f2d7301ba03e47a413118236df4c6.png" src="../_images/543d2f7b1f7fba5d9caace27b405dffe3e9f2d7301ba03e47a413118236df4c6.png" />
+</div>
+</div>
+<section id="join-capacity-and-dispatch-optimization">
+<h3>Join capacity and dispatch optimization<a class="headerlink" href="#join-capacity-and-dispatch-optimization" title="Link to this heading">#</a></h3>
+<p>The model has three buses (energy carriers): electricity, heat and gas.</p>
+<p>The onshore wind and solar generators <span class="math notranslate nohighlight">\(s\)</span> (capacity <span class="math notranslate nohighlight">\(G_s\)</span>, dispatch <span class="math notranslate nohighlight">\(g_{s,t}\)</span>) supply the electricity bus. Their capacities are extendable, so that they can be optimized together with the dispatch time series.</p>
+<p>We add the battery storage, assuming a fixed energy-to-power ratio of 2 hours, i.e. if fully charged, the battery can discharge at full capacity for 2 hours. The battery has a power capacity <span class="math notranslate nohighlight">\(H\)</span> (inverter, MW), charges with <span class="math notranslate nohighlight">\(h^{store}_t\)</span>, discharges with <span class="math notranslate nohighlight">\(h^{dispatch}_t\)</span> and has a state of charge <span class="math notranslate nohighlight">\(e_t\)</span>.</p>
+<p>For capital costs, we have to factor in both the capacity and energy costs of storage.</p>
+<p>We include the charging and discharging efficiencies we enforce a cyclic state-of-charge condition, i.e. the state of charge at the beginning of the optimisation period must equal the final state of charge.</p>
+<p>We add the CHP unit assuming a constant efficiency for power and heat generator using a multilink and a store of gas with unlimited capacity. The CHP link withdraws <span class="math notranslate nohighlight">\(f_{CHP,t}\)</span> from the gas bus and injects <span class="math notranslate nohighlight">\(\eta^{el} f_{CHP,t}\)</span> into the electricity bus and <span class="math notranslate nohighlight">\(\eta^{heat} f_{CHP,t}\)</span> into the heat bus, with <span class="math notranslate nohighlight">\(\eta^{el}=\eta^{heat}=0.4\)</span>. Its capacity is fixed to <span class="math notranslate nohighlight">\(F_{CHP}=1000\)</span> MW (gas input) and its marginal cost <span class="math notranslate nohighlight">\(o_{CHP}=80\)</span> EUR/MWh applies to the gas input. The gas store supplies <span class="math notranslate nohighlight">\(p^{gas}_t\)</span> to the gas bus. We give it an energy capacity <span class="math notranslate nohighlight">\(E^{gas}=10^6\)</span> MWh and an initial filling level <span class="math notranslate nohighlight">\(e^{gas}_{initial}=10^6\)</span> MWh much higher than the required gas consumption, this way gas supply is unlimited.</p>
+<p>The heat pump is a link that withdraws <span class="math notranslate nohighlight">\(f_{hp,t}\)</span> from the electricity bus and injects <span class="math notranslate nohighlight">\(COP_t f_{hp,t}\)</span> into the heat bus. Its capacity <span class="math notranslate nohighlight">\(F_{hp}\)</span> (MW of electricity input) is optimized.</p>
+<div class="amsmath math notranslate nohighlight" id="equation-750fa0fd-1019-458b-afbb-582507f1b05c">
+<span class="eqno">(38)<a class="headerlink" href="#equation-750fa0fd-1019-458b-afbb-582507f1b05c" title="Permalink to this equation">#</a></span>\[\begin{equation}
+\min \quad \sum_s c_s G_s + c_{bat} H + c_{hp} F_{hp} + \sum_{s,t} o_s g_{s,t} + \sum_t o_{CHP} f_{CHP,t}
+\end{equation}\]</div>
+<p>such that</p>
+<div class="amsmath math notranslate nohighlight" id="equation-0f162fb3-327e-4707-8454-bbe5408406fc">
+<span class="eqno">(39)<a class="headerlink" href="#equation-0f162fb3-327e-4707-8454-bbe5408406fc" title="Permalink to this equation">#</a></span>\[\begin{align}
+\sum_s g_{s,t} + h^{dispatch}_t - h^{store}_t + \eta^{el} f_{CHP,t} - f_{hp,t} &amp;= d^{el}_t &amp; \leftrightarrow \lambda^{el}_t \\
+\eta^{heat} f_{CHP,t} + COP_t f_{hp,t} &amp;= d^{heat}_t &amp; \leftrightarrow \lambda^{heat}_t \\
+p^{gas}_t - f_{CHP,t} &amp;= 0 &amp; \leftrightarrow \lambda^{gas}_t \\
+0 \leq g_{s,t} &amp;\leq \bar{g}_{s,t} G_s \\
+0 \leq h^{store}_t, h^{dispatch}_t &amp;\leq H \\
+0 \leq e_t &amp;\leq h^{max} H \\
+e_t &amp;= e_{t-1} + \eta h^{store}_t - \frac{1}{\eta} h^{dispatch}_t, \quad e_{0} = e_{|T|} \\
+0 \leq f_{k,t} &amp;\leq F_k \\
+0 \leq e^{gas}_t &amp;\leq E^{gas} \\
+e^{gas}_t &amp;= e^{gas}_{t-1} - p^{gas}_t, \quad e^{gas}_0 = e^{gas}_{initial}
+\end{align}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\bar{g}_{s,t}\)</span> is the capacity factor, <span class="math notranslate nohighlight">\(d^{el}_t\)</span> and <span class="math notranslate nohighlight">\(d^{heat}_t\)</span> the electricity and heating demand, <span class="math notranslate nohighlight">\(c\)</span> the annualized capital costs, <span class="math notranslate nohighlight">\(o\)</span> the marginal costs and <span class="math notranslate nohighlight">\(\eta\)</span> the battery inverter efficiency. The capital cost of the battery per MW of inverter <span class="math notranslate nohighlight">\(c_{bat}\)</span> includes the cost of 2 MWh of energy capacity.</p>
+<p>We start by creating a GAMSPy <code class="docutils literal notranslate"><span class="pre">Container</span></code> and the sets: the hours of the year <code class="docutils literal notranslate"><span class="pre">t</span></code>, the generators <code class="docutils literal notranslate"><span class="pre">s</span></code> and the links <code class="docutils literal notranslate"><span class="pre">k</span></code> (CHP and heat pump).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">Container</span><span class="p">()</span>
+
+<span class="n">snapshots</span> <span class="o">=</span> <span class="n">hours_in_2015</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M"</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">snapshots</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"hours of the year"</span><span class="p">)</span>
+
+<span class="n">generators</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"onwind"</span><span class="p">,</span> <span class="s2">"solar"</span><span class="p">]</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">generators</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generators"</span><span class="p">)</span>
+
+<span class="n">links</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CHP"</span><span class="p">,</span> <span class="s2">"heat pump"</span><span class="p">]</span>
+<span class="n">k</span> <span class="o">=</span> <span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">links</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"links"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Next, we add the parameters.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cf</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"cf"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">],</span>
+    <span class="n">records</span><span class="o">=</span><span class="n">p_max_pu</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">snapshots</span><span class="p">)</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"capacity factor (p.u.)"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">d_el</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"d_el"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"t"</span><span class="p">:</span> <span class="n">snapshots</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">loads</span><span class="p">[</span><span class="s2">"electricity demand"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">}),</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"electricity demand (MW)"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">d_heat</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"d_heat"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"t"</span><span class="p">:</span> <span class="n">snapshots</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">loads</span><span class="p">[</span><span class="s2">"heat demand"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">}),</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"heating demand (MW)"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">cop_hp</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"cop_hp"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"t"</span><span class="p">:</span> <span class="n">snapshots</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">COP</span><span class="o">.</span><span class="n">values</span><span class="p">}),</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"coefficient of performance of the heat pump"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"c"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">g</span><span class="p">,</span> <span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">g</span><span class="p">,</span> <span class="s2">"capital_cost"</span><span class="p">])</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">generators</span><span class="p">],</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"annualized capital cost (EUR/MW/a)"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">o</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"o"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">g</span><span class="p">,</span> <span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">g</span><span class="p">,</span> <span class="s2">"marginal_cost"</span><span class="p">])</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">generators</span><span class="p">],</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"marginal cost (EUR/MWh)"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># float() converts the numpy numbers to Python floats, which can be combined with GAMSPy expressions</span>
+<span class="n">eta</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"battery inverter"</span><span class="p">,</span> <span class="s2">"efficiency"</span><span class="p">])</span>
+<span class="n">max_hours</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">c_bat</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"battery inverter"</span><span class="p">,</span> <span class="s2">"capital_cost"</span><span class="p">]</span> <span class="o">+</span> <span class="n">max_hours</span> <span class="o">*</span> <span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"battery storage"</span><span class="p">,</span> <span class="s2">"capital_cost"</span><span class="p">])</span>
+<span class="n">c_hp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">costs</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s2">"central air-sourced heat pump"</span><span class="p">,</span> <span class="s2">"capital_cost"</span><span class="p">])</span>  <span class="c1"># EUR/MWe/a</span>
+
+<span class="n">eta_el</span> <span class="o">=</span> <span class="mf">0.4</span>  <span class="c1"># CHP efficiency gas -&gt; electricity</span>
+<span class="n">eta_heat</span> <span class="o">=</span> <span class="mf">0.4</span>  <span class="c1"># CHP efficiency gas -&gt; heat</span>
+<span class="n">o_chp</span> <span class="o">=</span> <span class="mi">80</span>  <span class="c1"># EUR/MWh (per MWh of gas)</span>
+
+<span class="n">e_nom_gas</span> <span class="o">=</span> <span class="mf">1e6</span>  <span class="c1"># MWh</span>
+<span class="n">e_initial_gas</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"e_initial_gas"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="mf">1e6</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"initial filling level of the gas store (MWh)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now we add the variables. We fix the capacity of the CHP unit to 1 GW with the <code class="docutils literal notranslate"><span class="pre">.fx</span></code> attribute and set the energy capacity of the gas store as the upper bound of its filling level with <code class="docutils literal notranslate"><span class="pre">.up</span></code>. The power of the gas store is a free variable (positive when it supplies the gas bus).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cap</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"cap"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generator capacity G_s (MW)"</span><span class="p">)</span>
+<span class="n">gen</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"gen"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generator dispatch g_st (MW)"</span><span class="p">)</span>
+
+<span class="n">H</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"battery power capacity (MW)"</span><span class="p">)</span>
+<span class="n">h_store</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"h_store"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"battery charging (MW)"</span><span class="p">)</span>
+<span class="n">h_dispatch</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"h_dispatch"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"battery discharging (MW)"</span><span class="p">)</span>
+<span class="n">e</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"e"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"battery state of charge (MWh)"</span><span class="p">)</span>
+
+<span class="n">cap_link</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"cap_link"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"link capacity F_k (MW of input)"</span><span class="p">)</span>
+<span class="n">flow</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"flow"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"power withdrawn by link k from its input bus (MW)"</span><span class="p">)</span>
+
+<span class="n">e_gas</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"e_gas"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"filling level of the gas store (MWh)"</span><span class="p">)</span>
+<span class="n">p_gas</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_gas"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"free"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"power supplied by the gas store (MW)"</span><span class="p">)</span>
+
+<span class="n">cap_link</span><span class="o">.</span><span class="n">fx</span><span class="p">[</span><span class="s2">"CHP"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1000</span>  <span class="c1"># MW</span>
+<span class="n">e_gas</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">e_nom_gas</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The constraints are written as GAMSPy equations. There is one balance equation per bus. <code class="docutils literal notranslate"><span class="pre">t.lag(1,</span> <span class="pre">&quot;circular&quot;)</span></code> refers to the previous hour, and to the last hour of the year for the first hour, which makes the state of charge of the battery cyclic. The gas store is not cyclic: <code class="docutils literal notranslate"><span class="pre">t.lag(1)</span></code> is empty for the first hour, where the initial filling level is added instead (<code class="docutils literal notranslate"><span class="pre">e_initial_gas.where[t.first]</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">balance_el</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"balance_el"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"electricity balance"</span><span class="p">)</span>
+<span class="n">balance_el</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">Sum</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">gen</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span> <span class="o">+</span> <span class="n">h_dispatch</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">h_store</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">eta_el</span> <span class="o">*</span> <span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="s2">"CHP"</span><span class="p">]</span> <span class="o">-</span> <span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="s2">"heat pump"</span><span class="p">]</span>
+    <span class="o">==</span> <span class="n">d_el</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">balance_heat</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"balance_heat"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"heat balance"</span><span class="p">)</span>
+<span class="n">balance_heat</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">eta_heat</span> <span class="o">*</span> <span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="s2">"CHP"</span><span class="p">]</span> <span class="o">+</span> <span class="n">cop_hp</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">*</span> <span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="s2">"heat pump"</span><span class="p">]</span> <span class="o">==</span> <span class="n">d_heat</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+
+<span class="n">balance_gas</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"balance_gas"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"gas balance"</span><span class="p">)</span>
+<span class="n">balance_gas</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_gas</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="s2">"CHP"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="n">gen_limit</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"gen_limit"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span>
+<span class="n">gen_limit</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">cf</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">*</span> <span class="n">cap</span><span class="p">[</span><span class="n">s</span><span class="p">]</span>
+
+<span class="n">store_limit</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"store_limit"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+<span class="n">store_limit</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">h_store</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">H</span>
+
+<span class="n">dispatch_limit</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"dispatch_limit"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+<span class="n">dispatch_limit</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">h_dispatch</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">H</span>
+
+<span class="n">soc_limit</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"soc_limit"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+<span class="n">soc_limit</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">e</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">max_hours</span> <span class="o">*</span> <span class="n">H</span>
+
+<span class="n">soc</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"soc"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"battery state of charge consistency"</span><span class="p">)</span>
+<span class="n">soc</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">e</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="n">e</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"circular"</span><span class="p">)]</span> <span class="o">+</span> <span class="n">eta</span> <span class="o">*</span> <span class="n">h_store</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">h_dispatch</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">/</span> <span class="n">eta</span>
+
+<span class="n">link_limit</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"link_limit"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">])</span>
+<span class="n">link_limit</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">cap_link</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+
+<span class="n">gas_store</span> <span class="o">=</span> <span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"gas_store"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"gas store energy balance"</span><span class="p">)</span>
+<span class="n">gas_store</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">e_gas</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="n">e_gas</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">+</span> <span class="n">e_initial_gas</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">first</span><span class="p">]</span> <span class="o">-</span> <span class="n">p_gas</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The objective is the annualized cost of the new capacity plus the operational cost. The CHP unit is not extendable (and has no capital cost), so only the heat pump capacity enters the capital cost of the links.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">total_cost</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">Sum</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">*</span> <span class="n">cap</span><span class="p">[</span><span class="n">s</span><span class="p">])</span>
+    <span class="o">+</span> <span class="n">c_bat</span> <span class="o">*</span> <span class="n">H</span>
+    <span class="o">+</span> <span class="n">c_hp</span> <span class="o">*</span> <span class="n">cap_link</span><span class="p">[</span><span class="s2">"heat pump"</span><span class="p">]</span>
+    <span class="o">+</span> <span class="n">Sum</span><span class="p">([</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">],</span> <span class="n">o</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">*</span> <span class="n">gen</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span>
+    <span class="o">+</span> <span class="n">Sum</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">o_chp</span> <span class="o">*</span> <span class="n">flow</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="s2">"CHP"</span><span class="p">])</span>
+<span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"sector_coupling"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="n">Sense</span><span class="o">.</span><span class="n">MIN</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="n">total_cost</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="model-run">
+<h3>Model Run<a class="headerlink" href="#model-run" title="Link to this heading">#</a></h3>
+<p>We can now solve the model. GAMSPy uses the solver CPLEX for linear programs by default.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Solver Status</th>
+      <th>Model Status</th>
+      <th>Objective</th>
+      <th>Num of Equations</th>
+      <th>Num of Variables</th>
+      <th>Model Type</th>
+      <th>Solver</th>
+      <th>Solver Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>NormalCompletion</td>
+      <td>OptimalGlobal</td>
+      <td>7.445155e+09</td>
+      <td>105121.0</td>
+      <td>78846.0</td>
+      <td>LP</td>
+      <td>CPLEX</td>
+      <td>1.989</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Now, we can look at the results and evaluate the total system cost (in billion Euros per year)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span> <span class="o">/</span> <span class="mf">1e9</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>7.44515494893554
+</pre></div>
+</div>
+</div>
+</div>
+<p>The optimised capacities in GW, notice that we are representing some technologies as generators and other as links, so we need to check both.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cap</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"s"</span><span class="p">)</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="mf">1e3</span><span class="p">)</span>  <span class="c1"># MW -&gt; GW</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>s
+onwind    17.646024
+solar     47.929947
+Name: level, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cap_link</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"k"</span><span class="p">)</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="mf">1e3</span><span class="p">)</span>  <span class="c1"># MW -&gt; GW</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>k
+CHP          1.000000
+heat pump    3.407656
+Name: level, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>We collect the hourly results in <code class="docutils literal notranslate"><span class="pre">pandas</span></code> objects indexed by time. <code class="docutils literal notranslate"><span class="pre">pivot</span></code> drops zeros, so we reindex with <code class="docutils literal notranslate"><span class="pre">fill_value=0</span></code>. For the links, we calculate the power injected into their output buses by multiplying the withdrawn power with the efficiency.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dispatch</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"t"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"s"</span><span class="p">)</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">snapshots</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">generators</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">dispatch</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">hours_in_2015</span>
+<span class="n">link_flow</span> <span class="o">=</span> <span class="n">flow</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"t"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">snapshots</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">links</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">link_flow</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">hours_in_2015</span>
+
+<span class="n">chp_el</span> <span class="o">=</span> <span class="p">(</span><span class="n">eta_el</span> <span class="o">*</span> <span class="n">link_flow</span><span class="p">[</span><span class="s2">"CHP"</span><span class="p">])</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"CHP"</span><span class="p">)</span>
+<span class="n">chp_heat</span> <span class="o">=</span> <span class="p">(</span><span class="n">eta_heat</span> <span class="o">*</span> <span class="n">link_flow</span><span class="p">[</span><span class="s2">"CHP"</span><span class="p">])</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"CHP"</span><span class="p">)</span>
+<span class="n">hp_heat</span> <span class="o">=</span> <span class="p">(</span><span class="n">COP</span> <span class="o">*</span> <span class="n">link_flow</span><span class="p">[</span><span class="s2">"heat pump"</span><span class="p">])</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"heat pump"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The total energy generation by technology in TWh:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dispatch</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="mf">1e6</span><span class="p">)</span>  <span class="c1"># MWh -&gt; TWh</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>onwind     6.131049
+solar     52.108982
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>Electricity generation CHP</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">chp_el</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.000001</span>  <span class="c1"># MWh -&gt; TWh</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.15590916183921968)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Heat generation from CHP and heat pumps</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">chp_heat</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.000001</span>  <span class="c1"># MWh -&gt; TWh</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.15590916183921968)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hp_heat</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.000001</span>  <span class="c1"># MWh -&gt; TWh</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(20.10409083816078)
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can plot the dispatch of electricity from every generator throughout January</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">chp_el</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2015-01"</span><span class="p">],</span> <span class="n">dispatch</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2015-01"</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">area</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"dispatch"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: ylabel='dispatch'&gt;
+</pre></div>
+</div>
+<img alt="../_images/eda1f3997debf1eebbafbed0a934066e4a86f8e3bfcdb25a8328caa6e37e6109.png" src="../_images/eda1f3997debf1eebbafbed0a934066e4a86f8e3bfcdb25a8328caa6e37e6109.png" />
+</div>
+</div>
+<p>We can also plot the dispatch of heating from every generator throughout January</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">chp_heat</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2015-01"</span><span class="p">],</span> <span class="n">hp_heat</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"2015-01"</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">area</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"dispatch"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: ylabel='dispatch'&gt;
+</pre></div>
+</div>
+<img alt="../_images/17557000d1d0cce47fb1a5ee23bfe03898ba35fea17a4fc5730395d20db788fb.png" src="../_images/17557000d1d0cce47fb1a5ee23bfe03898ba35fea17a4fc5730395d20db788fb.png" />
+</div>
+</div>
+<p>We can also plot the annual electricity mix and heating mix</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">chp_el</span><span class="p">,</span> <span class="n">dispatch</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">pie</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Electricity"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: title={'center': 'Electricity'}&gt;
+</pre></div>
+</div>
+<img alt="../_images/c102b45747ca21aba365ff2b29031cabb694d5f711cc8e399d71e94cf49f9a4d.png" src="../_images/c102b45747ca21aba365ff2b29031cabb694d5f711cc8e399d71e94cf49f9a4d.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">chp_heat</span><span class="p">,</span> <span class="n">hp_heat</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">pie</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Heat"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: title={'center': 'Heat'}&gt;
+</pre></div>
+</div>
+<img alt="../_images/b12ca50efaa4c9c6c44e171fdc218f48f40b42c63592b82226e35f72ba7dfb00.png" src="../_images/b12ca50efaa4c9c6c44e171fdc218f48f40b42c63592b82226e35f72ba7dfb00.png" />
+</div>
+</div>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Problems"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Problem10.02.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Problem 10.2</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Problem11.02.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Problem 11.2</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites-handling-technology-data-and-costs">Prerequisites: handling technology data and costs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#retrieving-time-series-data">Retrieving time series data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#join-capacity-and-dispatch-optimization">Join capacity and dispatch optimization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-run">Model Run</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Marta Victoria, Aleksander Grochowicz
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
