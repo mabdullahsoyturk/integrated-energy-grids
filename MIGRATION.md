@@ -162,7 +162,11 @@ The main cases are:
 - Problem 9.3: the original summed `n.statistics.capex() + opex()`, which is NaN for storage units, so
   the battery cost was missing from the cost plot. The port includes it.
 
-Notebooks that do not use optimization were re-executed with the new environment. Upstream issues that
-were kept as they are: `Problem01.05` needs an ERA5 file (`Data/europe-2013-era5.nc`) that is not in the
-repository, so its stored outputs are kept; the unit-conversion exercise in `intro-python` calls an
-undefined `to_joule` function (those cells are tagged `raises-exception`).
+Notebooks that do not use optimization were re-executed with the new environment. `Problem01.05` needs an
+ERA5 file (`Data/europe-2013-era5.nc`) that is not in the repository, so its stored outputs are kept.
+
+The solution of the unit-conversion exercise (Tasks 11 and 12) in `intro-python` called a `to_joule`
+function that is not defined in the original notebook (its published outputs came from a session in which
+it existed). The port adds `to_joule` and fixes the factors for toe and tce, which had the wrong sign of
+the exponent (`x /= 2.388e11` instead of `x *= 2.388e-11`), so `convert_unit(200, "toe")` gives
+2.33e9 Wh (consistent with 11.63 GWh/ktoe from Task 10) instead of the published 1.33e10 Wh.
