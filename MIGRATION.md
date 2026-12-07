@@ -128,9 +128,10 @@ url = f"https://raw.githubusercontent.com/PyPSA/technology-data/v0.11.0/outputs/
 Exception: the original solution of Problem 12.2 was computed with release v0.12.0 (different direct air
 capture assumptions), so that notebook pins v0.12.0. The original also passed the DAC CO2 efficiency as
 `efficiency32` instead of `efficiency2`, so PyPSA silently used its default of 1 tCO2/MWh_el instead of
-`1 / electricity_input` (1.82 tCO2/MWh_el). The port keeps 1 tCO2/MWh_el to reproduce the published
-numbers (and the text that discusses them) and explains this in a note, including the result with the
-intended value.
+`1 / electricity_input` (1.82 tCO2/MWh_el). The port fixes this bug and uses the intended value, so its
+results differ from the published solution (system cost 0.045 instead of 0.052 bn EUR/a, methanol cost
+224 instead of 259 EUR/MWh). The numbers quoted in the text were updated, and a note in the notebook
+describes the bug.
 
 ## pandas 3
 
